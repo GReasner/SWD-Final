@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox layoutX="240.0" layoutY="167.0" prefHeight="200.0" prefWidth="100.0" spacing="40.0">
+               <children>
+                  <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="106.0" style="-fx-background-color: lightblue;" text="Online Play">
+                     <font>
+                        <Font name="Chilanka Regular" size="13.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="112.0" style="-fx-background-color: lightgreen;" text="Local Play">
+                     <font>
+                        <Font name="Chilanka Regular" size="13.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="106.0" style="-fx-background-color: pink;" text="How to Play">
+                     <font>
+                        <Font name="Chilanka Regular" size="13.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            <Label layoutX="232.0" layoutY="26.0" text="iSPY" textAlignment="CENTER">
+               <font>
+                  <Font name="TeXGyreTermesMath-Regular" size="64.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+   </center>
+</BorderPane>
