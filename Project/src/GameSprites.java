@@ -6,24 +6,24 @@ public class GameSprites {
 
     private int ID;
 
-    private double foundRadius;
+    private double hitBox;
 
     private ArrayList<Point> spawnCoordinates;
 
     private Map<String, ArrayList<Point>> spawns;
 
 
-    public GameSprites(double findRadius){
+    public GameSprites(double radius){
 
-        this.foundRadius = findRadius;
+        this.hitBox = radius;
     }
 
 
-    public double getFoundRadius() {
-        return foundRadius;
+    public double getHitBox() {
+        return hitBox;
     }
 
-    public void setFoundRadius(double foundRadius) {
-        this.foundRadius = foundRadius;
+    public void setHitBox(double size) {
+        this.hitBox = size;
     }
 }
