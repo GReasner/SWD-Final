@@ -6,19 +6,7 @@ import java.util.Arrays;
 import java.util.Formatter;
 import java.util.Scanner;
 
-/**
- * Server class for the Painter application.
- *
- * This server:
- * - Listens for client connections
- * - Processes commands from the client
- * - Stores and retrieves drawing الملفات from disk
- *
- * Supported commands:
- * - "LIST" : returns available drawings
- * - "LOAD" : returns a specific drawing
- * - "SAVE" : saves a drawing to disk
- */
+
 public class Server {
 
     private ObjectOutputStream output;
@@ -29,9 +17,7 @@ public class Server {
     private static final int PORT = 12345;
     private static final String DRAWING_DIR = "server_drawings";
 
-    /**
-     * Constructs the PainterServer and ensures the drawing directory exists.
-     */
+
     public Server() {
         File dir = new File(DRAWING_DIR);
         System.out.println("Saving drawings to: " + new File(DRAWING_DIR).getAbsolutePath());
@@ -40,9 +26,7 @@ public class Server {
         }
     }
 
-    /**
-     * Starts the server and continuously listens for incoming client connections.
-     */
+
     public void runServer() {
         try {
             server = new ServerSocket(PORT);
@@ -63,11 +47,7 @@ public class Server {
         }
     }
 
-    /**
-     * Waits for a client connection and establishes it.
-     *
-     * @throws IOException if an I/O error occurs while waiting
-     */
+
     // wait for connection to arrive, then display connection info
     private void waitForConnection() throws IOException {
         System.out.println("Waiting for connection");
@@ -75,11 +55,7 @@ public class Server {
         System.out.println("Connection received from: " + connection.getInetAddress().getHostName());
     }
 
-    /**
-     * Initializes input and output streams for communication with the client.
-     *
-     * @throws IOException if stream setup fails
-     */
+
     // get streams to send and receive data
     private void getStreams() throws IOException {
         // set up output stream for objects
@@ -92,11 +68,7 @@ public class Server {
         System.out.println("Got I/O streams");
     }
 
-    /**
-     * Reads a command from the client and delegates execution.
-     *
-     * @throws IOException if communication fails
-     */
+
     // process connection with client
     private void processConnection() throws IOException {
         try {
@@ -109,9 +81,7 @@ public class Server {
     }
 
 
-    /**
-     * Closes all active streams and the socket connection.
-     */
+
     // close streams and socket
     private void closeConnection() {
         System.out.println("Terminating connection...");
@@ -136,11 +106,7 @@ public class Server {
         }
     }
 
-    /**
-     * Retrieves all saved drawing filenames from the server directory.
-     *
-     * @return a list of drawing file names
-     */
+
     private ArrayList<String> getDrawingNames() {
         File folder = new File(DRAWING_DIR);
         File[] files = folder.listFiles((dir, name) -> name.endsWith(".jfxp"));
@@ -157,12 +123,7 @@ public class Server {
         return names;
     }
 
-    /**
-     * Reads a drawing file and returns its contents as a list of strings.
-     *
-     * @param fileName the name of the file to read
-     * @return list of serialized drawing data
-     */
+
     private ArrayList<String> readDrawingFile(String fileName) {
         ArrayList<String> drawingData = new ArrayList<>();
         File file = new File(DRAWING_DIR, fileName);
@@ -187,11 +148,7 @@ public class Server {
         return drawingData;
     }
 
-    /**
-     * Sends an object to the connected client.
-     *
-     * @param message the object to send
-     */
+
     private void sendData(Object message) {
         try {
             output.writeObject(message);
@@ -201,12 +158,7 @@ public class Server {
         }
     }
 
-    /**
-     * Executes a command received from the client.
-     *
-     * @param command the command string ("LIST", "LOAD", or "SAVE")
-     * @throws IOException if communication fails
-     */
+
     private void executeCommand(String command) throws IOException {
         try {
             if (command.equals("LIST")) {
@@ -226,13 +178,7 @@ public class Server {
         }
     }
 
-    /**
-     * Writes drawing data to a file on the server.
-     *
-     * @param fileName the name of the file to save
-     * @param drawingData the drawing data to write
-     * @throws FileNotFoundException if the file cannot be created
-     */
+
     private void writeDrawingFile(String fileName, ArrayList<String> drawingData)
             throws FileNotFoundException {
         if (!fileName.endsWith(".jfxp")) {
