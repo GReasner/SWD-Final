@@ -1,0 +1,38 @@
+public enum Sprites {
+
+    SQUIRREL,
+    BIRD,
+    FROG,
+    BUTTERFLY,
+    FLOWER,
+    BEE,
+
+    GOLDFISH,
+    CLOWNFISH,
+    STARFISH,
+    SEAGULL,
+    TREASURECHEST,
+    TURTLE,
+    SCUBADIVER,
+
+
+    ROCKETSHIP,
+    UFO,
+    SHOOTINGSTAR,
+    BLUEPLANET,
+    GREENPLANET,
+    YELLOWPLANET,
+    VOYAGER,
+
+    REDCAR,
+    BLUECAR,
+    BUS,
+    PERSONWALKING1,
+    PERSONWALKING2,
+
+
+
+
+
+
+}
