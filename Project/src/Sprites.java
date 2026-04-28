@@ -1,3 +1,4 @@
+import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.List;
 import java.util.Map;
@@ -45,13 +46,32 @@ public enum Sprites {
     private final Map<String, List<Point2D>> spawnPointsByMap;
 
 
-    Sprites(int ID, String displayName, String imagePath, double hitboxRadius, double width, double height, Map<String, List<Point2D>> spawnPointsByMap) {
+    Sprites(int ID, String displayName, String imagePath, double width, double height, Map<String, List<Point2D>> spawnPointsByMap) {
         this.ID = ID;
         this.displayName = displayName;
         this.imagePath = imagePath;
-        this.hitboxRadius = hitboxRadius;
         this.width = width;
         this.height = height;
+        this.hitboxRadius = setHitboxRadius();
         this.spawnPointsByMap = spawnPointsByMap;
     }
+
+    // dynamically set hit box circle based on longest side length
+    public double setHitboxRadius(){
+        if(this.height > this.width){
+            return height;
+        }
+        else {
+            return width;
+        }
+    }
+
+    public double getHitBox() {
+        return hitboxRadius;
+    }
+
+    public int getID() {
+        return ID;
+    }
+
 }
