@@ -1,3 +1,7 @@
+import java.io.EOFException;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.concurrent.*;
 
 public class GameServer {
@@ -12,4 +16,15 @@ public class GameServer {
         this.clientPool = Executors.newCachedThreadPool();
     }
 
+    public void runServer() {
+        try (ServerSocket serverSocket= new ServerSocket(port)){
+            System.out.println("Running on port " + port);
+
+            while (true) {
+                    Socket clientSocket = serverSocket.accept();
+            }
+        } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
+    }
 }
