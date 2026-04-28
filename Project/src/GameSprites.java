@@ -19,4 +19,11 @@ public class GameSprites {
     }
 
 
+    public double getFoundRadius() {
+        return foundRadius;
+    }
+
+    public void setFoundRadius(double foundRadius) {
+        this.foundRadius = foundRadius;
+    }
 }
