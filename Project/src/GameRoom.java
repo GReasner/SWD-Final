@@ -38,4 +38,27 @@ public class GameRoom {
     private void setInProgress(boolean isInProgress){
         inProgress = isInProgress;
     }
+
+    public int getPlayerCount() {
+        return playerCount;
+    }
+    private void setPlayerCount(int count){
+        this.playerCount = count;
+    }
+
+    public int getSpectatorCount() {
+        return spectatorCount;
+    }
+
+    private void setSpectatorCount(int spectatorCount) {
+        this.spectatorCount = spectatorCount;
+    }
+
+    public int getRoundCount() {
+        return roundCount;
+    }
+
+    private void setRoundCount(int roundCount) {
+        this.roundCount = roundCount;
+    }
 }
