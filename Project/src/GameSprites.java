@@ -13,8 +13,9 @@ public class GameSprites {
     private Map<String, ArrayList<Point>> spawns;
 
 
-    public GameSprites(double radius){
+    public GameSprites(int ID, double radius){
 
+        this.ID = ID;
         this.hitBox = radius;
     }
 
@@ -25,5 +26,13 @@ public class GameSprites {
 
     public void setHitBox(double size) {
         this.hitBox = size;
+    }
+
+    public int getID() {
+        return ID;
+    }
+
+    private void setID(int ID) {
+        this.ID = ID;
     }
 }
