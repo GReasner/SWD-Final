@@ -6,7 +6,7 @@ public class GameSprites {
 
     private int ID;
 
-    private final double findRadius;
+    private double foundRadius;
 
     private ArrayList<Point> spawnCoordinates;
 
@@ -15,7 +15,7 @@ public class GameSprites {
 
     public GameSprites(double findRadius){
 
-        this.findRadius = findRadius;
+        this.foundRadius = findRadius;
     }
 
 
