@@ -18,7 +18,7 @@ public enum Sprite {
                     "F2.jpg",List.of()
             )
     ),
-    BIRD(2,"Bird", "images/sprites/Bird.png",110,80,
+    BIRD(2,"Bird", "images/sprites/Bird.png",110,75,
             Map.of("F1.jpg", List.of(
                             new Point2D.Double(120,80),    // Left sky
                             new Point2D.Double(1150,75),   // Far right sky.
@@ -29,7 +29,7 @@ public enum Sprite {
                     "F2.jpg",List.of()
             )
     ),
-    FROG(2,"frog", "images/sprites/frog.png",110,80,
+    FROG(3,"frog", "images/sprites/frog.png",100,85,
             Map.of("F1.jpg", List.of(
                             new Point2D.Double(780,630),    // Grass besides stream.
                             new Point2D.Double(850,590),   // On rock stream
@@ -40,10 +40,39 @@ public enum Sprite {
                     "F2.jpg",List.of()
             )
     ),
-
-    BUTTERFLY,
-    FLOWER,
-    BEE,
+    BUTTERFLY(4,"Butterfly", "images/sprites/Butterfly.png",85,70,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(160,400),    // Left of grass mid air.
+                            new Point2D.Double(310,360),   // above dirt path
+                            new Point2D.Double(780,380),   // right of tree mid air.
+                            new Point2D.Double(1050,420)   // far right mid air.
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
+    FLOWER(5,"Flower", "images/sprites/flower.png",65,110,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(95,600),    // far left grass
+                            new Point2D.Double(270,620),   // left grass mid.
+                            new Point2D.Double(770,610),   // grass right of tree.
+                            new Point2D.Double(420,640)   // dirt path.
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
+    BEE(6,"Bee", "images/sprites/Bee.png",60,55,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(470,170),    // Left top of tree in leaves.
+                            new Point2D.Double(760,155),   // Top of tree in leaves.
+                            new Point2D.Double(290,310),   // mid air left of trunk.
+                            new Point2D.Double(640,230)   // Right trunk mid air.
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
 
     GOLDFISH,
     CLOWNFISH,
