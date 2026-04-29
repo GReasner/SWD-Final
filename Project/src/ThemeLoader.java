@@ -10,7 +10,7 @@ public class ThemeLoader {
             ));
             case OCEAN -> new Theme(ThemeType.OCEAN, List.of(
                     new Background("O1.jpg", "/images/levels/ocean/O1.jpg"),
-                    new Background("O2.jpg", "/images/levels/ocean/)2.jpg")
+                    new Background("O2.jpg", "/images/levels/ocean/O2.jpg")
             ));
             case SPACE -> new Theme(ThemeType.SPACE,List.of(
                     new Background("S1.jpg", "/images/levels/space/S1.jpg"),

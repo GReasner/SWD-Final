@@ -5,7 +5,7 @@ import java.util.Map;
 public enum Sprite {
 
     // EVERYTHING BELOW IS SCALED OFF BACKGROUND IMAGE TAKING FULL WINDOW.
-    // Needs to be resized.
+    // Needs to be resized once created.
     SQUIRREL(1,"Squirrel", "images/sprites/squirrel.png",110,80,
             Map.of("F1.jpg", List.of(
                             new Point2D.Double(570,510),    // Left side of tree trunk.
