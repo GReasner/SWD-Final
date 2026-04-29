@@ -24,6 +24,32 @@ public class ActiveSprite {
         this.claimedByPlayerId = playerId;
     }
 
+    public Sprite getSprite() {
+        return sprite;
+    }
 
+    public int getSpawnNumber() {
+        return spawnNumber;
+    }
+
+    public Point2D getPosition() {
+        return position;
+    }
+
+    public double getX() {
+        return position.getX();
+    }
+
+    public double getY() {
+        return position.getY();
+    }
+
+    public boolean isClaimed() {
+        return claimed;
+    }
+
+    public String getClaimedByPlayerId() {
+        return claimedByPlayerId;
+    }
 }
 
