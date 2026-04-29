@@ -9,17 +9,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MenuController">
    <center>
       <Pane prefHeight="600.0" prefWidth="800.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="340.0" fitWidth="615.0" layoutX="-17.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="400.0" fitWidth="615.0" layoutX="-17.0" layoutY="-1.0" pickOnBounds="true">
                <image>
                   <Image url="@images/MenuImage.png" />
                </image>
             </ImageView>
-            <VBox layoutX="240.0" layoutY="167.0" prefHeight="200.0" prefWidth="100.0" spacing="40.0">
+            <VBox alignment="CENTER" layoutX="240.0" layoutY="167.0" prefHeight="200.0" prefWidth="100.0" spacing="40.0">
                <children>
                   <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="106.0" style="-fx-background-color: lightblue;" text="Online Play">
                      <font>
@@ -38,7 +37,7 @@
                   </Button>
                </children>
             </VBox>
-            <Label layoutX="232.0" text="iSPY" textAlignment="CENTER">
+            <Label layoutX="223.0" layoutY="27.0" style="-fx-background-color: lightblue;" text="iSPY" textAlignment="CENTER" textFill="#3e2df5">
                <font>
                   <Font name="TeXGyreTermesMath-Regular" size="64.0" />
                </font>
