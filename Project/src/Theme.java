@@ -18,7 +18,8 @@ public class Theme {
         return backgroundFiles;
     }
 
-    public String selectRandomBackground(){
+    // Changed String to Background(obj), Supposed to return a background.
+    public Background selectRandomBackground(){
         Random file = new Random();
         int fileCount = backgroundFiles.size();
         return backgroundFiles.get(file.nextInt(fileCount));
