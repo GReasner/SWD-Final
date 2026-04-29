@@ -1,11 +1,10 @@
-import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.List;
 import java.util.Map;
 
 public enum Sprites {
 
-    SQUIRREL(1,"Squirrel","images/squirrel.png",110,80,
+    SQUIRREL(1,"Squirrel", "images/sprites/squirrel.png",110,80,
             Map.of("F1.jpg", List.of(
                             new Point2D.Double(570,510),    // Left side of tree trunk.
                             new Point2D.Double(660,480),    //Right side of tree trunk.
