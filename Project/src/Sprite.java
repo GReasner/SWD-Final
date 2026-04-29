@@ -12,15 +12,35 @@ public enum Sprite {
                             new Point2D.Double(660,480),    //Right side of tree trunk.
                             new Point2D.Double(490,300),    // On left branch.
                             new Point2D.Double(800,260),    // On right branch.
-                            new Point2D.Double(200,590),    // On ground to the left.
-                            new Point2D.Double(420,560)     // On dirt path
+                            new Point2D.Double(420,560)     // On dirt path.
                     ),
                     // Not ready yet, this will be for lvl 2.
                     "F2.jpg",List.of()
             )
     ),
-    BIRD,
-    FROG,
+    BIRD(2,"Bird", "images/sprites/Bird.png",110,80,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(120,80),    // Left sky
+                            new Point2D.Double(1150,75),   // Far right sky.
+                            new Point2D.Double(280,160),   // Between left mountain and sky.
+                            new Point2D.Double(950,140)   // Between right mountain and sky.
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
+    FROG(2,"frog", "images/sprites/frog.png",110,80,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(780,630),    // Grass besides stream.
+                            new Point2D.Double(850,590),   // On rock stream
+                            new Point2D.Double(920,610),   // Streams side.
+                            new Point2D.Double(600,1620)   // Again by stream.
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
+
     BUTTERFLY,
     FLOWER,
     BEE,
