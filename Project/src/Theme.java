@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Random;
 
 public class Theme {
     private final ThemeType type;
@@ -7,5 +8,19 @@ public class Theme {
     public Theme(ThemeType type, List<String> backgroundFiles) {
         this.type = type;
         this.backgroundFiles = backgroundFiles;
+    }
+
+    public ThemeType getType() {
+        return type;
+    }
+
+    public List<String> getBackgroundFiles() {
+        return backgroundFiles;
+    }
+
+    public String selectRandomBackground(){
+        Random file = new Random();
+        int fileCount = backgroundFiles.size();
+        return backgroundFiles.get(file.nextInt(fileCount));
     }
 }
