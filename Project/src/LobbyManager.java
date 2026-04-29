@@ -17,5 +17,12 @@ public class LobbyManager {
          return String.valueOf(list);
      }
 
+    private final SyncedIncrement nextPlayerNumber = new SyncedIncrement();
+
+    public String getNextPlayerId() {
+        nextPlayerNumber.increment();
+        return "P" + nextPlayerNumber.getCount();
+    }
+
 
 }
