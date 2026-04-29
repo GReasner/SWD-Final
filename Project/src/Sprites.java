@@ -5,7 +5,19 @@ import java.util.Map;
 
 public enum Sprites {
 
-    SQUIRREL,
+    SQUIRREL(1,"Squirrel","images/squirrel.png",110,80,
+            Map.of("F1.jpg", List.of(
+                            new Point2D.Double(570,510),    // Left side of tree trunk.
+                            new Point2D.Double(660,480),    //Right side of tree trunk.
+                            new Point2D.Double(490,300),    // On left branch.
+                            new Point2D.Double(800,260),    // On right branch.
+                            new Point2D.Double(200,590),    // On ground to the left.
+                            new Point2D.Double(420,560)     // On dirt path
+                    ),
+                    // Not ready yet, this will be for lvl 2.
+                    "F2.jpg",List.of()
+            )
+    ),
     BIRD,
     FROG,
     BUTTERFLY,
@@ -73,5 +85,6 @@ public enum Sprites {
     public int getID() {
         return ID;
     }
+
 
 }
