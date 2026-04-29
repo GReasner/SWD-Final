@@ -100,12 +100,81 @@ public enum Sprite {
             )
     ),
 
-    GOLDFISH,
-    CLOWNFISH,
-    STARFISH,
-    SEAGULL,
-    TREASURE_CHEST,
-    TURTLE,
+    // START OF OCEAN SPRITES.
+    GOLDFISH(7,"Goldfish", "images/sprites/Goldfish.png",70,60,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(300,300),    // Middle of the water left of the ruins.
+                            new Point2D.Double(640,250),    // mid water center.
+                            new Point2D.Double(950,320),    // mid water right ruins
+                            new Point2D.Double(450,400)     // Should be near coral(coral spawn)
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(200,300),    // left of shipwreck
+                            new Point2D.Double(700,200),   // above shipwreck.
+                            new Point2D.Double(1050,350),   // right of shipwreck.
+                            new Point2D.Double(400,450)    // By anchor.
+                    )
+            )
+    ),
+    CLOWNFISH(8,"Clownfish", "images/sprites/Clownfish.png",75,65,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(180,350),    // near left coral.
+                            new Point2D.Double(850,300),    // near right coral
+                            new Point2D.Double(550,420),    // near center coral
+                            new Point2D.Double(1050,400)     // right coral but farther more hidden pos.
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(150,400),     // near left coral.
+                            new Point2D.Double(900,350),     // near right coral
+                            new Point2D.Double(500,300),    // by shipwreck.
+                            new Point2D.Double(1100,420)    // right coral but farther more hidden pos.
+                    )
+            )
+    ),
+    STARFISH(9,"Starfish", "images/sprites/Starfish.png",70,60,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(300,300),    // Middle of the water left of the ruins.
+                            new Point2D.Double(640,250),    // mid water center.
+                            new Point2D.Double(950,320),    // mid water right ruins
+                            new Point2D.Double(450,400)     // Should be near coral(coral spawn)
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(200,300),    // left of shipwreck
+                            new Point2D.Double(700,200),   // above shipwreck.
+                            new Point2D.Double(1050,350),   // right of shipwreck.
+                            new Point2D.Double(400,450)    // By anchor.
+                    )
+            )
+    ),
+    // SEAGULL not needed I made it an underwater theme.
+    TREASURE_CHEST(10,"Starfish", "images/sprites/Starfish.png",100,90,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(250,640),    // To left on stone floor.
+                            new Point2D.Double(600,660),    // center near steps.
+                            new Point2D.Double(950,645)    // right side of the floor.
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(300,650),    // near barrel on the floor.
+                            new Point2D.Double(650,660),   // center sea floor.
+                            new Point2D.Double(850,645)    // near coral right.
+                    )
+            )
+    ),
+    TURTLE(11,"Turtle", "images/sprites/Turtle.png",90,80,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(350,280),    // More to the left.
+                            new Point2D.Double(750,330),    // More to right.
+                            new Point2D.Double(1000,288),    // center
+                            new Point2D.Double(586,450)     // floor.
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(200,300),    // left of shipwreck
+                            new Point2D.Double(700,200),   // above shipwreck.
+                            new Point2D.Double(1050,350),   // right of shipwreck.
+                            new Point2D.Double(400,450)    // By anchor.
+                    )
+            )
+    ),,
     SCUBADIVER,
 
 
