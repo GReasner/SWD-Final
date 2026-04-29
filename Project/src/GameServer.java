@@ -25,6 +25,8 @@ public class GameServer {
             }
         } catch (IOException ioException) {
             ioException.printStackTrace();
+        }finally {
+            clientPool.shutdown();
         }
     }
 }
