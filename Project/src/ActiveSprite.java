@@ -2,7 +2,7 @@ import java.awt.geom.Point2D;
 
 public class ActiveSprite {
     private final Sprite sprite;
-    private final int slotNumber;
+    private final int spawnNumber;
     private final Point2D position;
 
     private boolean claimed;
@@ -10,8 +10,20 @@ public class ActiveSprite {
 
     public ActiveSprite(Sprite sprite, int slotNumber, Point2D position) {
         this.sprite = sprite;
-        this.slotNumber = slotNumber;
+        this.spawnNumber = slotNumber;
         this.position = position;
+        this.claimed = false;
+        this.claimedByPlayerId = null;
     }
+    public SpriteSpawnKey getKey() {
+        return new SpriteSpawnKey(sprite, spawnNumber);
+    }
+
+    public void claim(String playerId) {
+        this.claimed = true;
+        this.claimedByPlayerId = playerId;
+    }
+
+
 }
 

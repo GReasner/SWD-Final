@@ -1,5 +1,4 @@
 
-public record SpriteSpawnKey() {
-    public record SpriteSlotKey(Sprite sprite, int slotNumber) {
-    }
+public record SpriteSpawnKey(Sprite sprite, int slotNumber) {
+
 }
