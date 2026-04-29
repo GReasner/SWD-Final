@@ -14,6 +14,9 @@ public class ClientHandler implements Runnable{
 
     private Player player;
 
+    private GameRoom currentRoom;
+
+
     public ClientHandler(Socket socket, LobbyManager lobbyManager) {
         this.socket = socket;
         this.lobbyManager = lobbyManager;

@@ -247,4 +247,7 @@ public enum Sprite {
         return height;
     }
 
+    public List<Point2D> getSpawnPoints(String backgroundId) {
+        return spawnPointsByMap.get(backgroundId);
+    }
 }
