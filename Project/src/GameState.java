@@ -1,4 +1,4 @@
-public enum GameStates {
+public enum GameState {
     WAITING, //game is open but not yet started
     IN_ROUND, // round/timer running, players can click and check against server and receive response
     BETWEEN_ROUNDS, // round ended, show results and load next round, no interaction

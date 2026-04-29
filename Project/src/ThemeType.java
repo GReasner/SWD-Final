@@ -1,6 +1,6 @@
 
 
-public enum ThemeTypes {
+public enum ThemeType {
 
     FOREST("Forest"),
     OCEAN("Ocean"),
@@ -8,7 +8,7 @@ public enum ThemeTypes {
     CITY("City");
     private final String displayName;
 
-    ThemeTypes(String displayName) {
+    ThemeType(String displayName) {
         this.displayName = displayName;
     }
 

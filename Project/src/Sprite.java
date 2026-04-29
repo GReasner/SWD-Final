@@ -2,7 +2,7 @@ import java.awt.geom.Point2D;
 import java.util.List;
 import java.util.Map;
 
-public enum Sprites {
+public enum Sprite {
 
     SQUIRREL(1,"Squirrel", "images/sprites/squirrel.png",110,80,
             Map.of("F1.jpg", List.of(
@@ -57,7 +57,7 @@ public enum Sprites {
     private final Map<String, List<Point2D>> spawnPointsByMap;
 
 
-    Sprites(int ID, String displayName, String imagePath, double width, double height, Map<String, List<Point2D>> spawnPointsByMap) {
+    Sprite(int ID, String displayName, String imagePath, double width, double height, Map<String, List<Point2D>> spawnPointsByMap) {
         this.ID = ID;
         this.displayName = displayName;
         this.imagePath = imagePath;
