@@ -162,8 +162,6 @@ public enum Sprite {
         return ID;
     }
 
-
-
     public String getDisplayName() {
         return displayName;
     }
