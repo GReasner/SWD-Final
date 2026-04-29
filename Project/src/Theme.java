@@ -3,9 +3,9 @@ import java.util.Random;
 
 public class Theme {
     private final ThemeType type;
-    private final List<String> backgroundFiles;
+    private final List<Background> backgroundFiles;
 
-    public Theme(ThemeType type, List<String> backgroundFiles) {
+    public Theme(ThemeType type, List<Background> backgroundFiles) {
         this.type = type;
         this.backgroundFiles = backgroundFiles;
     }
@@ -14,7 +14,7 @@ public class Theme {
         return type;
     }
 
-    public List<String> getBackgroundFiles() {
+    public List<Background> getBackgroundFiles() {
         return backgroundFiles;
     }
 
