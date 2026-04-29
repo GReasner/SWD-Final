@@ -1,17 +1,18 @@
+import java.util.List;
+import java.util.concurrent.*;
 
 public class GameRoom {
 
     private int roomID;
-
     private String theme;
-
     private int playerCount;
-
     private int spectatorCount;
-
     private int roundCount;
-
     private boolean inProgress; // still running or complete
+
+    // CopyOnWriteArray from google search / stack overflow
+    private final List<Player> players = new CopyOnWriteArrayList<>();
+    private final List<Player> spectators = new CopyOnWriteArrayList<>();
 
     public GameRoom(){
 

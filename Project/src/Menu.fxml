@@ -15,7 +15,7 @@
          <children>
             <ImageView fitHeight="400.0" fitWidth="615.0" layoutX="-17.0" layoutY="-1.0" pickOnBounds="true">
                <image>
-                  <Image url="@images/MenuImage.png" />
+                  <Image url="@images/menu/MenuImage.png" />
                </image>
             </ImageView>
             <VBox alignment="CENTER" layoutX="240.0" layoutY="167.0" prefHeight="200.0" prefWidth="100.0" spacing="40.0">
