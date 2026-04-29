@@ -2,15 +2,10 @@
 public class GameRoom {
 
     private int roomID;
-
     private String theme;
-
     private int playerCount;
-
     private int spectatorCount;
-
     private int roundCount;
-
     private boolean inProgress; // still running or complete
 
     public GameRoom(){
