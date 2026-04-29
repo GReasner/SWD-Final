@@ -56,6 +56,8 @@ public enum Sprite {
     private final double height;
     private final Map<String, List<Point2D>> spawnPointsByMap;
 
+    private boolean claimed;
+
 
     Sprite(int ID, String displayName, String imagePath, double width, double height, Map<String, List<Point2D>> spawnPointsByMap) {
         this.ID = ID;
@@ -65,6 +67,7 @@ public enum Sprite {
         this.height = height;
         this.hitboxRadius = setHitboxRadius();
         this.spawnPointsByMap = spawnPointsByMap;
+        claimed = false;
     }
 
     // dynamically set hit box circle based on longest side length
@@ -75,6 +78,10 @@ public enum Sprite {
         else {
             return width;
         }
+    }
+
+    public void setClaimed(){
+        claimed = true;
     }
 
     public double getHitBox() {
