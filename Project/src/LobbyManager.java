@@ -24,5 +24,8 @@ public class LobbyManager {
         return "P" + nextPlayerNumber.getCount();
     }
 
+    public void removeRoom(String roomId) {
+        gameRooms.remove(roomId);
+    }
 
 }

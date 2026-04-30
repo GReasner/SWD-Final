@@ -3,19 +3,24 @@ import java.util.concurrent.*;
 
 public class GameRoom {
 
-    private int roomID;
+    private String roomID;
     private String theme;
     private int playerCount;
     private int spectatorCount;
     private int roundCount;
     private boolean inProgress; // still running or complete
 
+    private final LobbyManager lobbyManager;
+
+    private GameState state;
+
     // CopyOnWriteArray from google search / stack overflow
     private final List<Player> players = new CopyOnWriteArrayList<>();
     private final List<Player> spectators = new CopyOnWriteArrayList<>();
 
-    public GameRoom(){
-
+    public GameRoom(String roomID, LobbyManager lobbyManager){
+        this.roomID = roomID;
+        this.lobbyManager = lobbyManager;
     }
 
     public void postLobbyUpdate() {
@@ -46,10 +51,28 @@ public class GameRoom {
         }
     }
 
-    public int getRoomID() {
+
+    public void removePlayer(Player player) {
+        players.remove(player);
+        spectators.remove(player);
+
+        postLobbyUpdate();
+
+        if (players.isEmpty()) {
+            closeRoom();
+        }
+    }
+
+    private void closeRoom() {
+        state = GameState.OVER;
+
+        lobbyManager.removeRoom(roomID);
+    }
+
+    public String getRoomID() {
         return roomID;
     }
-    private void setRoomID(int newID){
+    private void setRoomID(String newID){
         this.roomID = newID;
     }
 
