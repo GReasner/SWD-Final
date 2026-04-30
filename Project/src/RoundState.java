@@ -16,15 +16,34 @@ public class RoundState {
         this.claimedDifferences = new HashSet<>();
     }
 
+    public synchronized ClickResult validateClick(String playerId, BackgroundSide side, double x, double y) {
+        ActiveSprite clickedSprite = findClickedSprite(side, x, y);
+
+        if (clickedSprite == null) {
+            return ClickResult.miss();
+        }
+
+        SpriteSpawnKey key = clickedSprite.getKey();
+
+        if (claimedDifferences.contains(key)) {
+            return ClickResult.alreadyClaimed(clickedSprite);
+        }
+
+        boolean existsOnOppositeSide = existsOnSide(side.opposite(), key);
+
+        if (existsOnOppositeSide) {
+            return ClickResult.notDifferent(clickedSprite);
+        }
+
+        clickedSprite.claim(playerId);
+        claimedDifferences.add(key);
+
+        return ClickResult.correct(clickedSprite);
+    }
+
     private ActiveSprite findClickedSprite(BackgroundSide side, double x, double y) {
 
-        List<ActiveSprite> sprites;
-
-        if (side == BackgroundSide.LEFT) {
-            sprites = leftSprites;
-        } else {
-            sprites = rightSprites;
-        }
+        List<ActiveSprite> sprites = getSpritesForSide(side);
 
         for (ActiveSprite sprite : sprites) {
             if (sprite.containsClick(x, y)) {
@@ -33,6 +52,27 @@ public class RoundState {
         }
 
         return null;
+    }
+
+    private boolean existsOnSide(BackgroundSide side, SpriteSpawnKey key) {
+
+        List<ActiveSprite> sprites = getSpritesForSide(side);
+
+        for (ActiveSprite sprite : sprites) {
+            if (sprite.getKey().equals(key)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private List<ActiveSprite> getSpritesForSide(BackgroundSide side) {
+        if (side == BackgroundSide.LEFT) {
+            return leftSprites;
+        } else {
+            return rightSprites;
+        }
     }
 
     public List<ActiveSprite> getLeftSprites() {

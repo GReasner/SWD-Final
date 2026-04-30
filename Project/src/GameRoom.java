@@ -14,6 +14,7 @@ public class GameRoom {
     private final ThemeType themeType;
     private String currentBackgroundId;
     private String currentBackgroundPath;
+    private RoundState currentRoundState;
 
     private final LobbyManager lobbyManager;
 
