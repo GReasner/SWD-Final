@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.ArrayList;
 
 public class ClientHandler implements Runnable{
 
@@ -32,6 +33,30 @@ public class ClientHandler implements Runnable{
 
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private void executeCommand(String message) throws IOException {
+
+        String[] parts = message.split("\\|");
+
+        String command = parts[0];
+
+        try {
+            if (command.equals("LIST")) {
+                sendData(getDrawingNames());
+            } else if (command.equals("LOAD")) {
+                String drawingName = (String) input.readObject();
+                sendData(readDrawingFile(drawingName));
+            } else if (command.equals("SAVE")) {
+                String drawingName = (String) input.readObject();
+
+                ArrayList<String> drawingData = (ArrayList<String>) input.readObject();
+
+                writeDrawingFile(drawingName, drawingData);
+            }
+        } catch (ClassNotFoundException classNotFoundException) {
+            System.err.println("Unknown object type received");
         }
     }
 
