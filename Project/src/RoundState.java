@@ -16,4 +16,30 @@ public class RoundState {
         this.claimedDifferences = new HashSet<>();
     }
 
+    private ActiveSprite findClickedSprite(BackgroundSide side, double x, double y) {
+
+        List<ActiveSprite> sprites;
+
+        if (side == BackgroundSide.LEFT) {
+            sprites = leftSprites;
+        } else {
+            sprites = rightSprites;
+        }
+
+        for (ActiveSprite sprite : sprites) {
+            if (sprite.containsClick(x, y)) {
+                return sprite;
+            }
+        }
+
+        return null;
+    }
+
+    public List<ActiveSprite> getLeftSprites() {
+        return leftSprites;
+    }
+
+    public List<ActiveSprite> getRightSprites() {
+        return rightSprites;
+    }
 }

@@ -26,6 +26,10 @@ public class ActiveSprite {
         this.claimedByPlayerId = playerId;
     }
 
+    public boolean containsClick(double x, double y) {
+        return position.distance(x, y) <= sprite.getHitBox();
+    }
+
     public Sprite getSprite() {
         return sprite;
     }
