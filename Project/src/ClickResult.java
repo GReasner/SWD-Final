@@ -8,6 +8,10 @@ public class ClickResult {
         this.activeSprite = activeSprite;
     }
 
+    public boolean isCorrect() {
+        return resultType.equals("CORRECT");
+    }
+
     public static ClickResult correct(ActiveSprite activeSprite) {
         return new ClickResult("CORRECT", activeSprite);
     }
