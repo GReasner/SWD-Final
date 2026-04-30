@@ -147,7 +147,7 @@ public enum Sprite {
             )
     ),
     // SEAGULL not needed I made it an underwater theme.
-    TREASURE_CHEST(10,"Starfish", "images/sprites/Starfish.png",100,90,
+    TREASURE_CHEST(10,"TreasureChest", "images/sprites/TreasureChest.png",100,90,
             Map.of("O1.jpg", List.of(
                             new Point2D.Double(250,640),    // To left on stone floor.
                             new Point2D.Double(600,660),    // center near steps.
@@ -168,15 +168,28 @@ public enum Sprite {
                             new Point2D.Double(586,450)     // floor.
                     ),
                     "O2.jpg",List.of(
-                            new Point2D.Double(200,300),    // left of shipwreck
-                            new Point2D.Double(700,200),   // above shipwreck.
-                            new Point2D.Double(1050,350),   // right of shipwreck.
-                            new Point2D.Double(400,450)    // By anchor.
+                            new Point2D.Double(200,250),    // left from middle.
+                            new Point2D.Double(600,300),   // near shipwreck.
+                            new Point2D.Double(950,280),   // right from middle.
+                            new Point2D.Double(400,400)    // By anchor.
                     )
             )
-    ),,
-    SCUBADIVER,
-
+    ),
+    SCUBADIVER(12,"ScubaDiver", "images/sprites/ScubaDiver.png",80,110,
+            Map.of("O1.jpg", List.of(
+                            new Point2D.Double(280,350),    // left ruins.
+                            new Point2D.Double(640,300),    // center between ruins.
+                            new Point2D.Double(950,380),    // right ruins.
+                            new Point2D.Double(450,500)     // closer to floor might be center floor.
+                    ),
+                    "O2.jpg",List.of(
+                            new Point2D.Double(300,320),    // near wreck.
+                            new Point2D.Double(650,380),   // above shipwreck.
+                            new Point2D.Double(950,380),   // right from center.
+                            new Point2D.Double(234,450)    // close to anchor.
+                    )
+            )
+    ),
 
     ROCKETSHIP,
     UFO,
