@@ -306,11 +306,87 @@ public enum Sprite {
             )
     ),
 
-    RED_CAR,
-    BLUE_CAR,
-    BUS,
-    PERSON_WALKING_1,
-    PERSON_WALKING_2,
+    // CITY SPRITES.
+    RED_CAR(20,"RedCar", "images/sprites/RedCar.png",100,60,
+            Map.of("C1.jpg", List.of(
+
+                            new Point2D.Double(520,680),    // Close left
+                            new Point2D.Double(680,680),    // close right
+                            new Point2D.Double(560,560),    // mid left
+                            new Point2D.Double(660,490)     // Far back.
+                    ),
+                    "C2.jpg",List.of(
+                            new Point2D.Double(900,670),    // Close right
+                            new Point2D.Double(980,580),   // on curving road.
+                            new Point2D.Double(1050,490),   // up the main road.
+                            new Point2D.Double(1100,420)    // Far road.
+                    )
+            )
+    ),
+    BLUE_CAR(21,"BlueCar", "images/sprites/BlueCar.png",100,60,
+            Map.of("C1.jpg", List.of(
+
+                            new Point2D.Double(580,660),    // Close left
+                            new Point2D.Double(720,660),    // Close right.
+                            new Point2D.Double(600,540),    // mid of road.
+                            new Point2D.Double(640,470)     // far road.
+                    ),
+                    "C2.jpg",List.of(
+                            new Point2D.Double(950,655),    // Close bottom of road.
+                            new Point2D.Double(1010,570),   // Mid road.
+                            new Point2D.Double(1070,480),   // Up road
+                            new Point2D.Double(1130,410)    // near crosswalk.
+                    )
+            )
+    ),
+    BUS(22,"Bus", "images/sprites/Bus.png",130,65,
+            Map.of("C1.jpg", List.of(
+
+                            new Point2D.Double(610,670),    // Close center of road.
+                            new Point2D.Double(625,555),    // mid of road.
+                            new Point2D.Double(635,555)    // Far road small.
+                            //new Point2D.Double(1150,630)     // BR
+                    ),
+                    "C2.jpg",List.of(
+                            new Point2D.Double(970,660),    // Close road bottom.
+                            new Point2D.Double(1020,550),   // Mid road
+                            new Point2D.Double(1080,450)   // Far road.
+                            //new Point2D.Double(1150,630)    // BR
+                    )
+            )
+    ),
+    PERSON_WALKING_1(23,"PersonWalking1", "images/sprites/PersonWalking1.png",45,90,
+            Map.of("C1.jpg", List.of(
+
+                            new Point2D.Double(140,600),    // close left side walk.
+                            new Point2D.Double(220,560),    // mid left sidewalk.
+                            new Point2D.Double(1000,595),    // Close right sidewalk
+                            new Point2D.Double(920,555)     // Mid right sidewalk
+                    ),
+                    "C2.jpg",List.of(
+                            new Point2D.Double(250,570),    // Park path close.
+                            new Point2D.Double(450,490),   // Mid park path.
+                            new Point2D.Double(620,430),   // Near flower bed.
+                            new Point2D.Double(820,510)    // Sidewalk near road edge.
+                    )
+            )
+    ),
+    PERSON_WALKING_2(24,"PersonWalking2", "images/sprites/PersonWalking2.png",45,90,
+            Map.of("C1.jpg", List.of(
+
+                            new Point2D.Double(100,100),    // Close left sidewalk.
+                            new Point2D.Double(1150,80),    // Mid left side walk
+                            new Point2D.Double(100,620),    // close right sidewalk.
+                            new Point2D.Double(1150,630)     // mid right sidewalk.
+                    ),
+                    "C2.jpg",List.of(
+                            new Point2D.Double(320,560),    // Same as last Person 1.
+                            new Point2D.Double(520,480),
+                            new Point2D.Double(700,420),
+                            new Point2D.Double(780,500)
+                    )
+            )
+    ),
     ;
 
 
