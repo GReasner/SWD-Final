@@ -1,5 +1,5 @@
-import java.util.List;
-import java.util.Timer;
+import java.awt.geom.Point2D;
+import java.util.*;
 import java.util.concurrent.*;
 
 public class GameRoom {
@@ -10,6 +10,10 @@ public class GameRoom {
     private int spectatorCount;
     private int roundCount;
     private boolean inProgress; // still running or complete
+
+    private final ThemeType themeType;
+    private String currentBackgroundId;
+    private String currentBackgroundPath;
 
     private final LobbyManager lobbyManager;
 
@@ -22,9 +26,10 @@ public class GameRoom {
     //timer from google search AI result
     private Timer roundTimer;
 
-    public GameRoom(String roomID, LobbyManager lobbyManager, List<ActiveSprite> activeSprites){
+    public GameRoom(String roomID, LobbyManager lobbyManager, ThemeType themeType){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
+        this.themeType = themeType;
 
         // CopyOnWriteArray from google search / stack overflow
         this.players = new CopyOnWriteArrayList<>();
