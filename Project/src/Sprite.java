@@ -192,13 +192,119 @@ public enum Sprite {
     ),
 
     // S
-    ROCKETSHIP,
-    UFO,
-    SHOOTING_STAR,
-    BLUE_PLANET,
-    GREEN_PLANET,
-    YELLOW_PLANET,
-    VOYAGER,
+    // For lvl 2 comments they are just in general direction.
+    // All sprites have a good amount of spawn points so collisions shouldn't happen.
+    ROCKETSHIP(13,"RocketShip", "images/sprites/RocketShip.png",80,120,
+            Map.of("S1.jpg", List.of(
+                            new Point2D.Double(150,200),    // TL
+                            new Point2D.Double(1050,180),    // TR
+                            new Point2D.Double(200,500),    // BL
+                            new Point2D.Double(1000,520)     // BR
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(200,150),    // TL
+                            new Point2D.Double(1000,200),   // TR
+                            new Point2D.Double(300,500),   // BL
+                            new Point2D.Double(900,550)    // BR
+                    )
+            )
+    ),
+    UFO(14,"Ufo", "images/sprites/Ufo.png",100,70,
+            Map.of("S1.jpg", List.of(
+                            // Closer to station spawns.
+                            new Point2D.Double(250,150),    // L
+                            new Point2D.Double(950,170),    // R
+                            new Point2D.Double(180,400),    // L
+                            new Point2D.Double(1050,420)     // R
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(200,150),    // TL
+                            new Point2D.Double(1000,200),   // TR
+                            new Point2D.Double(310,500),   // BL
+                            new Point2D.Double(1000,500)    // BR
+                    )
+            )
+    ),
+    SHOOTING_STAR(15,"ShootingStar", "images/sprites/ShootingStar.png",110,50,
+            Map.of("S1.jpg", List.of(
+
+                            new Point2D.Double(200,80),    // TL
+                            new Point2D.Double(600,60),    // TC
+                            new Point2D.Double(1000,100),    // TL
+                            new Point2D.Double(150,600)     // BL
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(150,70),    // TL
+                            new Point2D.Double(550,50),   // TC
+                            new Point2D.Double(1050,90),   // TR
+                            new Point2D.Double(900,600)    // BR
+                    )
+            )
+    ),
+    BLUE_PLANET(16,"BluePlanet", "images/sprites/BluePlanet.png",100,100,
+            Map.of("S1.jpg", List.of(
+
+                            new Point2D.Double(120,150),    // TL
+                            new Point2D.Double(1100,180),    // TR
+                            new Point2D.Double(130,580),    // BL
+                            new Point2D.Double(1080,560)     // BR
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(150,120),    // TL
+                            new Point2D.Double(1050,150),   // TR
+                            new Point2D.Double(120,600),   // BL
+                            new Point2D.Double(1100,580)    // BR
+                    )
+            )
+    ),
+    GREEN_PLANET(17,"GreenPlanet", "images/sprites/GreenPlanet.png",100,100,
+            Map.of("S1.jpg", List.of(
+
+                            new Point2D.Double(150,120),    // TL
+                            new Point2D.Double(1050,200),    // TR
+                            new Point2D.Double(180,550),    // BL
+                            new Point2D.Double(1000,570)     // BR
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(120,180),    // TL
+                            new Point2D.Double(1080,120),   // TR
+                            new Point2D.Double(150,560),   // BL
+                            new Point2D.Double(1050,600)    // BR
+                    )
+            )
+    ),
+    YELLOW_PLANET(18,"YellowPlanet", "images/sprites/YellowPlanet.png",100,100,
+            Map.of("S1.jpg", List.of(
+
+                            new Point2D.Double(180,180),    // TL
+                            new Point2D.Double(1000,150),    // TR
+                            new Point2D.Double(150,520),    // BL
+                            new Point2D.Double(1050,540)     // BR
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(200,130),    // TL
+                            new Point2D.Double(1000,170),   // TR
+                            new Point2D.Double(180,580),   // BL
+                            new Point2D.Double(1020,560)    // BR
+                    )
+            )
+    ),
+    GALAXY(19,"Galaxy", "images/sprites/Galaxy.png",90,70,
+            Map.of("S1.jpg", List.of(
+
+                            new Point2D.Double(100,100),    // TL
+                            new Point2D.Double(1150,80),    // TR
+                            new Point2D.Double(100,620),    // BL
+                            new Point2D.Double(1150,630)     // BR
+                    ),
+                    "S2.jpg",List.of(
+                            new Point2D.Double(100,100),    // TL
+                            new Point2D.Double(1150,80),   // TR
+                            new Point2D.Double(100,620),   // BL
+                            new Point2D.Double(1150,630)    // BR
+                    )
+            )
+    ),
 
     RED_CAR,
     BLUE_CAR,

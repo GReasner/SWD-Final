@@ -26,7 +26,7 @@ public class ThemeLoader {
                     new Background("S2.jpg", "/images/levels/space/S2.jpg")),
 
                     List.of(Sprite.ROCKETSHIP, Sprite.UFO, Sprite.SHOOTING_STAR, Sprite.BLUE_PLANET,
-                            Sprite.GREEN_PLANET, Sprite.YELLOW_PLANET, Sprite.VOYAGER
+                            Sprite.GREEN_PLANET, Sprite.YELLOW_PLANET, Sprite.GALAXY
                     ));
 
             case CITY -> new Theme(ThemeType.CITY,List.of(
