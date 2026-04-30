@@ -42,7 +42,7 @@ public enum Sprite {
                             new Point2D.Double(780,630),    // Grass besides stream.
                             new Point2D.Double(850,590),   // On rock stream
                             new Point2D.Double(920,610),   // Streams side.
-                            new Point2D.Double(600,1620)   // Again by stream.
+                            new Point2D.Double(600,620)   // Again by stream.
                     ),
                     "F2.jpg",List.of(
                             new Point2D.Double(910,590),    // Pond edge center.
@@ -101,7 +101,7 @@ public enum Sprite {
     ),
 
     // START OF OCEAN SPRITES.
-    GOLDFISH(7,"Goldfish", "images/sprites/Goldfish.png",70,60,
+    GOLDFISH(7,"Goldfish", "images/sprites/Goldfish.png",80,65,
             Map.of("O1.jpg", List.of(
                             new Point2D.Double(300,300),    // Middle of the water left of the ruins.
                             new Point2D.Double(640,250),    // mid water center.
@@ -116,7 +116,7 @@ public enum Sprite {
                     )
             )
     ),
-    CLOWNFISH(8,"Clownfish", "images/sprites/Clownfish.png",75,65,
+    CLOWNFISH(8,"Clownfish", "images/sprites/Clownfish.png",85,65,
             Map.of("O1.jpg", List.of(
                             new Point2D.Double(180,350),    // near left coral.
                             new Point2D.Double(850,300),    // near right coral
@@ -147,7 +147,7 @@ public enum Sprite {
             )
     ),
     // SEAGULL not needed I made it an underwater theme.
-    TREASURE_CHEST(10,"TreasureChest", "images/sprites/TreasureChest.png",100,90,
+    TREASURE_CHEST(10,"TreasureChest", "images/sprites/TreasureChest.png",110,90,
             Map.of("O1.jpg", List.of(
                             new Point2D.Double(250,640),    // To left on stone floor.
                             new Point2D.Double(600,660),    // center near steps.
@@ -160,7 +160,7 @@ public enum Sprite {
                     )
             )
     ),
-    TURTLE(11,"Turtle", "images/sprites/Turtle.png",90,80,
+    TURTLE(11,"Turtle", "images/sprites/Turtle.png",100,75,
             Map.of("O1.jpg", List.of(
                             new Point2D.Double(350,280),    // More to the left.
                             new Point2D.Double(750,330),    // More to right.
@@ -257,7 +257,7 @@ public enum Sprite {
                     )
             )
     ),
-    GREEN_PLANET(17,"GreenPlanet", "images/sprites/GreenPlanet.png",100,100,
+    GREEN_PLANET(17,"GreenPlanet", "images/sprites/GreenPlanet.png",80,80,
             Map.of("S1.jpg", List.of(
 
                             new Point2D.Double(150,120),    // TL
@@ -344,7 +344,7 @@ public enum Sprite {
 
                             new Point2D.Double(610,670),    // Close center of road.
                             new Point2D.Double(625,555),    // mid of road.
-                            new Point2D.Double(635,555)    // Far road small.
+                            new Point2D.Double(635,460)    // Far road small.
                             //new Point2D.Double(1150,630)     // BR
                     ),
                     "C2.jpg",List.of(
@@ -374,10 +374,10 @@ public enum Sprite {
     PERSON_WALKING_2(24,"PersonWalking2", "images/sprites/PersonWalking2.png",45,90,
             Map.of("C1.jpg", List.of(
 
-                            new Point2D.Double(100,100),    // Close left sidewalk.
-                            new Point2D.Double(1150,80),    // Mid left side walk
-                            new Point2D.Double(100,620),    // close right sidewalk.
-                            new Point2D.Double(1150,630)     // mid right sidewalk.
+                            new Point2D.Double(190,590),    // Close left sidewalk.
+                            new Point2D.Double(270,550),    // Mid left side walk
+                            new Point2D.Double(1060,585),    // close right sidewalk.
+                            new Point2D.Double(970,545)     // mid right sidewalk.
                     ),
                     "C2.jpg",List.of(
                             new Point2D.Double(320,560),    // Same as last Person 1.
