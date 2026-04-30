@@ -18,6 +18,34 @@ public class GameRoom {
 
     }
 
+    public void postLobbyUpdate() {
+        postMessage("LOBBY_UPDATE|" + getLobbyMessage());
+    }
+
+    private String getLobbyMessage() {
+        StringBuilder builder = new StringBuilder();
+
+        builder.append(roomID).append("|");
+        builder.append(theme).append("|");
+        builder.append(roundCount).append("/3|");
+
+        for (Player player : players) {
+            builder.append(player.getName()).append(",");
+        }
+
+        return builder.toString();
+    }
+
+    public void postMessage(String message) {
+        for (Player player : players) {
+            player.send(message);
+        }
+
+        for (Player spectator : spectators) {
+            spectator.send(message);
+        }
+    }
+
     public int getRoomID() {
         return roomID;
     }

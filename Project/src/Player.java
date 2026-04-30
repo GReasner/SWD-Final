@@ -12,15 +12,20 @@ public class Player {
 
     private boolean isSpectator;
 
+    private final ClientHandler connection;
 
-    public Player (int ID, String name, Color color, boolean spectator){
+
+    public Player (int ID, String name, Color color, boolean spectator, ClientHandler connection){
         this.ID = ID;
         this.name = name;
         this.color = color;
         this.isSpectator = spectator;
+        this.connection = connection;
     }
 
-
+    public void send(String message) {
+        connection.send(message);
+    }
 
     public int getID() {
         return ID;

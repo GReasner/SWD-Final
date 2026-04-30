@@ -35,4 +35,10 @@ public class ClientHandler implements Runnable{
         }
     }
 
+    public void send(String message) {
+        if (output != null) {
+            output.println(message);
+        }
+    }
+
 }
