@@ -41,4 +41,23 @@ public class ClientHandler implements Runnable{
         }
     }
 
+    private void handleLeaveRoom() {
+        if (currentRoom != null) {
+            currentRoom.removePlayer(player);
+            currentRoom = null;
+            send("LEFT_ROOM");
+        }
+    }
+
+
+    private void disconnect() {
+        if (currentRoom != null && player != null) {
+            currentRoom.removePlayer(player);
+        }
+
+        try {
+            socket.close();
+        } catch (IOException ignored) {
+        }
+    }
 }

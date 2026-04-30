@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Timer;
 import java.util.concurrent.*;
 
 public class GameRoom {
@@ -14,13 +15,26 @@ public class GameRoom {
 
     private GameState state;
 
-    // CopyOnWriteArray from google search / stack overflow
-    private final List<Player> players = new CopyOnWriteArrayList<>();
-    private final List<Player> spectators = new CopyOnWriteArrayList<>();
+    private final List<Player> players;
+    private final List<Player> spectators;
+    private final List<ActiveSprite> activeSprites;
 
-    public GameRoom(String roomID, LobbyManager lobbyManager){
+    //timer from google search AI result
+    private Timer roundTimer;
+
+    public GameRoom(String roomID, LobbyManager lobbyManager, List<ActiveSprite> activeSprites){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
+
+        // CopyOnWriteArray from google search / stack overflow
+        this.players = new CopyOnWriteArrayList<>();
+        this.spectators = new CopyOnWriteArrayList<>();
+
+        this.activeSprites = new CopyOnWriteArrayList<>();
+
+
+        this.state = GameState.WAITING;
+        this.roundCount = 0;
     }
 
     public void postLobbyUpdate() {
