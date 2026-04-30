@@ -191,6 +191,7 @@ public enum Sprite {
             )
     ),
 
+    // S
     ROCKETSHIP,
     UFO,
     SHOOTING_STAR,
