@@ -42,28 +42,57 @@ public class ClientHandler implements Runnable{
 
         String command = parts[0];
 
-        try {
-            if (command.equals("LIST")) {
-                sendData(getDrawingNames());
-            } else if (command.equals("LOAD")) {
-                String drawingName = (String) input.readObject();
-                sendData(readDrawingFile(drawingName));
-            } else if (command.equals("SAVE")) {
-                String drawingName = (String) input.readObject();
+        if (command.equals("CREATE_ROOM")) {
+            handleCreateRoom();
 
-                ArrayList<String> drawingData = (ArrayList<String>) input.readObject();
+        } else if (command.equals("GET_ROOMS")) {
+            handleGetRooms();
 
-                writeDrawingFile(drawingName, drawingData);
-            }
-        } catch (ClassNotFoundException classNotFoundException) {
-            System.err.println("Unknown object type received");
+        } else if (command.equals("SPECTATE_ROOM")) {
+            handleSpectateRoom();
+
+        } else if (command.equals("JOIN_ROOM")) {
+            handleJoinRoom();
+
+        } else if (command.equals("LEAVE_ROOM")){
+            handleLeaveRoom();
+
+        } else if (command.equals("START_GAME")) {
+            handleStartGame();
+
+        } else if (command.equals("CLICK")) {
+            // handle click
+
         }
+
+
+
     }
 
     public void send(String message) {
         if (output != null) {
             output.println(message);
         }
+    }
+
+    private void handleCreateRoom(){
+
+    }
+
+    private void handleStartGame(){
+
+    }
+
+    private void handleGetRooms(){
+
+    }
+
+    private void handleJoinRoom(){
+
+    }
+
+    private void handleSpectateRoom(){
+
     }
 
     private void handleLeaveRoom() {
