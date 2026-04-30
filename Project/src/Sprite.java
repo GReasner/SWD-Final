@@ -131,12 +131,12 @@ public enum Sprite {
                     )
             )
     ),
-    STARFISH(9,"Starfish", "images/sprites/Starfish.png",70,60,
+    STARFISH(9,"Starfish", "images/sprites/Starfish.png",80,80,
             Map.of("O1.jpg", List.of(
-                            new Point2D.Double(300,300),    // Middle of the water left of the ruins.
-                            new Point2D.Double(640,250),    // mid water center.
-                            new Point2D.Double(950,320),    // mid water right ruins
-                            new Point2D.Double(450,400)     // Should be near coral(coral spawn)
+                            new Point2D.Double(200,630),    // Stone floor left.
+                            new Point2D.Double(500,650),    // center floor.
+                            new Point2D.Double(850,640),    // Stone floor right.
+                            new Point2D.Double(1100,620)     // Attached to right wall.
                     ),
                     "O2.jpg",List.of(
                             new Point2D.Double(200,300),    // left of shipwreck
