@@ -3,6 +3,8 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import javafx.event.EventHandler;
@@ -36,6 +38,7 @@ public class GameWindowLocalController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle){
         GameRoom localGame = new GameRoom(); //Creates new gameroom object
         localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
+        loadBackground(localGame.getBackgroundPath());
         startTimer(); //Starts the timer
     }
 
@@ -57,5 +60,14 @@ public class GameWindowLocalController implements Initializable {
         }));
         timeline.setCycleCount(timeline.INDEFINITE);
         timeline.play();
+    }
+
+    private void loadBackground(String imagePath){
+        Image background = new Image(imagePath);
+        ImageView imageView = new ImageView(background);
+        imageView.setPreserveRatio(false);
+        imageView.fitWidthProperty().bind(gamePane.widthProperty());
+        imageView.fitHeightProperty().bind(gamePane.heightProperty());
+        gamePane.getChildren().add(imageView);
     }
 }

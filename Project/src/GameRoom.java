@@ -333,6 +333,7 @@ public class GameRoom {
         this.theme = theme;
     }
 
+    public String getBackgroundPath(){return currentBackgroundPath;}
     // CHANGED THIS TO PLAYERS.SIZE.
     public int getPlayerCount() {
         return players.size();
