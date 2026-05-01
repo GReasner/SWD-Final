@@ -14,8 +14,8 @@ public class Player {
 
     private final ClientHandler connection;
 
-    // 6 colors.
-    private final String[] Colors = {"BLUE", "RED", "YELLOW", "GREEN","ORANGE","PURPLE"};
+    // 6 colors same for all players.
+    private final static String[] Colors = {"BLUE", "RED", "YELLOW", "GREEN","ORANGE","PURPLE"};
 
 
     public Player (int ID, String name, boolean spectator, ClientHandler connection){
@@ -63,7 +63,8 @@ public class Player {
         this.score = newScore;
     }
 
-    private void addScore(int score){
+    // Changed to public so game room can call.
+    public void addScore(int score){
         this.score += score;
     }
 
