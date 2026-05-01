@@ -1,9 +1,12 @@
+import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
-
+import javafx.util.Duration;
+import javafx.event.EventHandler;
+import javafx.event.ActionEvent;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Random;
@@ -33,14 +36,33 @@ public class GameWindowLocalController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
         randomizeBackground();
+        startTimer();
     }
 
+    //The randomizeBackgreund function first selects a random themeType.
     private void randomizeBackground(){
         //Stores all possible theme types
         ThemeType[] themeTypes = {ThemeType.OCEAN, ThemeType.FOREST, ThemeType.SPACE, ThemeType.CITY};
         //Randomly selects one of the themes
         ThemeType currentTheme = themeTypes[new Random().nextInt(4)];
 
+    }
 
+    //The timer function utilizes Timeline to countdown from 60 seconds, and then stops and will queue a gameover method
+    //Methods were accessed also through Timelines oracle docs
+    private void startTimer(){
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), new EventHandler<ActionEvent>(){
+            public void handle(ActionEvent event){
+                timeValue--;
+                timer.setText("Timer: " + timeValue);
+
+                if(timeValue == 0){
+                    timeline.stop();
+                }
+
+            }
+        }));
+        timeline.setCycleCount(timeline.INDEFINITE);
+        timeline.play();
     }
 }
