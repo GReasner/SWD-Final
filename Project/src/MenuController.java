@@ -26,7 +26,8 @@ public class MenuController {
     @FXML
     private void instructionsButtonPressed(ActionEvent event){
         try{
-        switchScene("Instructions.fxml", event);}catch(Exception e){
+        switchScene("Instructions.fxml", event);
+        }catch(Exception e){
             System.out.println("Cannot load instruction file");
         }
     }
@@ -36,6 +37,7 @@ public class MenuController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene scene = new Scene(root);
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 }
