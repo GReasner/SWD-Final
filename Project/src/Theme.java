@@ -4,10 +4,13 @@ import java.util.Random;
 public class Theme {
     private final ThemeType type;
     private final List<Background> backgroundFiles;
+    private final List<Sprite> sprites;
 
-    public Theme(ThemeType type, List<Background> backgroundFiles) {
+
+    public Theme(ThemeType type, List<Background> backgroundFiles, List<Sprite> sprites) {
         this.type = type;
         this.backgroundFiles = backgroundFiles;
+        this.sprites = sprites;
     }
 
     public ThemeType getType() {
@@ -25,3 +28,4 @@ public class Theme {
         return backgroundFiles.get(file.nextInt(fileCount));
     }
 }
+
