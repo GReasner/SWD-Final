@@ -29,11 +29,7 @@
                <font>
                   <Font size="36.0" />
                </font></Label>
-            <Label text="In Local Play, each find is a point!">
-               <font>
-                  <Font size="36.0" />
-               </font></Label>
-            <Label text="In Online mode, time is points!">
+            <Label text="In the game, each find is a point!">
                <font>
                   <Font size="36.0" />
                </font></Label>

@@ -28,7 +28,16 @@ public class MenuController {
         try{
         switchScene("Instructions.fxml", event);
         }catch(Exception e){
-            System.out.println("Cannot load instruction file");
+            System.out.println("Cannot load instruction fxml file");
+        }
+    }
+
+    @FXML
+    private void onlineButtonPressed(ActionEvent event){
+        try{
+
+        } catch (Exception e) {
+            System.out.println("Cannot load the online play fxml file");
         }
     }
 
