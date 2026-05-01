@@ -5,6 +5,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 public class GameWindowLocalController implements Initializable {
@@ -30,6 +32,15 @@ public class GameWindowLocalController implements Initializable {
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
+        randomizeBackground();
+    }
+
+    private void randomizeBackground(){
+        //Stores all possible theme types
+        ThemeType[] themeTypes = {ThemeType.OCEAN, ThemeType.FOREST, ThemeType.SPACE, ThemeType.CITY};
+        //Randomly selects one of the themes
+        ThemeType currentTheme = themeTypes[new Random().nextInt(4)];
+
 
     }
 }
