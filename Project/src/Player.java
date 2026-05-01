@@ -1,8 +1,6 @@
-import java.awt.*;
-
 public class Player {
 
-    private int ID;
+    private String ID;
 
     private String name;
 
@@ -18,7 +16,7 @@ public class Player {
     private final static String[] Colors = {"BLUE", "RED", "YELLOW", "GREEN","ORANGE","PURPLE"};
 
 
-    public Player (int ID, String name, boolean spectator, ClientHandler connection){
+    public Player (String ID, String name, boolean spectator, ClientHandler connection){
         this.ID = ID;
         this.name = name;
         this.color = colorPicker(ID);
@@ -39,7 +37,7 @@ public class Player {
         connection.send(message);
     }
 
-    public int getID() {
+    public String getID() {
         return ID;
     }
 

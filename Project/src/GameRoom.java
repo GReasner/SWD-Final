@@ -141,15 +141,25 @@ public class GameRoom {
     // handles player click.
     public void handleClick(Player player, BackgroundSide side, double x, double y)
     {
-        if(state == GameState.IN_ROUND)
-        {
-            ClickResult result = currentRoundState.validateClick(player.getID()+"",side,x,y);
-            postMessage("CLICK_RESULT|"+player.getID()+"|"+result.getResultType());
+        if(state == GameState.IN_ROUND) {
+            ClickResult result = currentRoundState.validateClick(player.getID(), side, x, y);
 
-            if(result.isCorrect())
-            {
+            if (result.isCorrect()) {
+
+                ActiveSprite activeSprite = result.getActiveSprite();
+
                 player.addScore(1);
-                postMessage("SCORE_UPDATE|"+player.getID()+"|"+player.getScore());
+
+                postMessage("DIFFERENCE_CLAIMED|" + side + "|" + activeSprite.getSprite().getID() + "|" + activeSprite.getSlotNumber()
+                        + "|" + activeSprite.getX() + "|" + activeSprite.getY() + "|" + player.getID() + "|" + player.getColor());
+
+                postScoreUpdate();
+
+                if (currentRoundState.allDifferencesClaimed()) {
+                    endRound();
+                }
+            } else {
+                player.send("CLICK_RESULT|" + result.getResultType());
             }
         }
     }
