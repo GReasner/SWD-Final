@@ -1,4 +1,5 @@
 import java.awt.geom.Point2D;
+import java.net.Socket;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -32,6 +33,7 @@ public class GameRoom {
     private static final int roundTime = 60;
     private static final int maxPlayers = 5;
 
+    //Constructor for Online/Server Play
     public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
@@ -46,6 +48,17 @@ public class GameRoom {
 
         this.state = GameState.WAITING;
         this.roundCount = 0;
+    }
+
+    //Default constructor that is used for local play
+    public GameRoom(){
+        this.activeSprites = new CopyOnWriteArrayList<>();
+        this.players = new CopyOnWriteArrayList<>();
+        this.spectators = new CopyOnWriteArrayList<>();
+
+        this.lobbyManager = new LobbyManager();
+        this.leader= null;
+
     }
 
     // Added add player method, only adds if game has not started.
@@ -99,7 +112,8 @@ public class GameRoom {
         startNextRound();
     }
 
-    private void generateRound() {
+    // Called in the constructor for local and online play
+    public void generateRound() {
         currentThemeType = selectRandomTheme();
 
         Theme theme = ThemeLoader.loadTheme(currentThemeType);

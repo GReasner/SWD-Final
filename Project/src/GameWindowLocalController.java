@@ -34,18 +34,12 @@ public class GameWindowLocalController implements Initializable {
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
-        randomizeBackground();
-        startTimer();
+        GameRoom localGame = new GameRoom(); //Creates new gameroom object
+        localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
+        startTimer(); //Starts the timer
     }
 
-    //The randomizeBackgreund function first selects a random themeType.
-    private void randomizeBackground(){
-        //Stores all possible theme types
-        ThemeType[] themeTypes = {ThemeType.OCEAN, ThemeType.FOREST, ThemeType.SPACE, ThemeType.CITY};
-        //Randomly selects one of the themes
-        ThemeType currentTheme = themeTypes[new Random().nextInt(4)];
 
-    }
 
     //The timer function utilizes Timeline to countdown from 60 seconds, and then stops and will queue a gameover method
     //Methods were accessed also through Timelines oracle docs
