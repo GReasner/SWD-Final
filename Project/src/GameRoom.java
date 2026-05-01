@@ -1,27 +1,98 @@
-import java.util.List;
+import java.awt.geom.Point2D;
+import java.util.*;
 import java.util.concurrent.*;
 
 public class GameRoom {
 
-    private int roomID;
+    private String roomID;
     private String theme;
     private int playerCount;
     private int spectatorCount;
     private int roundCount;
     private boolean inProgress; // still running or complete
 
-    // CopyOnWriteArray from google search / stack overflow
-    private final List<Player> players = new CopyOnWriteArrayList<>();
-    private final List<Player> spectators = new CopyOnWriteArrayList<>();
+    private final ThemeType themeType;
+    private String currentBackgroundId;
+    private String currentBackgroundPath;
+    private RoundState currentRoundState;
 
-    public GameRoom(){
+    private final LobbyManager lobbyManager;
 
+    private GameState state;
+
+    private final List<Player> players;
+    private final List<Player> spectators;
+    private final List<ActiveSprite> activeSprites;
+
+    //timer from google search AI result
+    private Timer roundTimer;
+
+    public GameRoom(String roomID, LobbyManager lobbyManager, ThemeType themeType){
+        this.roomID = roomID;
+        this.lobbyManager = lobbyManager;
+        this.themeType = themeType;
+
+        // CopyOnWriteArray from google search / stack overflow
+        this.players = new CopyOnWriteArrayList<>();
+        this.spectators = new CopyOnWriteArrayList<>();
+
+        this.activeSprites = new CopyOnWriteArrayList<>();
+
+
+        this.state = GameState.WAITING;
+        this.roundCount = 0;
     }
 
-    public int getRoomID() {
+    public void postLobbyUpdate() {
+        postMessage("LOBBY_UPDATE|" + getLobbyMessage());
+    }
+
+    private String getLobbyMessage() {
+        StringBuilder builder = new StringBuilder();
+
+        builder.append(roomID).append("|");
+        builder.append(theme).append("|");
+        builder.append(roundCount).append("/3|");
+
+        for (Player player : players) {
+            builder.append(player.getName()).append(",");
+        }
+
+        return builder.toString();
+    }
+
+    public void postMessage(String message) {
+        for (Player player : players) {
+            player.send(message);
+        }
+
+        for (Player spectator : spectators) {
+            spectator.send(message);
+        }
+    }
+
+
+    public void removePlayer(Player player) {
+        players.remove(player);
+        spectators.remove(player);
+
+        postLobbyUpdate();
+
+        if (players.isEmpty()) {
+            closeRoom();
+        }
+    }
+
+    private void closeRoom() {
+        state = GameState.OVER;
+
+        lobbyManager.removeRoom(roomID);
+    }
+
+    public String getRoomID() {
         return roomID;
     }
-    private void setRoomID(int newID){
+    private void setRoomID(String newID){
         this.roomID = newID;
     }
 
