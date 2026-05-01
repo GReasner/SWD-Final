@@ -21,6 +21,10 @@ public class Theme {
         return backgroundFiles;
     }
 
+    public List<Sprite> getSprites() {
+        return sprites;
+    }
+
     // Changed String to Background(obj), Supposed to return a background.
     public Background selectRandomBackground(){
         Random file = new Random();
