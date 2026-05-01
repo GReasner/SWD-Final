@@ -134,12 +134,7 @@ public class GameRoom {
             int spawnNumber = spawnIndex + 1;
             Point2D position = spawnPoints.get(spawnIndex);
 
-            ActiveSprite activeSprite = new ActiveSprite(
-                    sprite,
-                    position.getX(),
-                    position.getY(),
-                    spawnNumber
-            );
+            ActiveSprite activeSprite = new ActiveSprite(sprite, position.getX(), position.getY(), spawnNumber);
 
             if (random.nextBoolean()) {
                 leftSprites.add(activeSprite);
