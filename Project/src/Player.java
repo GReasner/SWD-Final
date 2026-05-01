@@ -19,7 +19,7 @@ public class Player {
     public Player (String ID, String name, boolean spectator, ClientHandler connection){
         this.ID = ID;
         this.name = name;
-        this.color = colorPicker(ID);
+        this.color = colorPicker(Integer.valueOf(ID));
         this.isSpectator = spectator;
         this.connection = connection;
 
@@ -42,7 +42,7 @@ public class Player {
     }
 
     private void setID(int newID){
-        this.ID = newID;
+        this.ID = String.valueOf(newID);
     }
 
     public String getName() {
