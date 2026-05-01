@@ -7,12 +7,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: lightgreen;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="InstructionsController">
    <children>
       <ToolBar prefHeight="10.0" prefWidth="600.0">
         <items>
-          <Button mnemonicParsing="false" text="Back" />
+          <Button mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
         </items>
       </ToolBar>
       <VBox alignment="TOP_CENTER" layoutX="99.0" layoutY="36.0" prefHeight="361.0" prefWidth="403.0" spacing="12.0">
