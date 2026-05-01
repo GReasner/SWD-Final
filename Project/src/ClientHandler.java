@@ -76,6 +76,15 @@ public class ClientHandler implements Runnable{
     }
 
     private void handleCreateRoom(){
+        if (player == null) {
+            send("ERROR|Set name first");
+            return;
+        }
+
+        currentRoom = lobbyManager.createRoom(player);
+
+        send("ROOM_CREATED|" + currentRoom.getRoomID());
+        currentRoom.postLobbyUpdate();
 
     }
 

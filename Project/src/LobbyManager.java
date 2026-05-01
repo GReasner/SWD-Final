@@ -16,6 +16,14 @@ public class LobbyManager {
          this.nextRoomNumber = new SyncedIncrement();
      }
 
+    public GameRoom createRoom(Player leader) {
+        String roomId = getNextRoomId();
+
+        GameRoom room = new GameRoom(roomId, leader, this);
+        gameRooms.put(roomId, room);
+
+        return room;
+    }
 
     public String getNextPlayerId() {
         nextPlayerNumber.increment();

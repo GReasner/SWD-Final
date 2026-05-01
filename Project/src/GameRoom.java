@@ -11,7 +11,7 @@ public class GameRoom {
     private int roundCount;
     private boolean inProgress; // still running or complete
 
-    private final ThemeType themeType;
+    private ThemeType currentThemeType;
     private String currentBackgroundId;
     private String currentBackgroundPath;
     private RoundState currentRoundState;
@@ -27,10 +27,9 @@ public class GameRoom {
     //timer from google search AI result
     private Timer roundTimer;
 
-    public GameRoom(String roomID, LobbyManager lobbyManager, ThemeType themeType){
+    public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
-        this.themeType = themeType;
 
         // CopyOnWriteArray from google search / stack overflow
         this.players = new CopyOnWriteArrayList<>();
@@ -75,6 +74,50 @@ public class GameRoom {
             state = GameState.IN_ROUND;
             startNextRound();
         }
+    }
+
+    private void generateRound() {
+        currentThemeType = selectRandomTheme();
+
+        Theme theme = ThemeLoader.loadTheme(currentThemeType);
+        Background background = theme.selectRandomBackground();
+
+        currentBackgroundId = background.id();
+        currentBackgroundPath = background.path();
+
+        List<ActiveSprite> leftSprites = new ArrayList<>();
+        List<ActiveSprite> rightSprites = new ArrayList<>();
+
+        Random random = new Random();
+
+        for (Sprite sprite : theme.getSprites()) {
+            List<Point2D> spawnPoints = sprite.getSpawnPoints(currentBackgroundId);
+
+            int spawnIndex = random.nextInt(spawnPoints.size());
+            int spawnNumber = spawnIndex + 1;
+            Point2D position = spawnPoints.get(spawnIndex);
+
+            ActiveSprite activeSprite = new ActiveSprite(
+                    sprite,
+                    position.getX(),
+                    position.getY(),
+                    spawnNumber
+            );
+
+            if (random.nextBoolean()) {
+                leftSprites.add(activeSprite);
+            } else {
+                rightSprites.add(activeSprite);
+            }
+        }
+
+        currentRoundState = new RoundState(leftSprites, rightSprites);
+    }
+
+    private ThemeType selectRandomTheme() {
+        ThemeType[] themes = ThemeType.values();
+        Random random = new Random();
+        return themes[random.nextInt(themes.length)];
     }
 
     // Increments round.
