@@ -85,7 +85,45 @@ public class GameRoom {
         postMessage("ROUND_START|");
     }
 
+    // handles player click.
+    public void handleClick(Player player, BackgroundSide side, double x, double y)
+    {
+        if(state == GameState.IN_ROUND)
+        {
+            ClickResult result = currentRoundState.validateClick(player.getID()+"",side,x,y);
+            postMessage("CLICK_RESULT|"+player.getID()+"|"+result.getResultType());
 
+            if(result.isCorrect())
+            {
+                player.addScore(1);
+                postMessage("SCORE_UPDATE|"+player.getID()+"|"+player.getScore());
+            }
+        }
+    }
+
+    // Ends round or ends game.
+    public void endRound()
+    {
+        state = GameState.BETWEEN_ROUNDS;
+        postMessage("ROUND_END|"+roundCount);
+
+        if(roundCount >=3)
+        {
+            endRound();
+        }
+
+        else
+        {
+            startNextRound();
+        }
+    }
+
+    // End game.
+    public void endGame()
+    {
+        state = GameState.FINAL_LEADERBOARD;
+        postMessage("GAME_OVER");
+    }
 
     public void postLobbyUpdate() {
         postMessage("LOBBY_UPDATE|" + getLobbyMessage());
@@ -155,15 +193,17 @@ public class GameRoom {
         inProgress = isInProgress;
     }
 
+    // CHANGED THIS TO PLAYERS.SIZE.
     public int getPlayerCount() {
-        return playerCount;
+        return players.size();
     }
     private void setPlayerCount(int count){
         this.playerCount = count;
     }
 
+    // CHANGED SAME RULES AS GETPLAYERCOUNT.
     public int getSpectatorCount() {
-        return spectatorCount;
+        return spectators.size();
     }
 
     private void setSpectatorCount(int spectatorCount) {
