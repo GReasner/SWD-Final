@@ -49,7 +49,7 @@ public class ClientHandler implements Runnable{
             handleGetRooms();
 
         } else if (command.equals("SPECTATE_ROOM")) {
-            handleSpectateRoom();
+            handleSpectateRoom(parts);
 
         } else if (command.equals("JOIN_ROOM")) {
             handleJoinRoom();
@@ -89,7 +89,12 @@ public class ClientHandler implements Runnable{
     }
 
     private void handleStartGame(){
+        if (currentRoom == null) {
+            send("ERROR|Not in a room");
+            return;
+        }
 
+        currentRoom.startGame(player);
     }
 
     private void handleGetRooms(){
@@ -100,8 +105,29 @@ public class ClientHandler implements Runnable{
 
     }
 
-    private void handleSpectateRoom(){
+    private void handleSpectateRoom(String[] parts) {
+        if (player == null) {
+            send("ERROR|Set name first");
+            return;
+        }
 
+        if (parts.length < 2) {
+            send("ERROR|Missing room ID");
+            return;
+        }
+
+        GameRoom room = lobbyManager.getRoom(parts[1]);
+
+        if (room == null) {
+            send("ERROR|Room not found");
+            return;
+        }
+
+        room.addSpectator(player);
+        currentRoom = room;
+
+        send("SPECTATING_ROOM|" + room.getRoomID());
+        room.sendCurrentState(player);
     }
 
     private void handleLeaveRoom() {

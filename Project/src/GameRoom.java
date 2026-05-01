@@ -16,6 +16,8 @@ public class GameRoom {
     private RoundState currentRoundState;
 
     private final LobbyManager lobbyManager;
+    private final Player leader;
+
 
     private GameState state;
 
@@ -33,6 +35,7 @@ public class GameRoom {
     public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
+        this.leader = leader;
 
         // CopyOnWriteArray from google search / stack overflow
         this.players = new CopyOnWriteArrayList<>();
@@ -77,13 +80,23 @@ public class GameRoom {
 
 
     // Starts game only in waiting state.
-    public void startGame()
-    {
-        if(state == GameState.WAITING)
-        {
-            state = GameState.IN_ROUND;
-            startNextRound();
+    public void startGame(Player player)
+    {if (!player.equals(leader)) {
+        player.send("ERROR|Only leader can start");
+        return;
+    }
+
+        if (players.size() < 2) {
+            player.send("ERROR|Need at least 2 players");
+            return;
         }
+
+        if (state != GameState.WAITING) {
+            player.send("ERROR|Game already started");
+            return;
+        }
+
+        startNextRound();
     }
 
     private void generateRound() {
