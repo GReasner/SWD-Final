@@ -1,40 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MenuController">
-    <center>
-        <AnchorPane fx:id="rootPane" BorderPane.alignment="CENTER">
+<AnchorPane fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="MenuController">
+    <children>
+        <ImageView fx:id="backgroundImage"
+                   pickOnBounds="true" preserveRatio="false"
+                   fitWidth="${rootPane.width}"
+                   fitHeight="${rootPane.height}"
+                   AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                   AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <image>
+                <Image url="@images/menu/MenuImage.png" />
+            </image>
+        </ImageView>
+
+        <Label alignment="CENTER" contentDisplay="CENTER"
+               text="iSPY" textAlignment="CENTER" textFill="#3e2df5"
+               style="-fx-background-color: lightblue;"
+               AnchorPane.topAnchor="20.0"
+               AnchorPane.leftAnchor="0.0"
+               AnchorPane.rightAnchor="0.0">
+            <font><Font name="TeXGyreTermesMath-Regular" size="64.0" /></font>
+        </Label>
+
+        <VBox alignment="CENTER" spacing="20.0" fillWidth="true"
+              AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
             <children>
-                <ImageView fx:id="backgroundImage" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                    <image>
-                        <Image url="@images/menu/MenuImage.png" />
-                    </image>
-                </ImageView>
-                <VBox alignment="CENTER" spacing="40.0" AnchorPane.bottomAnchor="150.0" AnchorPane.leftAnchor="600.0" AnchorPane.rightAnchor="600.0" AnchorPane.topAnchor="350.0">
-                    <children>
-                        <Button mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: lightblue;" text="Online Play">
-                            <font><Font name="Chilanka Regular" size="13.0" /></font>
-                        </Button>
-                        <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: lightgreen;" text="Local Play">
-                            <font><Font name="Chilanka Regular" size="13.0" /></font>
-                        </Button>
-                        <Button mnemonicParsing="false" onAction="#instructionsButtonPressed" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: pink;" text="How to Play">
-                            <font><Font name="Chilanka Regular" size="13.0" /></font>
-                        </Button>
-                    </children>
-                </VBox>
-                <Label prefHeight="71.0" prefWidth="198.0" style="-fx-background-color: lightblue;" text="iSPY" textAlignment="CENTER" textFill="#3e2df5" AnchorPane.leftAnchor="650.0" AnchorPane.rightAnchor="650.0" AnchorPane.topAnchor="20.0">
-                    <font><Font name="TeXGyreTermesMath-Regular" size="64.0" /></font>
-                </Label>
+                <Button mnemonicParsing="false" onAction="#onlineButtonPressed"
+                        prefHeight="80.0" prefWidth="220.0" maxWidth="220.0"
+                        alignment="CENTER"
+                        style="-fx-background-color: lightblue;" text="Online Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
+                <Button mnemonicParsing="false" onAction="#localButtonPressed"
+                        prefHeight="80.0" prefWidth="220.0" maxWidth="220.0"
+                        alignment="CENTER"
+                        style="-fx-background-color: lightgreen;" text="Local Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
+                <Button mnemonicParsing="false" onAction="#instructionsButtonPressed"
+                        prefHeight="80.0" prefWidth="220.0" maxWidth="220.0"
+                        alignment="CENTER"
+                        style="-fx-background-color: pink;" text="How to Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
             </children>
-        </AnchorPane>
-    </center>
-</BorderPane>
+        </VBox>
+    </children>
+</AnchorPane>
