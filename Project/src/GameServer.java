@@ -21,7 +21,9 @@ public class GameServer {
             System.out.println("Running on port " + port);
 
             while (true) {
-                    Socket clientSocket = serverSocket.accept();
+                Socket clientSocket = serverSocket.accept();
+                ClientHandler handler = new ClientHandler(clientSocket, lobbyManager);
+                clientPool.submit(handler);
             }
         } catch (IOException ioException) {
             ioException.printStackTrace();
