@@ -43,6 +43,50 @@ public class GameRoom {
         this.roundCount = 0;
     }
 
+    // Added add player method, only adds if game has not started.
+    public boolean addPlayer(Player player)
+    {
+        if(state != GameState.WAITING)
+        {
+            return false;
+        }
+
+        players.add(player);
+        postLobbyUpdate();
+        return true;
+    }
+
+    // Added add spectator method.
+    public boolean addSpectator(Player spectator)
+    {
+        if(state == GameState.OVER)
+        {
+            return false;
+        }
+        spectators.add(spectator);
+        return true;
+    }
+
+    // Starts game only in waiting state.
+    public void startGame()
+    {
+        if(state == GameState.WAITING)
+        {
+            state = GameState.IN_ROUND;
+            startNextRound();
+        }
+    }
+
+    // Increments round.
+    public void startNextRound()
+    {
+        roundCount++;
+        state=GameState.IN_ROUND;
+        postMessage("ROUND_START|");
+    }
+
+
+
     public void postLobbyUpdate() {
         postMessage("LOBBY_UPDATE|" + getLobbyMessage());
     }
