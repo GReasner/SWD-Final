@@ -37,7 +37,7 @@ public class MenuController {
     @FXML
     private void onlineButtonPressed(ActionEvent event){
         try{
-            switchScene("GameWindowOnline", event);
+            switchScene("GameWindowOnline.fxml", event);
         } catch (Exception e) {
             System.out.println("Cannot load the online play fxml file");
         }
