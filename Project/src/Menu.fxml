@@ -20,7 +20,7 @@
                 </ImageView>
                 <VBox alignment="CENTER" spacing="40.0" AnchorPane.bottomAnchor="150.0" AnchorPane.leftAnchor="600.0" AnchorPane.rightAnchor="600.0" AnchorPane.topAnchor="350.0">
                     <children>
-                        <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: lightblue;" text="Online Play">
+                        <Button mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: lightblue;" text="Online Play">
                             <font><Font name="Chilanka Regular" size="13.0" /></font>
                         </Button>
                         <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="160.0" style="-fx-background-color: lightgreen;" text="Local Play">
