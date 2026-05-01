@@ -3,25 +3,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import javafx.event.ActionEvent;
 
 public class MenuController {
-
-    @FXML
-    private ImageView backgroundImage;
-
-    @FXML
-    private AnchorPane rootPane;
-
-    @FXML
-    public void initialize() {
-        backgroundImage.fitWidthProperty().bind(rootPane.widthProperty());
-        backgroundImage.fitHeightProperty().bind(rootPane.heightProperty());
-    }
 
     // Handles the instruction button being pressed
     @FXML
@@ -43,6 +29,16 @@ public class MenuController {
         }
     }
 
+    //Handles the action of clicking the local play button, calling the fxml file for the local window
+    @FXML
+    private void localButtonPressed(ActionEvent event){
+        try{
+            switchScene("GameWindowLocal.fxml", event);
+        }catch(Exception e){
+            System.out.println("Could not find local play fxml file");
+        }
+    }
+
     //Function called within all three buttons that handles opening a new fxml file by switching the scene that is displayed
     private void switchScene(String fxmlFile, ActionEvent event) throws Exception{
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
@@ -52,4 +48,6 @@ public class MenuController {
         stage.setMaximized(true);
         stage.show();
     }
+
+
 }
