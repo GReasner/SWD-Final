@@ -109,7 +109,7 @@ public class GameRoom {
 
         if(roundCount >=3)
         {
-            endRound();
+            endGame();
         }
 
         else

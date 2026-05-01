@@ -50,7 +50,7 @@ public class ActiveSprite
     public Boolean containsClick(double xcord,double ycord)
     {
         double dx = xcord - x;
-        double dy = ycord - x;
+        double dy = ycord - y;
         double totDistance = Math.sqrt((dx*dx)+(dy*dy));
         return totDistance <= sprite.getHitBox();
     }
