@@ -9,7 +9,6 @@ public class GameRoom {
     private int playerCount;
     private int spectatorCount;
     private int roundCount;
-    private boolean inProgress; // still running or complete
 
     private ThemeType currentThemeType;
     private String currentBackgroundId;
@@ -27,6 +26,10 @@ public class GameRoom {
     //timer from google search AI result
     private Timer roundTimer;
 
+    private static final int totalRounds = 3;
+    private static final int roundTime = 60;
+    private static final int maxPlayers = 5;
+
     public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
@@ -43,28 +46,35 @@ public class GameRoom {
     }
 
     // Added add player method, only adds if game has not started.
-    public boolean addPlayer(Player player)
-    {
-        if(state != GameState.WAITING)
-        {
+    public boolean addPlayer(Player player) {
+        if (state != GameState.WAITING) {
             return false;
         }
 
+        if (players.size() >= maxPlayers) {
+            return false;
+        }
+
+        player.setSpectator(false);
         players.add(player);
         postLobbyUpdate();
+
         return true;
     }
 
     // Added add spectator method.
-    public boolean addSpectator(Player spectator)
-    {
-        if(state == GameState.OVER)
-        {
+    public boolean addSpectator(Player spectator) {
+        if (state == GameState.OVER) {
             return false;
         }
+
+        spectator.setSpectator(true);
         spectators.add(spectator);
+        sendCurrentState(spectator);
+
         return true;
     }
+
 
     // Starts game only in waiting state.
     public void startGame()
@@ -168,6 +178,47 @@ public class GameRoom {
         postMessage("GAME_OVER");
     }
 
+    // send state to passed player
+    public void sendCurrentState(Player player) {
+        player.send("CURRENT_STATE|" + state + "|" + roundCount + "|" + totalRounds + "|"
+                + currentThemeType + "|" + currentBackgroundId + "|" + currentBackgroundPath);
+
+
+        if (currentRoundState != null) {
+            player.send("SPRITE_PLACEMENTS|" + buildSpritePlacementMessage());
+        }
+        postScoreUpdate();
+    }
+
+    private String buildSpritePlacementMessage() {
+        StringBuilder builder = new StringBuilder();
+
+        if (currentRoundState == null) {
+            return "";
+        }
+
+        for (ActiveSprite sprite : currentRoundState.getLeftSprites()) {
+            appendSprite(builder, BackgroundSide.LEFT, sprite);
+        }
+
+        for (ActiveSprite sprite : currentRoundState.getRightSprites()) {
+            appendSprite(builder, BackgroundSide.RIGHT, sprite);
+        }
+
+        return builder.toString();
+    }
+
+    private void appendSprite(StringBuilder builder, BackgroundSide side, ActiveSprite sprite) {
+        builder.append(side).append(",");
+        builder.append(sprite.getSprite().getID()).append(",");
+        builder.append(sprite.getSprite().getImagePath()).append(",");
+        builder.append(sprite.getSlotNumber()).append(",");
+        builder.append(sprite.getX()).append(",");
+        builder.append(sprite.getY()).append(",");
+        builder.append(sprite.getSprite().getWidth()).append(",");
+        builder.append(sprite.getSprite().getHeight()).append(";");
+    }
+
     public void postLobbyUpdate() {
         postMessage("LOBBY_UPDATE|" + getLobbyMessage());
     }
@@ -184,6 +235,17 @@ public class GameRoom {
         }
 
         return builder.toString();
+    }
+
+    private void postScoreUpdate() {
+        StringBuilder message = new StringBuilder();
+
+        for (Player player : players) {
+            message.append(player.getName()).append(",");
+            message.append(player.getScore()).append(";");
+        }
+
+        postMessage("SCORE_UPDATE|" + message);
     }
 
     public void postMessage(String message) {
@@ -232,13 +294,6 @@ public class GameRoom {
 
     public void setTheme(String theme){
         this.theme = theme;
-    }
-
-    public boolean isInProgress() {
-        return inProgress;
-    }
-    private void setInProgress(boolean isInProgress){
-        inProgress = isInProgress;
     }
 
     // CHANGED THIS TO PLAYERS.SIZE.
