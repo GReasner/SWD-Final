@@ -153,7 +153,6 @@ public class GameRoom {
         }
     }
 
-
     public void removePlayer(Player player) {
         players.remove(player);
         spectators.remove(player);
@@ -170,6 +169,12 @@ public class GameRoom {
 
         lobbyManager.removeRoom(roomID);
     }
+
+    public GameState getState() {
+        return state;
+    }
+
+
 
     public String getRoomID() {
         return roomID;

@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -26,8 +27,30 @@ public class LobbyManager {
         return "R" + nextRoomNumber.getCount();
     }
 
+    public GameRoom getRoom(String roomId) {
+        return gameRooms.get(roomId);
+    }
+
     public void removeRoom(String roomId) {
         gameRooms.remove(roomId);
+    }
+
+    public String getRoomListMessage() {
+        StringBuilder builder = new StringBuilder();
+
+        for (GameRoom room : gameRooms.values()) {
+            builder.append(room.getRoomID()).append(",");
+            builder.append(room.getPlayerCount()).append(",");
+            builder.append(room.getSpectatorCount()).append(",");
+            builder.append(room.getRoundCount()).append(",");
+            builder.append(room.getState()).append(";");
+        }
+
+        return builder.toString();
+    }
+
+    public List<GameRoom> getRooms() {
+        return new ArrayList<>(gameRooms.values());
     }
 
 }

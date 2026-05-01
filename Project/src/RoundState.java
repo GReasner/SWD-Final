@@ -75,6 +75,10 @@ public class RoundState {
         }
     }
 
+    public boolean allDifferencesClaimed() {
+        return claimedDifferences.size() == leftSprites.size() + rightSprites.size();
+    }
+
     public List<ActiveSprite> getLeftSprites() {
         return leftSprites;
     }
