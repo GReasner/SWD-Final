@@ -246,7 +246,7 @@ public class GameRoom {
     public void endGame()
     {
         state = GameState.FINAL_LEADERBOARD;
-        postMessage("GAME_OVER");
+        postMessage("GAME_OVER"+ buildLeaderboardMessage());
     }
 
     // send state to passed player
@@ -258,7 +258,7 @@ public class GameRoom {
         if (currentRoundState != null) {
             player.send("SPRITE_PLACEMENTS|" + buildSpritePlacementMessage());
         }
-        postScoreUpdate();
+        sendScoreUpdate(player);
     }
 
     private String buildSpritePlacementMessage() {
@@ -309,14 +309,59 @@ public class GameRoom {
     }
 
     private void postScoreUpdate() {
+        postMessage("SCORE_UPDATE|" + getScoreMessage());
+    }
+
+    private void sendScoreUpdate(Player player) {
+        player.send("SCORE_UPDATE|" + getScoreMessage());
+    }
+
+    private String getScoreMessage() {
         StringBuilder message = new StringBuilder();
 
         for (Player player : players) {
+            message.append(player.getID()).append(",");
             message.append(player.getName()).append(",");
-            message.append(player.getScore()).append(";");
+            message.append(player.getScore()).append(",");
+            message.append(player.getColor()).append(";");
         }
 
-        postMessage("SCORE_UPDATE|" + message);
+        return message.toString();
+    }
+
+    private List<Player> getScoreSortedPlayers() {
+        List<Player> sorted = new ArrayList<>(players);
+
+        for (int i = 0; i < sorted.size(); i++) {
+            int maxInd = i;
+
+            for (int j = i + 1; j < sorted.size(); j++) {
+                if (sorted.get(j).getScore() > sorted.get(maxInd).getScore()) {
+                    maxInd = j;
+                }
+            }
+
+
+            Player temp = sorted.get(i);
+            sorted.set(i, sorted.get(maxInd));
+            sorted.set(maxInd, temp);
+        }
+        return sorted;
+    }
+
+    private String buildLeaderboardMessage() {
+        List<Player> sortedPlayers = getScoreSortedPlayers();
+
+        StringBuilder leaderboardMessage = new StringBuilder();
+
+        for (Player player : sortedPlayers) {
+            leaderboardMessage.append(player.getID()).append(",");
+            leaderboardMessage.append(player.getName()).append(",");
+            leaderboardMessage.append(player.getScore()).append(",");
+            leaderboardMessage.append(player.getColor()).append(";");
+        }
+
+        return leaderboardMessage.toString();
     }
 
     public void postMessage(String message) {
