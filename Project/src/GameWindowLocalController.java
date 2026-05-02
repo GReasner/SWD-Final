@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import javafx.event.EventHandler;
@@ -41,6 +42,7 @@ public class GameWindowLocalController implements Initializable {
         localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
         properSprites = localGame.getCurrentRoundState().getSpritesForSide(BackgroundSide.LEFT); //Gets proper list of sprites
         loadBackground(localGame.getBackgroundPath());
+        loadSprites(properSprites);
         startTimer(); //Starts the timer
     }
 
@@ -56,6 +58,7 @@ public class GameWindowLocalController implements Initializable {
 
                 if(timeValue == 0){
                     timeline.stop();
+                    endGame();
                 }
 
             }
@@ -81,8 +84,20 @@ public class GameWindowLocalController implements Initializable {
             sprite.setFitWidth(properSprites.get(i).getSprite().getWidth());
             sprite.setX(properSprites.get(i).getX());
             sprite.setY(properSprites.get(i).getY());
+            sprite.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                @Override
+                public void handle(MouseEvent mouseEvent) {
+                    scoreValue++;
+                    score.setText("Score: " + scoreValue);
+                    gamePane.getChildren().remove(sprite);
+                }
+            });
             gamePane.getChildren().add(sprite);
         }
+    }
+
+    private void endGame(){
+        timer.setText("GAMEOVER");
     }
 
 
