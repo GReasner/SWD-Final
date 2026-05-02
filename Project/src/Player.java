@@ -19,7 +19,7 @@ public class Player {
     public Player (String ID, String name, boolean spectator, ClientHandler connection){
         this.ID = ID;
         this.name = name;
-        this.color = colorPicker(Integer.valueOf(ID));
+        this.color = colorPicker(ID);
         this.isSpectator = spectator;
         this.connection = connection;
 
@@ -28,9 +28,14 @@ public class Player {
     }
 
     // Randomly assigns player a color, ensures players can have the right color.
-    private String colorPicker(int ID)
+    private String colorPicker(String ID)
     {
-        return Colors[ID%Colors.length];
+        int index = 0;
+        for(int i =0; i<ID.length();i++)
+        {
+            index += ID.charAt(i);
+        }
+        return Colors[index % Colors.length];
     }
 
     public void send(String message) {
