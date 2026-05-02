@@ -124,7 +124,14 @@ public class GameRoom {
 
         Random random = new Random();
 
-        for (Sprite sprite : theme.getSprites()) {
+        // CHANGED
+        List<Sprite> allSprites = new ArrayList<>(theme.getSprites());
+        Collections.shuffle(allSprites);
+        int spriteCount = 3 + random.nextInt(allSprites.size()-3+1);
+        List<Sprite> selectedSprites = allSprites.subList(0,spriteCount);
+
+        // CHANGED
+        for (Sprite sprite : selectedSprites) {
             List<Point2D> spawnPoints = sprite.getSpawnPoints(currentBackgroundId);
 
             int spawnIndex = random.nextInt(spawnPoints.size());
@@ -308,8 +315,15 @@ public class GameRoom {
         return state;
     }
 
+    // CHANGED
     public List<ActiveSprite> getActiveSprites(){
-        return activeSprites;
+        List<ActiveSprite> allSprites = new ArrayList<>();
+        if(currentRoundState != null)
+        {
+            allSprites.addAll(currentRoundState.getLeftSprites());
+            allSprites.addAll(currentRoundState.getRightSprites());
+        }
+        return allSprites;
     }
 
     public String getRoomID() {
