@@ -18,6 +18,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.event.EventHandler;
@@ -102,12 +104,31 @@ public class GameWindowLocalController implements Initializable {
             sprite.setFitWidth(properSprites.get(i).getSprite().getWidth());
             sprite.setX(properSprites.get(i).getX());
             sprite.setY(properSprites.get(i).getY());
+
+            double spriteX = properSprites.get(i).getX();
+            double spriteY = properSprites.get(i).getY();
+            double centerX = spriteX + properSprites.get(i).getSprite().getWidth() /2;
+            double centerY = spriteY + properSprites.get(i).getSprite().getHeight() /2;
+
             sprite.setOnMouseClicked(new EventHandler<MouseEvent>() {
                 @Override
                 public void handle(MouseEvent mouseEvent) {
                     scoreValue++;
                     score.setText("Score: " + scoreValue);
-                    gamePane.getChildren().remove(sprite);
+
+                    // commented this out so circles can stay around sprites.
+                    //gamePane.getChildren().remove(sprite);
+
+                    // NEEDS TO BE TWEAKED.
+                    Circle circle = new Circle();
+                    circle.setRadius(50);
+                    circle.setFill(Color.TRANSPARENT);
+                    circle.setStroke(Color.RED);
+                    circle.setStrokeWidth(3);
+                    circle.setCenterX(centerX);
+                    circle.setCenterY(centerY);
+
+                    gamePane.getChildren().add(circle);
 
                     // MY CHANGE Just ends game once user finds all sprites.
                     if(scoreValue >= properSprites.size())
