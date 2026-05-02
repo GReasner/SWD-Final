@@ -397,6 +397,8 @@ public class GameRoom {
 
     public void postChat(Player sender, String message) {
         postMessage("CHAT|" + sender.getName() + "|" + message);
+
+        System.out.println("CHAT|" + sender.getName() + "|" + message);
     }
 
     public void postMessage(String message) {

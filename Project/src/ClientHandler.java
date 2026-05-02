@@ -77,7 +77,7 @@ public class ClientHandler implements Runnable{
         else if (command.equals("GET_PLAYERS")) {
             handleGetPlayers();
         } else if (command.equals("CHAT")) {
-            handleChat();
+            handleChat(parts);
         }
 
 
@@ -90,12 +90,29 @@ public class ClientHandler implements Runnable{
     }
 
     private void handleGetPlayers(){
+        if (currentRoom == null) {
+            send("ERROR|Not in a room");
+            return;
+        }
 
+        send("PLAYERS|" + currentRoom.getPlayersMessage());
     }
 
-    private void handleChat(){
+    private void handleChat(String[] parts){
+        if (player == null || currentRoom == null) {
+            send("ERROR|Set name and join room first");
+            return;
+        }
 
+        if (parts.length < 2) {
+            send("ERROR|No chat message");
+            return;
+        }
+
+        String message = parts[1];
+        currentRoom.postChat(player, message);
     }
+
 
     private void handleSetName(String[] parts) {
         if (parts.length < 2) {
