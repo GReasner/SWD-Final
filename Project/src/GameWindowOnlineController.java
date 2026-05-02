@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
@@ -34,6 +35,9 @@ public class GameWindowOnlineController implements Initializable {
     @FXML
     private HBox playerColor;
 
+    @FXML
+    private TextField chatInput;
+
     private int scoreValue = 0;
     private int timeValue = 60;
 
@@ -52,6 +56,22 @@ public class GameWindowOnlineController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
         connectToServer("localhost", 23615);
+        startListening();
+
+        chatInput.setOnAction(e -> {
+            String msg = chatInput.getText().trim();
+
+            if (!msg.isEmpty()) {
+                send("CHAT|" + msg);
+                chatInput.clear();
+            }
+        });
+    }
+
+    private void send(String message) {
+        if (output != null) {
+            output.println(message);
+        }
     }
 
     //Function that handles connecting to the online game server
@@ -94,43 +114,78 @@ public class GameWindowOnlineController implements Initializable {
             String[] parts = message.split("\\|");
             String command = parts[0];
 
-            //If tree copied from ClientHandler class
-        if (command.equals("CREATE_ROOM")) {
+
+        if (command.equals("TIMER")) {
+            timer.setText("Timer: " + parts[1]);
+
+        } else if (command.equals("CHAT")) {
 
 
-        } else if (command.equals("GET_ROOMS")) {
+        } else if (command.equals("PLAYERS")) {
+            if (parts.length > 1) {
+                updatePlayers(parts[1]);
+            } else {
+                updatePlayers("");
+            }
 
+        } else if (command.equals("SCORE_UPDATE")) {
+            score.setText("Score: " + parts[1]);
 
-        } else if (command.equals("SPECTATE_ROOM")) {
+        } else if (command.equals("ROUND_START")) {
+            gameChat.appendText("Round started\n");
+            // background/sprite rendering
 
+        } else if (command.equals("SPRITE_PLACEMENTS")) {
+            //render sprites
 
-        } else if (command.equals("JOIN_ROOM")) {
+        } else if (command.equals("DIFFERENCE_CLAIMED")) {
+            // draw circles
 
-
-        } else if (command.equals("LEAVE_ROOM")){
-
-
-        } else if (command.equals("START_GAME")) {
-
-
-        } else if (command.equals("CLICK")) {
-
+        } else if (command.equals("GAME_OVER")) {
+            gameChat.appendText("Game over\n");
         }
+
+
         //When player object is stored on server, when game start happens the respective color of each player is sent
         // and this handles setting the background
         else if (command.equals("BACKGROUND_COLOR")){
             playerColor.setStyle("-fx-background-color: " + parts[1] + ";");
         }
-        }
+    }
+
+    private void updatePlayers(String playerData) {
+        leaderboard.getItems().clear();
+
+        if (!playerData.isEmpty()) {
 
 
-        //Timer object function must run on server so that it is shared by all users
-        //Update time function which needs to be consistently called everytime "UPDATE_TIME|(integer value)" is received
-        private void updateTime(String serverTime){
-            String[] parsedServer = serverTime.split("|");
-            int timerValue = Integer.valueOf(parsedServer[1]);
-            timer.setText("Timer: " + timerValue);
+            String[] players = playerData.split(";");
+
+            for (String player : players) {
+                if (!player.isEmpty()) {
+
+                    String[] fields = player.split(",");
+
+                    if (fields.length >= 4) {
+                        String playerID = fields[0];
+                        String playerName = fields[1];
+                        String playerColor = fields[2];
+                        String playerScore = fields[3];
+                        leaderboard.getItems().add(playerName + " (" + playerColor + ") - " + playerScore);
+                    }
+                }
+            }
         }
+    }
+
+
+    //Timer object function must run on server so that it is shared by all users
+    // Update time function which needs to be consistently called everytime "UPDATE_TIME|(integer value)" is received
+    private void updateTime(String serverTime){
+        String[] parsedServer = serverTime.split("\\|");
+        int timerValue = Integer.valueOf(parsedServer[1]);
+        timer.setText("Timer: " + timerValue);
+    }
 
 
 

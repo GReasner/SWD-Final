@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GameWindowOnlineController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GameWindowOnlineController">
    <children>
       <BorderPane layoutY="2.0" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
@@ -39,13 +39,13 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <TextArea fx:id="gameChat" prefHeight="918.0" prefWidth="376.0" VBox.vgrow="ALWAYS" />
-                  <TextField prefHeight="0.0" prefWidth="203.0" VBox.vgrow="ALWAYS" />
+                  <TextArea fx:id="gameChat" editable="false" prefHeight="918.0" prefWidth="376.0" wrapText="true" VBox.vgrow="ALWAYS" />
+                  <TextField fx:id="chatInput" prefHeight="50.0" prefWidth="203.0" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
          </left>
          <center>
-            <Pane fx:id="gamePane" prefHeight="1046.0" prefWidth="1589.0" BorderPane.alignment="CENTER" />
+            <Pane fx:id="gamePane" prefHeight="1046.0" prefWidth="1589.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER" />
          </center>
       </BorderPane>
    </children>
