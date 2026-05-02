@@ -11,18 +11,18 @@ public class MenuController {
 
     // Handles the instruction button being pressed
     @FXML
-    private void instructionsButtonPressed(ActionEvent event){
-        try{
-        switchScene("Instructions.fxml", event);
-        }catch(Exception e){
+    private void instructionsButtonPressed(ActionEvent event) {
+        try {
+            switchScene("Instructions.fxml", event);
+        } catch (Exception e) {
             System.out.println("Cannot load instruction fxml file");
         }
     }
 
     //Handles the action of clicking the online button, calling the fxml file for the online window
     @FXML
-    private void onlineButtonPressed(ActionEvent event){
-        try{
+    private void onlineButtonPressed(ActionEvent event) {
+        try {
             switchScene("GameWindowOnline.fxml", event);
         } catch (Exception e) {
             System.out.println("Cannot load the online play fxml file");
@@ -31,16 +31,16 @@ public class MenuController {
 
     //Handles the action of clicking the local play button, calling the fxml file for the local window
     @FXML
-    private void localButtonPressed(ActionEvent event){
-        try{
+    private void localButtonPressed(ActionEvent event) {
+        try {
             switchScene("GameWindowLocal.fxml", event);
-        }catch(Exception e){
-            System.out.println("Could not find local play fxml file");
+        } catch (Exception e) {
+           e.printStackTrace();
         }
     }
 
     //Function called within all three buttons that handles opening a new fxml file by switching the scene that is displayed
-    private void switchScene(String fxmlFile, ActionEvent event) throws Exception{
+    private void switchScene(String fxmlFile, ActionEvent event) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene scene = new Scene(root);
@@ -48,6 +48,4 @@ public class MenuController {
         stage.setMaximized(true);
         stage.show();
     }
-
-
 }

@@ -14,7 +14,7 @@
          <top>
             <HBox prefHeight="54.0" prefWidth="600.0" style="-fx-background-color: lightgrey;" BorderPane.alignment="CENTER">
                <children>
-                  <ListView prefHeight="54.0" prefWidth="437.0" HBox.hgrow="ALWAYS" />
+                  <ListView fx:id="leaderboard" prefHeight="54.0" prefWidth="437.0" HBox.hgrow="ALWAYS" />
                   <Label fx:id="timer" alignment="CENTER" contentDisplay="CENTER" prefHeight="54.0" prefWidth="705.0" text="Timer:" HBox.hgrow="ALWAYS">
                      <font>
                         <Font size="24.0" />

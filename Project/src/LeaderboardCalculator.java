@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.Scanner;
@@ -11,7 +12,14 @@ public abstract class LeaderboardCalculator {
     public static ArrayList<String> readScores(){
         ArrayList<String> rawScores = new ArrayList<>();
         try {
-            Scanner input = new Scanner(new File("LocalLeaderboard.txt"));
+            File file = new File("LocalLeaderboard.txt");
+            try{
+            if (!file.exists()) {
+                file.createNewFile();
+            }}catch (IOException e){
+                e.printStackTrace();
+            }
+            Scanner input = new Scanner(file);
 
             while (input.hasNext()) {
                 rawScores.add(input.nextLine());
