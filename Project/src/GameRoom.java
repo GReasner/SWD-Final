@@ -110,7 +110,7 @@ public class GameRoom {
         startNextRound();
     }
 
-    private void generateRound() {
+    public void generateRound() {
         currentThemeType = selectRandomTheme();
 
         Theme theme = ThemeLoader.loadTheme(currentThemeType);
@@ -351,4 +351,6 @@ public class GameRoom {
     private void setRoundCount(int roundCount) {
         this.roundCount = roundCount;
     }
+
+    public String getCurrentBackgroundPath(){return currentBackgroundPath;}
 }

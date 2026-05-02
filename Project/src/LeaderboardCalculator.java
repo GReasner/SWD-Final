@@ -16,6 +16,7 @@ public abstract class LeaderboardCalculator {
             while (input.hasNext()) {
                 rawScores.add(input.nextLine());
             }
+            input.close();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
