@@ -119,7 +119,7 @@ public class GameWindowOnlineController implements Initializable {
             timer.setText("Timer: " + parts[1]);
 
         } else if (command.equals("CHAT")) {
-
+            gameChat.appendText(parts[1] + ": " + parts[2] + "\n");
 
         } else if (command.equals("PLAYERS")) {
             if (parts.length > 1) {
