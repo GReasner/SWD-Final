@@ -18,8 +18,8 @@ public class LobbyManager {
 
     public GameRoom createRoom(Player leader) {
         String roomId = getNextRoomId();
-
         GameRoom room = new GameRoom(roomId, leader, this);
+        room.addPlayer(leader);
         gameRooms.put(roomId, room);
 
         return room;

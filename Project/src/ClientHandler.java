@@ -38,7 +38,9 @@ public class ClientHandler implements Runnable{
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Client disconnected.");
+        } finally {
+            disconnect();
         }
     }
 
@@ -143,6 +145,7 @@ public class ClientHandler implements Runnable{
     }
 
     private void handleJoinRoom(String[] parts){
+
         if (player == null) {
             send("ERROR|Set name first");
             return;
@@ -150,7 +153,34 @@ public class ClientHandler implements Runnable{
 
         if (parts.length < 2) {
             send("ERROR|Missing room ID");
+            return;
         }
+
+        if (currentRoom != null) {
+            send("ERROR|Already in a room");
+            return;
+        }
+
+        String roomId = parts[1].trim();
+        GameRoom room = lobbyManager.getRoom(roomId);
+        if (room == null) {
+            send("ERROR|Room not found");
+            return;
+        }
+
+        boolean joined = room.addPlayer(player);
+
+        if (!joined) {
+            send("ERROR|Failed to join room. Game may already be started or full.");
+            return;
+        }
+        currentRoom = room;
+
+        send("JOINED_ROOM|" + room.getRoomID());
+        room.sendCurrentState(player);
+        room.postLobbyUpdate();
+
+        System.out.println(player.getName() + " joined room: " + room.getRoomID());
     }
 
     private void handleSpectateRoom(String[] parts) {
