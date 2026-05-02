@@ -1,8 +1,11 @@
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -11,9 +14,12 @@ import javafx.util.Duration;
 import javafx.event.EventHandler;
 import javafx.event.ActionEvent;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
+
+import static com.sun.glass.ui.gtk.GtkApplication.display;
 
 public class GameWindowLocalController implements Initializable {
 
@@ -24,6 +30,8 @@ public class GameWindowLocalController implements Initializable {
     private Label score;
     @FXML
     private Label timer;
+    @FXML
+    private ListView<String> leaderboard;
 
     private int scoreValue = 0;
     private int timeValue = 60;
@@ -40,9 +48,10 @@ public class GameWindowLocalController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle){
         GameRoom localGame = new GameRoom(); //Creates new gameroom object
         localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
-        properSprites = localGame.getCurrentRoundState().getSpritesForSide(BackgroundSide.LEFT); //Gets proper list of sprites
+        properSprites = localGame.getActiveSprites(); //Gets proper list of sprites
         loadBackground(localGame.getBackgroundPath());
         loadSprites(properSprites);
+        setUpLeaderboard();
         startTimer(); //Starts the timer
     }
 
@@ -98,7 +107,15 @@ public class GameWindowLocalController implements Initializable {
 
     private void endGame(){
         timer.setText("GAMEOVER");
+        LeaderboardCalculator.newScore("Test", scoreValue);
     }
 
+    private void setUpLeaderboard(){
+        ArrayList<String> rankedScores = LeaderboardCalculator.rankScores(LeaderboardCalculator.readScores());
+        ObservableList<String> leaderboardList = FXCollections.observableArrayList(
+                rankedScores.get(0), rankedScores.get(1), rankedScores.get(2), rankedScores.get(3), rankedScores.get(4)
+        );
+        leaderboard.setItems(leaderboardList);
+    }
 
 }
