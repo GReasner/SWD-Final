@@ -108,6 +108,18 @@ public class GameWindowLocalController implements Initializable {
                     scoreValue++;
                     score.setText("Score: " + scoreValue);
                     gamePane.getChildren().remove(sprite);
+
+                    // MY CHANGE Just ends game once user finds all sprites.
+                    if(scoreValue >= properSprites.size())
+                    {
+                        timeline.stop();
+                        Platform.runLater(new Runnable() {
+                            public void run() {
+                                endGame();
+
+                            }
+                        });
+                    }
                 }
             });
             gamePane.getChildren().add(sprite);
