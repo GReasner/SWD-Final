@@ -48,7 +48,7 @@ public class GameWindowOnlineController implements Initializable {
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
-
+        connectToServer("localhost", 23615);
     }
 
     //Function that handles connecting to the online game server
