@@ -6,8 +6,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -134,12 +138,19 @@ public class GameWindowOnlineController implements Initializable {
         } else if (command.equals("ROUND_START")) {
             gameChat.appendText("Round started\n");
             // background/sprite rendering
+            gamePane.getChildren().clear();
+
+
+        }else if(command.equals("CURRENT_STATE")){
+            loadBackground(parts[6]);
 
         } else if (command.equals("SPRITE_PLACEMENTS")) {
             //render sprites
+            renderSprites(parts[1]);
 
         } else if (command.equals("DIFFERENCE_CLAIMED")) {
             // draw circles
+            drawClaimedCircle(parts);
 
         } else if (command.equals("GAME_OVER")) {
             gameChat.appendText("Game over\n");
@@ -185,6 +196,68 @@ public class GameWindowOnlineController implements Initializable {
         String[] parsedServer = serverTime.split("\\|");
         int timerValue = Integer.valueOf(parsedServer[1]);
         timer.setText("Timer: " + timerValue);
+    }
+
+    private void loadBackground(String imgPath)
+    {
+        Image background = new Image(imgPath);
+        ImageView imageView = new ImageView(background);
+        imageView.setPreserveRatio(false);
+        imageView.fitWidthProperty().bind(gamePane.widthProperty());
+        imageView.fitHeightProperty().bind(gamePane.heightProperty());
+        gamePane.getChildren().add(imageView);
+    }
+
+    private void renderSprites(String sprite)
+    {
+        String[] sprites = sprite.split(";");
+        for(String spriteData : sprites)
+        {
+            String[] spriteParts = spriteData.split(",");
+
+            String imgPath = spriteParts[2];
+            double x = Double.parseDouble(spriteParts[4]);
+            double y = Double.parseDouble(spriteParts[5]);
+            double width = Double.parseDouble(spriteParts[6]);
+            double height = Double.parseDouble(spriteParts[7]);
+
+            Image img = new Image(imgPath);
+            ImageView spriteView = new ImageView(img);
+            spriteView.setFitWidth(width);
+            spriteView.setFitHeight(height);
+
+            // SCALING TO WINDOW, CAN DELETE OR CHANGE WINDOW DIMENSIONS.
+            double xRatio = x/1280.0;
+            double yRatio = y/720.0;
+            spriteView.layoutYProperty().bind(gamePane.widthProperty().multiply(xRatio));
+            spriteView.layoutYProperty().bind(gamePane.heightProperty().multiply(yRatio));
+
+            spriteView.setOnMouseClicked(e -> send("CLICK|RIGHT|" + x + "|" + y));
+
+
+            gamePane.getChildren().add(spriteView);
+
+        }
+    }
+
+    private void drawClaimedCircle(String[] parts)
+    {
+        double x = Double.parseDouble(parts[4]);
+        double y = Double.parseDouble(parts[5]);
+        String color = parts[7];
+
+        Circle circle = new Circle();
+        circle.setRadius(30);
+        circle.setFill(Color.TRANSPARENT);
+        circle.setStroke(Color.valueOf(color));
+        circle.setStrokeWidth(3);
+
+        double xRatio = x/1280.0;
+        double yRatio = y/720.0;
+        circle.centerXProperty().bind(gamePane.widthProperty().multiply(xRatio));
+        circle.centerYProperty().bind(gamePane.widthProperty().multiply(yRatio));
+
+        gamePane.getChildren().add(circle);
     }
 
 
