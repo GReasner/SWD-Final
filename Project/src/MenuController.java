@@ -26,7 +26,8 @@ public class MenuController {
     //Handles the action of clicking the online button, calling the fxml file for the online window
     @FXML
     private void onlineButtonPressed(ActionEvent event) {
-        if (!canConnectToServer("localhost", 23615)) {
+        // public IP for AWS server is 18.118.143.49
+        if (!canConnectToServer("18.118.143.49", 23615)) {
             displayError("Connection Error", "Failed to connect.");
             return;
         }

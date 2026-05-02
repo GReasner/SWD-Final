@@ -58,7 +58,8 @@ public class GameWindowOnlineController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        boolean connected = connectToServer("localhost", 23615);
+        // public IP for AWS server is 18.118.143.49
+        boolean connected = connectToServer("18.118.143.49", 23615);
 
         if (!connected) {
             displayError("Error", "Failed to connect.");
