@@ -1,5 +1,4 @@
 import java.awt.geom.Point2D;
-import java.net.Socket;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -33,7 +32,6 @@ public class GameRoom {
     private static final int roundTime = 60;
     private static final int maxPlayers = 5;
 
-    //Constructor for Online/Server Play
     public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
         this.roomID = roomID;
         this.lobbyManager = lobbyManager;
@@ -48,17 +46,6 @@ public class GameRoom {
 
         this.state = GameState.WAITING;
         this.roundCount = 0;
-    }
-
-    //Default constructor that is used for local play
-    public GameRoom(){
-        this.activeSprites = new CopyOnWriteArrayList<>();
-        this.players = new CopyOnWriteArrayList<>();
-        this.spectators = new CopyOnWriteArrayList<>();
-
-        this.lobbyManager = new LobbyManager();
-        this.leader= null;
-
     }
 
     // Added add player method, only adds if game has not started.
@@ -112,8 +99,7 @@ public class GameRoom {
         startNextRound();
     }
 
-    // Called in the constructor for local and online play
-    public void generateRound() {
+    private void generateRound() {
         currentThemeType = selectRandomTheme();
 
         Theme theme = ThemeLoader.loadTheme(currentThemeType);
@@ -134,12 +120,7 @@ public class GameRoom {
             int spawnNumber = spawnIndex + 1;
             Point2D position = spawnPoints.get(spawnIndex);
 
-            ActiveSprite activeSprite = new ActiveSprite(
-                    sprite,
-                    position.getX(),
-                    position.getY(),
-                    spawnNumber
-            );
+            ActiveSprite activeSprite = new ActiveSprite(sprite, position.getX(), position.getY(), spawnNumber);
 
             if (random.nextBoolean()) {
                 leftSprites.add(activeSprite);
@@ -316,7 +297,9 @@ public class GameRoom {
         return state;
     }
 
-
+    public List<ActiveSprite> getActiveSprites(){
+        return activeSprites;
+    }
 
     public String getRoomID() {
         return roomID;
@@ -333,7 +316,6 @@ public class GameRoom {
         this.theme = theme;
     }
 
-    public String getBackgroundPath(){return currentBackgroundPath;}
     // CHANGED THIS TO PLAYERS.SIZE.
     public int getPlayerCount() {
         return players.size();
@@ -358,6 +340,4 @@ public class GameRoom {
     private void setRoundCount(int roundCount) {
         this.roundCount = roundCount;
     }
-
-    public RoundState getCurrentRoundState(){return currentRoundState;}
 }
