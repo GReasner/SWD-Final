@@ -46,10 +46,13 @@ public class GameWindowOnlineController implements Initializable {
 
             System.out.println("Connected to server!");
 
+            String firstMessage = input.readLine();
+            System.out.println("Server says: " + firstMessage);
+
             output.println("GET_ROOMS");
 
-            String response = input.readLine();
-            System.out.println("Server says: " + response);
+            String secondMessage = input.readLine();
+            System.out.println("Server says: " + secondMessage);
 
         } catch (Exception e) {
             e.printStackTrace();

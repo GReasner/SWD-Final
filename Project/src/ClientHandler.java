@@ -69,6 +69,9 @@ public class ClientHandler implements Runnable{
         } else if (command.equals("CLICK")) {
             handleClick(parts);
         }
+        else if (command.equals("SET_NAME")) {
+            handleSetName(parts);
+        }
 
 
     }
@@ -77,6 +80,20 @@ public class ClientHandler implements Runnable{
         if (output != null) {
             output.println(message);
         }
+    }
+
+    private void handleSetName(String[] parts) {
+        if (parts.length < 2) {
+            send("ERROR|Missing player name");
+            return;
+        }
+
+        String id = lobbyManager.getNextPlayerId();
+        String name = parts[1];
+
+        player = new Player(id, name, false, this);
+
+        send("NAME_SET|" + id + "|" + name);
     }
 
     private void handleCreateRoom(){
