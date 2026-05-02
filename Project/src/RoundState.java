@@ -67,7 +67,7 @@ public class RoundState {
         return false;
     }
 
-    private List<ActiveSprite> getSpritesForSide(BackgroundSide side) {
+    public List<ActiveSprite> getSpritesForSide(BackgroundSide side) {
         if (side == BackgroundSide.LEFT) {
             return leftSprites;
         } else {

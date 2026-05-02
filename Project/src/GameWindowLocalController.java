@@ -10,6 +10,7 @@ import javafx.util.Duration;
 import javafx.event.EventHandler;
 import javafx.event.ActionEvent;
 import java.net.URL;
+import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 
@@ -24,8 +25,8 @@ public class GameWindowLocalController implements Initializable {
     private Label timer;
 
     private int scoreValue = 0;
-
     private int timeValue = 60;
+    private List<ActiveSprite> properSprites;
 
     //Used java docs for the class Timeline given by Oracle to present a time countdown in an efficient manner
     //https://docs.oracle.com/javase/8/javafx/api/javafx/animation/Timeline.html
@@ -38,6 +39,7 @@ public class GameWindowLocalController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle){
         GameRoom localGame = new GameRoom(); //Creates new gameroom object
         localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
+        properSprites = localGame.getCurrentRoundState().getSpritesForSide(BackgroundSide.LEFT); //Gets proper list of sprites
         loadBackground(localGame.getBackgroundPath());
         startTimer(); //Starts the timer
     }
@@ -70,4 +72,18 @@ public class GameWindowLocalController implements Initializable {
         imageView.fitHeightProperty().bind(gamePane.heightProperty());
         gamePane.getChildren().add(imageView);
     }
+
+    private void loadSprites(List<ActiveSprite> properSprites){
+        for(int i=0; i<properSprites.size(); i++){
+            Image spriteImage = new Image(properSprites.get(i).getSprite().getImagePath());
+            ImageView sprite = new ImageView(spriteImage);
+            sprite.setFitHeight(properSprites.get(i).getSprite().getHeight());
+            sprite.setFitWidth(properSprites.get(i).getSprite().getWidth());
+            sprite.setX(properSprites.get(i).getX());
+            sprite.setY(properSprites.get(i).getY());
+            gamePane.getChildren().add(sprite);
+        }
+    }
+
+
 }

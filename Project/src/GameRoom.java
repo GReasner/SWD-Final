@@ -358,4 +358,6 @@ public class GameRoom {
     private void setRoundCount(int roundCount) {
         this.roundCount = roundCount;
     }
+
+    public RoundState getCurrentRoundState(){return currentRoundState;}
 }
