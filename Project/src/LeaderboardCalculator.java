@@ -35,13 +35,19 @@ public abstract class LeaderboardCalculator {
     }
 
     public static ArrayList<String> rankScores(ArrayList<String> readScores){
-        ArrayList<String> rankedScores = new ArrayList();
         for(int i = 0; i < readScores.size(); i++){
             int maxIndex = i;
-
+            for(int j = i+1; j < readScores.size(); j++){
+                int scoreJ = Integer.parseInt(readScores.get(j).split(",")[1]);
+                int scoreMax = Integer.parseInt(readScores.get(maxIndex).split(",")[1]);
+                if (scoreJ > scoreMax){ maxIndex = j;}
+            }
+            String temporary = readScores.get(i);
+            readScores.set(i, readScores.get(maxIndex));
+            readScores.set(maxIndex, temporary);
         }
 
-        return rankedScores;
+        return readScores;
     }
 
 
