@@ -4,46 +4,29 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<AnchorPane fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MenuController">
+    <children>
+        <ImageView fx:id="backgroundImage" fitHeight="${rootPane.height}" fitWidth="${rootPane.width}" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <image>
+                <Image url="@images/menu/MenuImage.png" />
+            </image>
+        </ImageView>
 
-<Pane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MenuController">
-   <children>
-      <AnchorPane fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0">
-          <children>
-              <ImageView fx:id="backgroundImage" fitHeight="${rootPane.height}" fitWidth="${rootPane.width}" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                  <image>
-                      <Image url="@images/menu/MenuImage.png" />
-                  </image>
-              </ImageView>
-            <ImageView fitHeight="400.0" fitWidth="600.0" layoutX="405.0" layoutY="-55.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/menu/title.png" />
-               </image>
-            </ImageView>
-      
-              <VBox alignment="CENTER" fillWidth="true" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                  <children>
-                      <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: lightblue;" text="Online Play">
-                          <font>
-                        <Font name="Chilanka Regular" size="20.0" />
-                     </font>
-                      </Button>
-                      <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#localButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: lightgreen;" text="Local Play">
-                          <font>
-                        <Font name="Chilanka Regular" size="20.0" />
-                     </font>
-                      </Button>
-                      <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#instructionsButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: pink;" text="How to Play">
-                          <font>
-                        <Font name="Chilanka Regular" size="20.0" />
-                     </font>
-                      </Button>
-                  </children>
-              </VBox>
-          </children>
-      </AnchorPane>
-   </children>
-</Pane>
+        <VBox alignment="CENTER" fillWidth="true" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: lightblue;" text="Online Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
+                <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#localButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: lightgreen;" text="Local Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
+                <Button alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#instructionsButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: pink;" text="How to Play">
+                    <font><Font name="Chilanka Regular" size="20.0" /></font>
+                </Button>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
