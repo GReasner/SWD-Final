@@ -74,6 +74,11 @@ public class ClientHandler implements Runnable{
         else if (command.equals("SET_NAME")) {
             handleSetName(parts);
         }
+        else if (command.equals("GET_PLAYERS")) {
+            handleGetPlayers();
+        } else if (command.equals("CHAT")) {
+            handleChat();
+        }
 
 
     }
@@ -82,6 +87,14 @@ public class ClientHandler implements Runnable{
         if (output != null) {
             output.println(message);
         }
+    }
+
+    private void handleGetPlayers(){
+
+    }
+
+    private void handleChat(){
+
     }
 
     private void handleSetName(String[] parts) {

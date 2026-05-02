@@ -30,12 +30,15 @@ public class Player {
     // Randomly assigns player a color, ensures players can have the right color.
     private String colorPicker(String ID)
     {
-        int index = 0;
-        for(int i =0; i<ID.length();i++)
-        {
-            index += ID.charAt(i);
+        int number = 1;
+
+        try {
+            number = Integer.parseInt(ID.replace("P", ""));
+        } catch (NumberFormatException e) {
+            number = 1;
         }
-        return Colors[index % Colors.length];
+
+        return Colors[(number - 1) % Colors.length];
     }
 
     public void send(String message) {

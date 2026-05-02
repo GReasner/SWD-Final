@@ -27,6 +27,7 @@ public class GameRoom {
 
     //timer from google search AI result
     private Timer roundTimer;
+    private int timeLeft;
 
     private static final int totalRounds = 3;
     private static final int roundTime = 60000; // milliseconds for timer task
@@ -184,14 +185,25 @@ public class GameRoom {
 
     // timer task to end the round at time
     private void startTimer() {
+        timeLeft = roundTime / 1000; // ms back to s
+
+        postMessage("TIMER|" + timeLeft);
+
         roundTimer = new Timer();
 
-        roundTimer.schedule(new TimerTask() {
+        roundTimer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
-                endRound();
+                timeLeft--;
+                postMessage("TIMER|" + timeLeft);
+
+                if (timeLeft <= 0) {
+                    cancelTimer();
+                    endRound();
+                }
             }
-        }, roundTime);
+            //wait 1 sec and repeat every sec
+        }, 1000, 1000);
     }
 
     private void cancelTimer() {
@@ -228,8 +240,9 @@ public class GameRoom {
     }
 
     // Ends round or ends game.
-    public void endRound()
-    {
+    public void endRound() {
+        cancelTimer();
+
         state = GameState.BETWEEN_ROUNDS;
         postMessage("ROUND_END|"+roundCount);
 
@@ -243,10 +256,10 @@ public class GameRoom {
     }
 
     // End game.
-    public void endGame()
-    {
+    public void endGame() {
+        cancelTimer();
         state = GameState.FINAL_LEADERBOARD;
-        postMessage("GAME_OVER"+ buildLeaderboardMessage());
+        postMessage("GAME_OVER|"+ buildLeaderboardMessage());
     }
 
     // send state to passed player
@@ -254,6 +267,11 @@ public class GameRoom {
         player.send("CURRENT_STATE|" + state + "|" + roundCount + "|" + totalRounds + "|"
                 + currentThemeType + "|" + currentBackgroundId + "|" + currentBackgroundPath);
 
+        player.send("PLAYERS|" + getPlayersMessage());
+
+        if (state == GameState.IN_ROUND) {
+            player.send("TIMER|" + timeLeft);
+        }
 
         if (currentRoundState != null) {
             player.send("SPRITE_PLACEMENTS|" + buildSpritePlacementMessage());
@@ -362,6 +380,23 @@ public class GameRoom {
         }
 
         return leaderboardMessage.toString();
+    }
+
+    public String getPlayersMessage() {
+        StringBuilder builder = new StringBuilder();
+
+        for (Player player : players) {
+            builder.append(player.getID()).append(",");
+            builder.append(player.getName()).append(",");
+            builder.append(player.getColor()).append(",");
+            builder.append(player.getScore()).append(";");
+        }
+
+        return builder.toString();
+    }
+
+    public void postChat(Player sender, String message) {
+        postMessage("CHAT|" + sender.getName() + "|" + message);
     }
 
     public void postMessage(String message) {
