@@ -22,6 +22,7 @@ public class GameServer {
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
+                System.out.println("Client connected: " + clientSocket.getInetAddress());
                 ClientHandler handler = new ClientHandler(clientSocket, lobbyManager);
                 clientPool.submit(handler);
             }
