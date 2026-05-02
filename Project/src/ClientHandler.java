@@ -30,6 +30,12 @@ public class ClientHandler implements Runnable{
             input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             output = new PrintWriter(socket.getOutputStream(), true);
 
+            send("CONNECTED");
+
+            String message;
+            while ((message = input.readLine()) != null) {
+                executeCommand(message);
+            }
 
         } catch (IOException e) {
             throw new RuntimeException(e);

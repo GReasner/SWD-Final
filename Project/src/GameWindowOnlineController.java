@@ -4,6 +4,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.Socket;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -30,6 +35,24 @@ public class GameWindowOnlineController implements Initializable {
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
+        try {
+            Socket socket = new Socket("18.118.143.49", 23615);
 
+            BufferedReader input = new BufferedReader(
+                    new InputStreamReader(socket.getInputStream())
+            );
+
+            PrintWriter output = new PrintWriter(socket.getOutputStream(), true);
+
+            System.out.println("Connected to server!");
+
+            output.println("GET_ROOMS");
+
+            String response = input.readLine();
+            System.out.println("Server says: " + response);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
