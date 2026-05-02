@@ -29,7 +29,7 @@ public class GameRoom {
     private Timer roundTimer;
 
     private static final int totalRounds = 3;
-    private static final int roundTime = 60;
+    private static final int roundTime = 60000; // milliseconds for timer task
     private static final int maxPlayers = 5;
 
     public GameRoom(String roomID, Player leader, LobbyManager lobbyManager){
@@ -157,11 +157,48 @@ public class GameRoom {
     }
 
     // Increments round.
-    public void startNextRound()
-    {
+    public void startNextRound() {
+        cancelTimer();
         roundCount++;
-        state=GameState.IN_ROUND;
-        postMessage("ROUND_START|");
+
+        if (roundCount > totalRounds) {
+            endGame();
+            return;
+        }
+
+        generateRound();
+
+        state = GameState.IN_ROUND;
+
+        postMessage("ROUND_START|" + roundCount + "|" + totalRounds + "|" + roundTime + "|" + currentThemeType + "|"
+                + currentBackgroundId + "|" + currentBackgroundPath + "|" + currentRoundState.getTotalDifferences());
+
+        postMessage("SPRITE_PLACEMENTS|" + buildSpritePlacementMessage());
+        postScoreUpdate();
+
+        startTimer();
+
+
+        System.out.println("Room " + roomID + " started round " + roundCount);
+    }
+
+    // timer task to end the round at time
+    private void startTimer() {
+        roundTimer = new Timer();
+
+        roundTimer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                endRound();
+            }
+        }, roundTime);
+    }
+
+    private void cancelTimer() {
+        if (roundTimer != null) {
+            roundTimer.cancel();
+            roundTimer = null;
+        }
     }
 
     // handles player click.
@@ -196,13 +233,11 @@ public class GameRoom {
         state = GameState.BETWEEN_ROUNDS;
         postMessage("ROUND_END|"+roundCount);
 
-        if(roundCount >=3)
-        {
-            endGame();
-        }
+        System.out.println("Room " + roomID + " ended round " + roundCount);
 
-        else
-        {
+        if (roundCount >= totalRounds) {
+            endGame();
+        } else {
             startNextRound();
         }
     }
