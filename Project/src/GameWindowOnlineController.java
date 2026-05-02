@@ -2,10 +2,7 @@
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -19,6 +16,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -58,9 +56,31 @@ public class GameWindowOnlineController implements Initializable {
     // to be set as soon as local game is pressed. Java Docs given by Oracle is found below
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle){
-        connectToServer("localhost", 23615);
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        boolean connected = connectToServer("localhost", 23615);
+
+        if (!connected) {
+            displayError("Error", "Failed to connect.");
+
+
+            return;
+        }
+
         startListening();
+
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Online Game");
+        dialog.setHeaderText("Enter your player name");
+        dialog.setContentText("Name:");
+
+        Optional<String> result = dialog.showAndWait();
+
+        if (result.isPresent() && !result.get().trim().isEmpty()) {
+            send("SET_NAME|" + result.get().trim());
+        } else {
+            send("SET_NAME|Player");
+        }
 
         chatInput.setOnAction(e -> {
             String msg = chatInput.getText().trim();
@@ -79,16 +99,32 @@ public class GameWindowOnlineController implements Initializable {
     }
 
     //Function that handles connecting to the online game server
-    private void connectToServer(String host, int port){
-        try{
+    private boolean connectToServer(String host, int port) {
+        try {
             socket = new Socket(host, port);
             output = new PrintWriter(socket.getOutputStream(), true);
             input  = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            return true;
 
-        }catch(IOException e){
-            e.printStackTrace();
+        } catch (IOException e) {
+            return false;
         }
     }
+
+    /**
+     * Displays an error message to the user.
+     *
+     * @param title the title of the error popup
+     * @param messageToDisplay the message content
+     */
+    public void displayError(String title, String messageToDisplay) {
+        Alert infoPopup = new Alert(Alert.AlertType.ERROR);
+        infoPopup.setTitle(title);
+        infoPopup.setContentText(messageToDisplay);
+
+        infoPopup.showAndWait();
+    }
+
 
     //Function that handles listening to the server and pulling in data
     private void startListening() {
