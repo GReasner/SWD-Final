@@ -10,10 +10,14 @@ public class RoundState {
     // set to ensure uniqueness
     private final Set<SpriteSpawnKey> claimedDifferences;
 
+    private final int totalDifferences;
+
     public RoundState(List<ActiveSprite> leftSprites, List<ActiveSprite> rightSprites) {
         this.leftSprites = leftSprites;
         this.rightSprites = rightSprites;
         this.claimedDifferences = new HashSet<>();
+
+        this.totalDifferences = countDifferences();
     }
 
     public synchronized ClickResult validateClick(String playerId, BackgroundSide side, double x, double y) {
@@ -54,6 +58,24 @@ public class RoundState {
         return null;
     }
 
+    private int countDifferences() {
+        int count = 0;
+
+        for (ActiveSprite sprite : leftSprites) {
+            if (!existsOnSide(BackgroundSide.RIGHT, sprite.getKey())) {
+                count++;
+            }
+        }
+
+        for (ActiveSprite sprite : rightSprites) {
+            if (!existsOnSide(BackgroundSide.LEFT, sprite.getKey())) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
     private boolean existsOnSide(BackgroundSide side, SpriteSpawnKey key) {
 
         List<ActiveSprite> sprites = getSpritesForSide(side);
@@ -76,7 +98,11 @@ public class RoundState {
     }
 
     public boolean allDifferencesClaimed() {
-        return claimedDifferences.size() == leftSprites.size() + rightSprites.size();
+        return claimedDifferences.size() >= totalDifferences;
+    }
+
+    public int getTotalDifferences() {
+        return totalDifferences;
     }
 
     public List<ActiveSprite> getLeftSprites() {
