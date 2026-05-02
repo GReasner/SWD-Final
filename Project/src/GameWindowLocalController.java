@@ -1,17 +1,24 @@
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.InvalidationListener;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.event.EventHandler;
 import javafx.event.ActionEvent;
@@ -65,7 +72,11 @@ public class GameWindowLocalController implements Initializable {
 
                 if(timeValue == 0){
                     timeline.stop();
-                    endGame();
+                    Platform.runLater(new Runnable() {
+                        public void run() {
+                            endGame();
+                        }
+                });
                 }
 
             }
@@ -105,7 +116,17 @@ public class GameWindowLocalController implements Initializable {
 
     private void endGame(){
         timer.setText("GAMEOVER");
-        LeaderboardCalculator.newScore("Test", scoreValue);
+
+        TextInputDialog dialog = new TextInputDialog("ENTER NAME");
+        dialog.setTitle("ENTER YOUR NAME");
+        Optional<String> name = dialog.showAndWait();
+        if (name.isPresent()){
+            LeaderboardCalculator.newScore(name.get(), scoreValue);
+        }
+        else {
+            LeaderboardCalculator.newScore("RandomPlayer", scoreValue);
+        }
+        returnToMainMenu();
     }
 
     private void setUpLeaderboard(){
@@ -117,4 +138,16 @@ public class GameWindowLocalController implements Initializable {
         leaderboard.setItems(leaderboardList);
     }
 
+    private void returnToMainMenu(){
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("Menu.fxml"));
+            Stage stage = (Stage) timer.getScene().getWindow();
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setMaximized(true);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -13,6 +13,7 @@ public abstract class LeaderboardCalculator {
         ArrayList<String> rawScores = new ArrayList<>();
         try {
             File file = new File("LocalLeaderboard.txt");
+            System.out.println(file.getAbsolutePath());
             try{
             if (!file.exists()) {
                 file.createNewFile();
@@ -58,6 +59,5 @@ public abstract class LeaderboardCalculator {
 
         return readScores;
     }
-
 
 }
