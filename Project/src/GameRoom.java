@@ -48,6 +48,17 @@ public class GameRoom {
         this.roundCount = 0;
     }
 
+    //Default constructor that is used for local play
+    public GameRoom(){
+        this.activeSprites = new CopyOnWriteArrayList<>();
+        this.players = new CopyOnWriteArrayList<>();
+        this.spectators = new CopyOnWriteArrayList<>();
+
+        this.lobbyManager = new LobbyManager();
+        this.leader= null;
+
+    }
+
     // Added add player method, only adds if game has not started.
     public boolean addPlayer(Player player) {
         if (state != GameState.WAITING) {
