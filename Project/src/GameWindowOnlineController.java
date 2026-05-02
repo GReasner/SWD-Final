@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
 import java.io.BufferedReader;
@@ -30,6 +31,8 @@ public class GameWindowOnlineController implements Initializable {
     private Label timer;
     @FXML
     private ListView<String> leaderboard;
+    @FXML
+    private HBox playerColor;
 
     private int scoreValue = 0;
     private int timeValue = 60;
@@ -86,6 +89,7 @@ public class GameWindowOnlineController implements Initializable {
     }
 
 
+    //Parses through the commands and calls the respective function to handle them on the Client side
     private void onMessageReceived(String message){
             String[] parts = message.split("\\|");
             String command = parts[0];
@@ -112,7 +116,23 @@ public class GameWindowOnlineController implements Initializable {
         } else if (command.equals("CLICK")) {
 
         }
+        //When player object is stored on server, when game start happens the respective color of each player is sent
+        // and this handles setting the background
+        else if (command.equals("BACKGROUND_COLOR")){
+            playerColor.setStyle("-fx-background-color: " + parts[1] + ";");
         }
+        }
+
+
+        //Timer object function must run on server so that it is shared by all users
+        //Update time function which needs to be consistently called everytime "UPDATE_TIME|(integer value)" is received
+        private void updateTime(String serverTime){
+            String[] parsedServer = serverTime.split("|");
+            int timerValue = Integer.valueOf(parsedServer[1]);
+            timer.setText("Timer: " + timerValue);
+        }
+
+
 
 
 }
