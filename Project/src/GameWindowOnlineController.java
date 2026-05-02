@@ -2,6 +2,7 @@
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;
 import java.net.URL;
@@ -18,6 +19,8 @@ public class GameWindowOnlineController implements Initializable {
     private Label score;
     @FXML
     private Label timer;
+    @FXML
+    private ListView<String> leaderboard;
 
     private int scoreValue = 0;
     private int timeValue = 60;
