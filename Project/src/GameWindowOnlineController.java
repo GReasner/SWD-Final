@@ -54,6 +54,15 @@ public class GameWindowOnlineController implements Initializable {
             String secondMessage = input.readLine();
             System.out.println("Server says: " + secondMessage);
 
+            output.println("SET_NAME|Grant");
+            System.out.println(input.readLine());
+
+            output.println("CREATE_ROOM");
+            System.out.println(input.readLine());
+
+            output.println("GET_ROOMS");
+            System.out.println(input.readLine());
+
         } catch (Exception e) {
             e.printStackTrace();
         }
