@@ -271,7 +271,23 @@ public class GameWindowOnlineController implements Initializable {
             drawClaimedCircle(parts);
 
         } else if (command.equals("GAME_OVER")) {
-            gameChat.appendText("Game over\n");
+            gameChat.appendText("\n===== GAME OVER =====\n");
+
+            if (parts.length > 1) {
+                gameChat.appendText("Final Leaderboard:\n");
+
+                String[] players = parts[1].split(";");
+
+                for (String player : players) {
+                    if (!player.isEmpty()) {
+                        gameChat.appendText(player + "\n");
+                    }
+                }
+            } else {
+                gameChat.appendText("No leaderboard received.\n");
+            }
+
+            gameChat.appendText("=====================\n");
 
         }else if (command.equals("ROOM_LIST")) {
             if (parts.length > 1) {
