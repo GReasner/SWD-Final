@@ -75,7 +75,7 @@ public class MenuController {
     private void switchScene(String fxmlFile, ActionEvent event) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(root, stage.getWidth(), stage.getHeight());
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();

@@ -98,7 +98,6 @@ public class GameWindowLocalController implements Initializable {
     private void loadBackground(String imagePath){
         Image background = new Image(imagePath);
 
-
         ImageView leftBackground = new ImageView(background);
         leftBackground.setPreserveRatio(false);
         leftBackground.fitWidthProperty().bind(leftPane.widthProperty());
@@ -142,7 +141,7 @@ public class GameWindowLocalController implements Initializable {
 
             double spriteX = properSprites.get(i).getX();
             double spriteY = properSprites.get(i).getY();
-            double centerX = (spriteX + properSprites.get(i).getSprite().getWidth() /2)/1280.0;
+            double centerX = (spriteX + properSprites.get(i).getSprite().getWidth() /2)/1296.0;
             double centerY = (spriteY + properSprites.get(i).getSprite().getHeight() /2)/745;
 
             sprite.setOnMouseClicked(new EventHandler<MouseEvent>() {
