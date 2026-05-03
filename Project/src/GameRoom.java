@@ -156,7 +156,6 @@ public class GameRoom {
                 rightSprites.add(activeSprite);
             }
         }
-
         currentRoundState = new RoundState(leftSprites, rightSprites);
     }
 
