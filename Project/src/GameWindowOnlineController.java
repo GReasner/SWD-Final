@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -79,10 +80,11 @@ public class GameWindowOnlineController implements Initializable {
     @FXML private HBox gameHBox;
     @FXML private VBox gameCardVBox;
 
+    @FXML private BorderPane rootPane;
+    @FXML private HBox topBar;
 
+    @FXML private TextField chatInput;
 
-    @FXML
-    private TextField chatInput;
 
     private int scoreValue = 0;
     private int timeValue = 60;
@@ -140,8 +142,35 @@ public class GameWindowOnlineController implements Initializable {
             }
         });
 
+        //size scene to fit window
+        roomBrowserPane.prefWidthProperty().bind(rootPane.widthProperty());
+        roomBrowserPane.prefHeightProperty().bind(rootPane.heightProperty());
+
+        topBar.prefWidthProperty().bind(rootPane.widthProperty());
+
+        timer.maxWidthProperty().bind(topBar.widthProperty().multiply(0.5));
+        score.maxWidthProperty().bind(topBar.widthProperty().multiply(0.5));
+
         gameHBox.prefWidthProperty().bind(gamePane.widthProperty());
         gameHBox.prefHeightProperty().bind(gamePane.heightProperty());
+
+        gameCardVBox.layoutXProperty().bind(roomBrowserPane.widthProperty().multiply(0.05));
+        gameCardVBox.layoutYProperty().bind(roomBrowserPane.heightProperty().multiply(0.05));
+
+        gameCardVBox.prefWidthProperty().bind(roomBrowserPane.widthProperty().multiply(0.9));
+        gameCardVBox.prefHeightProperty().bind(roomBrowserPane.heightProperty().multiply(0.9));
+
+        roomCard1.prefWidthProperty().bind(gameCardVBox.widthProperty());
+        roomCard2.prefWidthProperty().bind(gameCardVBox.widthProperty());
+        roomCard3.prefWidthProperty().bind(gameCardVBox.widthProperty());
+        roomCard4.prefWidthProperty().bind(gameCardVBox.widthProperty());
+        roomCard5.prefWidthProperty().bind(gameCardVBox.widthProperty());
+
+        roomCard1.prefHeightProperty().bind(gameCardVBox.heightProperty().multiply(0.1));
+        roomCard2.prefHeightProperty().bind(gameCardVBox.heightProperty().multiply(0.1));
+        roomCard3.prefHeightProperty().bind(gameCardVBox.heightProperty().multiply(0.1));
+        roomCard4.prefHeightProperty().bind(gameCardVBox.heightProperty().multiply(0.1));
+        roomCard5.prefHeightProperty().bind(gameCardVBox.heightProperty().multiply(0.1));
 
         leftPane.prefWidthProperty().bind(gameHBox.widthProperty().multiply(0.5));
         rightPane.prefWidthProperty().bind(gameHBox.widthProperty().multiply(0.5));
@@ -149,6 +178,8 @@ public class GameWindowOnlineController implements Initializable {
         leftPane.prefHeightProperty().bind(gameHBox.heightProperty());
         rightPane.prefHeightProperty().bind(gameHBox.heightProperty());
 
+
+        // in game scene waits until needed
         gamePane.setVisible(false);
         gamePane.setManaged(false);
         gamePane.setMouseTransparent(true);
@@ -501,28 +532,35 @@ public class GameWindowOnlineController implements Initializable {
     }
 
     private void updatePlayers(String playerData) {
-        leaderboard.getItems().clear();
 
-        if (!playerData.isEmpty()) {
+        if (playerData == null || playerData.isEmpty()) {
+            gameChat.appendText("No players in room\n");
+            return;
+        }
 
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nPlayers:\n");
 
-            String[] players = playerData.split(";");
+        String[] players = playerData.split(";");
 
-            for (String player : players) {
-                if (!player.isEmpty()) {
+        for (String player : players) {
+            if (!player.isEmpty()) {
 
-                    String[] fields = player.split(",");
+                String[] fields = player.split(",");
 
-                    if (fields.length >= 4) {
-                        String playerID = fields[0];
-                        String playerName = fields[1];
-                        String playerColor = fields[2];
-                        String playerScore = fields[3];
-                        leaderboard.getItems().add(playerName + " (" + playerColor + ") - " + playerScore);
-                    }
+                if (fields.length >= 4) {
+                    String playerName = fields[1];
+                    String playerScore = fields[3];
+
+                    sb.append(playerName)
+                            .append(" - ")
+                            .append(playerScore)
+                            .append("\n");
                 }
             }
         }
+
+        gameChat.appendText(sb.toString());
     }
 
 
