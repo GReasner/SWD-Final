@@ -384,9 +384,9 @@ public class GameWindowOnlineController implements Initializable {
 
             if (f.length > 0) id = f[0];
             if (f.length > 1) players = f[1];
-            if (f.length > 2) state = f[2];
+            if (f.length > 2) round = f[2];
             if (f.length > 3) spectators = f[3];
-            if (f.length > 4) round = f[4];
+            if (f.length > 4) state = f[4];
             if (f.length > 5) time = f[5];
 
             setOnline(i + 1, id, state, players, spectators, round, time);
