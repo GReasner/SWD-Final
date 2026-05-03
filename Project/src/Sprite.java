@@ -409,9 +409,9 @@ public enum Sprite {
         this.spawnPointsByMap = spawnPointsByMap;
     }
 
-    // dynamically set hit box circle based on longest side length
+    // dynamically set hit box circle based on shortest side length
     public double setHitboxRadius() {
-        return Math.min(width, height) * 0.25;
+        return Math.min(width, height) * 0.20;
     }
 
     public double getHitBox() {
