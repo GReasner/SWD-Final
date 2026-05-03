@@ -271,7 +271,23 @@ public class GameWindowOnlineController implements Initializable {
             drawClaimedCircle(parts);
 
         } else if (command.equals("GAME_OVER")) {
-            gameChat.appendText("Game over\n");
+            gameChat.appendText("\n===== GAME OVER =====\n");
+
+            if (parts.length > 1) {
+                gameChat.appendText("Final Leaderboard:\n");
+
+                String[] players = parts[1].split(";");
+
+                for (String player : players) {
+                    if (!player.isEmpty()) {
+                        gameChat.appendText(player + "\n");
+                    }
+                }
+            } else {
+                gameChat.appendText("No leaderboard received.\n");
+            }
+
+            gameChat.appendText("=====================\n");
 
         }else if (command.equals("ROOM_LIST")) {
             if (parts.length > 1) {
@@ -504,7 +520,7 @@ public class GameWindowOnlineController implements Initializable {
             // SCALING TO WINDOW, CAN DELETE OR CHANGE WINDOW DIMENSIONS.
             double xRatio = x/1280.0;
             double yRatio = y/720.0;
-            spriteView.layoutYProperty().bind(gamePane.widthProperty().multiply(xRatio));
+            spriteView.layoutXProperty().bind(gamePane.widthProperty().multiply(xRatio));
             spriteView.layoutYProperty().bind(gamePane.heightProperty().multiply(yRatio));
 
             spriteView.setOnMouseClicked(e -> send("CLICK|RIGHT|" + x + "|" + y));
@@ -530,7 +546,7 @@ public class GameWindowOnlineController implements Initializable {
         double xRatio = x/1280.0;
         double yRatio = y/720.0;
         circle.centerXProperty().bind(gamePane.widthProperty().multiply(xRatio));
-        circle.centerYProperty().bind(gamePane.widthProperty().multiply(yRatio));
+        circle.centerYProperty().bind(gamePane.heightProperty().multiply(yRatio));
 
         gamePane.getChildren().add(circle);
     }
