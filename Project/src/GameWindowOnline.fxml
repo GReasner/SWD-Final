@@ -29,8 +29,6 @@
                     AnchorPane.leftAnchor="0.0"
                     AnchorPane.rightAnchor="0.0"
                     AnchorPane.topAnchor="0.0">
-
-            <!-- TOP -->
             <top>
                 <HBox prefHeight="54.0" style="-fx-background-color: lightgrey;">
                     <children>
@@ -46,8 +44,6 @@
                     </children>
                 </HBox>
             </top>
-
-            <!-- LEFT -->
             <left>
                 <VBox prefWidth="331.0">
                     <children>
@@ -61,13 +57,11 @@
                 </VBox>
             </left>
 
-            <!-- ✅ FIX: CENTER wrapper added -->
             <center>
                 <StackPane>
 
                     <children>
 
-                        <!-- ROOM BROWSER -->
                         <Pane fx:id="roomBrowserPane" prefHeight="1046.0" prefWidth="1589.0"
                               style="-fx-background-color: #172142;">
 
@@ -79,7 +73,6 @@
                                         <Label text="ONLINE GAME SERVERS" textFill="WHITE">
                                             <font><Font name="DejaVu Sans Bold" size="36.0"/></font>
                                         </Label>
-
                                         <HBox>
                                             <children>
                                                 <GridPane>
@@ -101,9 +94,6 @@
                                                 </GridPane>
                                             </children>
                                         </HBox>
-
-                                        <!-- ROOM CARDS (UNCHANGED) -->
-                                        <!-- kept exactly as you wrote them -->
                                         <VBox fx:id="roomCard1" spacing="6.0"
                                               style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
@@ -156,15 +146,10 @@
                                 </VBox>
                             </children>
                         </Pane>
-
-                        <!-- GAME PANE -->
-                        <!-- ✅ FIX: hidden by default -->
                         <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" visible="false">
                             <children>
-                                <!-- ✅ FIX: removed invalid BorderPane.alignment -->
                                 <HBox spacing="10" style="-fx-background-color: black">
                                     <children>
-
                                         <Pane fx:id="leftPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
                                             <children>
                                                 <Label fx:id="leftLabel" text="Find the difference!"
@@ -172,7 +157,6 @@
                                                        layoutX="10" layoutY="10"/>
                                             </children>
                                         </Pane>
-
                                         <Pane fx:id="rightPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
                                             <children>
                                                 <Label fx:id="rightLabel" text="Original"
@@ -180,7 +164,6 @@
                                                        layoutX="10" layoutY="10"/>
                                             </children>
                                         </Pane>
-
                                     </children>
                                 </HBox>
                             </children>

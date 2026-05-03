@@ -68,6 +68,9 @@ public class GameWindowOnlineController implements Initializable {
     @FXML private Button refreshRoomsButton;
     @FXML private Button startGameButton;
 
+    @FXML private Pane leftPane;
+    @FXML private Pane rightPane;
+
     @FXML
     private TextField chatInput;
 
@@ -256,8 +259,8 @@ public class GameWindowOnlineController implements Initializable {
 
             gameChat.appendText("Round started\n");
             // background/sprite rendering
-            gamePane.getChildren().clear();
-
+            leftPane.getChildren().clear();
+            rightPane.getChildren().clear();
 
         }else if(command.equals("CURRENT_STATE")){
             loadBackground(parts[6]);
@@ -489,53 +492,93 @@ public class GameWindowOnlineController implements Initializable {
         timer.setText("Timer: " + timerValue);
     }
 
-    private void loadBackground(String imgPath)
-    {
+    private void loadBackground(String imgPath) {
         Image background = new Image(imgPath);
-        ImageView imageView = new ImageView(background);
-        imageView.setPreserveRatio(false);
-        imageView.fitWidthProperty().bind(gamePane.widthProperty());
-        imageView.fitHeightProperty().bind(gamePane.heightProperty());
-        gamePane.getChildren().add(imageView);
+
+        if (background.isError()) {
+            background = new Image("file:" + imgPath);
+        }
+
+        ImageView leftBg = new ImageView(background);
+        leftBg.setPreserveRatio(false);
+        leftBg.fitWidthProperty().bind(leftPane.widthProperty());
+        leftBg.fitHeightProperty().bind(leftPane.heightProperty());
+
+        ImageView rightBg = new ImageView(background);
+        rightBg.setPreserveRatio(false);
+        rightBg.fitWidthProperty().bind(rightPane.widthProperty());
+        rightBg.fitHeightProperty().bind(rightPane.heightProperty());
+
+        leftPane.getChildren().add(0, leftBg);
+        rightPane.getChildren().add(0, rightBg);
     }
 
-    private void renderSprites(String sprite)
-    {
+    private void renderSprites(String sprite) {
         String[] sprites = sprite.split(";");
-        for(String spriteData : sprites)
-        {
+
+        for (String spriteData : sprites) {
+            if (spriteData.isEmpty()) {
+                continue;
+            }
+
             String[] spriteParts = spriteData.split(",");
 
+            String side = spriteParts[0];
             String imgPath = spriteParts[2];
+
             double x = Double.parseDouble(spriteParts[4]);
             double y = Double.parseDouble(spriteParts[5]);
             double width = Double.parseDouble(spriteParts[6]);
             double height = Double.parseDouble(spriteParts[7]);
 
+            Pane targetPane;
+
+            if (side.equals("LEFT")) {
+                targetPane = leftPane;
+            } else {
+                targetPane = rightPane;
+            }
+
             Image img = new Image(imgPath);
+
+            if (img.isError()) {
+                img = new Image("file:" + imgPath);
+            }
+
             ImageView spriteView = new ImageView(img);
             spriteView.setFitWidth(width);
             spriteView.setFitHeight(height);
 
-            // SCALING TO WINDOW, CAN DELETE OR CHANGE WINDOW DIMENSIONS.
-            double xRatio = x/1280.0;
-            double yRatio = y/720.0;
-            spriteView.layoutXProperty().bind(gamePane.widthProperty().multiply(xRatio));
-            spriteView.layoutYProperty().bind(gamePane.heightProperty().multiply(yRatio));
+            double xRatio = x / 1280.0;
+            double yRatio = y / 720.0;
 
-            spriteView.setOnMouseClicked(e -> send("CLICK|RIGHT|" + x + "|" + y));
+            spriteView.layoutXProperty().bind(targetPane.widthProperty().multiply(xRatio));
+            spriteView.layoutYProperty().bind(targetPane.heightProperty().multiply(yRatio));
 
+            final String clickSide = side;
+            final double clickX = x;
+            final double clickY = y;
 
-            gamePane.getChildren().add(spriteView);
+            spriteView.setOnMouseClicked(e -> send("CLICK|" + clickSide + "|" + clickX + "|" + clickY));
 
+            targetPane.getChildren().add(spriteView);
         }
     }
 
-    private void drawClaimedCircle(String[] parts)
-    {
+    private void drawClaimedCircle(String[] parts) {
+        String side = parts[1];
+
         double x = Double.parseDouble(parts[4]);
         double y = Double.parseDouble(parts[5]);
         String color = parts[7];
+
+        Pane targetPane;
+
+        if (side.equals("LEFT")) {
+            targetPane = leftPane;
+        } else {
+            targetPane = rightPane;
+        }
 
         Circle circle = new Circle();
         circle.setRadius(30);
@@ -543,12 +586,13 @@ public class GameWindowOnlineController implements Initializable {
         circle.setStroke(Color.valueOf(color));
         circle.setStrokeWidth(3);
 
-        double xRatio = x/1280.0;
-        double yRatio = y/720.0;
-        circle.centerXProperty().bind(gamePane.widthProperty().multiply(xRatio));
-        circle.centerYProperty().bind(gamePane.heightProperty().multiply(yRatio));
+        double xRatio = x / 1280.0;
+        double yRatio = y / 720.0;
 
-        gamePane.getChildren().add(circle);
+        circle.centerXProperty().bind(targetPane.widthProperty().multiply(xRatio));
+        circle.centerYProperty().bind(targetPane.heightProperty().multiply(yRatio));
+
+        targetPane.getChildren().add(circle);
     }
 
 }
