@@ -34,11 +34,19 @@ public class GameWindowLocalController implements Initializable {
     @FXML
     private Pane gamePane;
     @FXML
+    private Pane leftPane;
+    @FXML
+    private Pane rightPane;
+    @FXML
     private Label score;
     @FXML
     private Label timer;
     @FXML
     private ListView<String> leaderboard;
+    @FXML
+    private Label leftLabel;
+    @FXML
+    private Label rightLabel;
 
     private int scoreValue = 0;
     private int timeValue = 60;
@@ -89,11 +97,29 @@ public class GameWindowLocalController implements Initializable {
 
     private void loadBackground(String imagePath){
         Image background = new Image(imagePath);
+
+
+        ImageView leftBackground = new ImageView(background);
+        leftBackground.setPreserveRatio(false);
+        leftBackground.fitWidthProperty().bind(leftPane.widthProperty());
+        leftBackground.fitHeightProperty().bind(leftPane.heightProperty());
+        leftPane.getChildren().add(0,leftBackground);
+
+        ImageView rightBackground = new ImageView(background);
+        rightBackground.setPreserveRatio(false);
+        rightBackground.fitWidthProperty().bind(rightPane.widthProperty());
+        rightBackground.fitHeightProperty().bind(rightPane.heightProperty());
+        rightPane.getChildren().add(0,rightBackground);
+
+        /*
+
         ImageView imageView = new ImageView(background);
         imageView.setPreserveRatio(false);
         imageView.fitWidthProperty().bind(gamePane.widthProperty());
         imageView.fitHeightProperty().bind(gamePane.heightProperty());
         gamePane.getChildren().add(imageView);
+
+         */
     }
 
     private void loadSprites(List<ActiveSprite> properSprites){
@@ -128,7 +154,7 @@ public class GameWindowLocalController implements Initializable {
                     circle.setCenterX(centerX);
                     circle.setCenterY(centerY);
 
-                    gamePane.getChildren().add(circle);
+                    leftPane.getChildren().add(circle);
 
                     // MY CHANGE Just ends game once user finds all sprites.
                     if(scoreValue >= properSprites.size())
@@ -143,7 +169,7 @@ public class GameWindowLocalController implements Initializable {
                     }
                 }
             });
-            gamePane.getChildren().add(sprite);
+            leftPane.getChildren().add(sprite);
         }
     }
 
