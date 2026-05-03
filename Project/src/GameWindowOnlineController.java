@@ -127,6 +127,13 @@ public class GameWindowOnlineController implements Initializable {
             }
         });
 
+        gamePane.setVisible(false);
+        gamePane.setManaged(false);
+        gamePane.setMouseTransparent(true);
+
+        roomBrowserPane.setVisible(true);
+        roomBrowserPane.setManaged(true);
+
         refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
 
         startGameButton.setDisable(true);
@@ -240,6 +247,13 @@ public class GameWindowOnlineController implements Initializable {
             score.setText("Score: " + parts[1]);
 
         } else if (command.equals("ROUND_START")) {
+            roomBrowserPane.setVisible(false);
+            roomBrowserPane.setManaged(false);
+
+            gamePane.setVisible(true);
+            gamePane.setManaged(true);
+            gamePane.setMouseTransparent(false);
+
             gameChat.appendText("Round started\n");
             // background/sprite rendering
             gamePane.getChildren().clear();
