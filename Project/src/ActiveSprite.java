@@ -47,12 +47,16 @@ public class ActiveSprite
         this. foundByID =null;
     }
 
-    public Boolean containsClick(double xcord,double ycord)
-    {
-        double dx = xcord - x;
-        double dy = ycord - y;
-        double totDistance = Math.sqrt((dx*dx)+(dy*dy));
-        return totDistance <= sprite.getHitBox();
+    public Boolean containsClick(double xcord, double ycord) {
+        double centerX = x + sprite.getWidth() / 2.0;
+        double centerY = y + sprite.getHeight() / 2.0;
+
+        double dx = xcord - centerX;
+        double dy = ycord - centerY;
+
+        double totalDistance = Math.sqrt((dx * dx) + (dy * dy));
+
+        return totalDistance <= sprite.getHitBox();
     }
 
     public void claim(String playerID)

@@ -410,13 +410,8 @@ public enum Sprite {
     }
 
     // dynamically set hit box circle based on longest side length
-    public double setHitboxRadius(){
-        if(this.height > this.width){
-            return height;
-        }
-        else {
-            return width;
-        }
+    public double setHitboxRadius() {
+        return Math.min(width, height) * 0.25;
     }
 
     public double getHitBox() {

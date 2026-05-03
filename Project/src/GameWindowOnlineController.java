@@ -264,9 +264,15 @@ public class GameWindowOnlineController implements Initializable {
             gamePane.setMouseTransparent(false);
 
             gameChat.appendText("Round started\n");
-            // background/sprite rendering
+
+            // clear old round
             leftPane.getChildren().clear();
             rightPane.getChildren().clear();
+
+            // server sends background path
+            if (parts.length > 6) {
+                loadBackground(parts[6]);
+            }
 
         }else if(command.equals("CURRENT_STATE")){
             loadBackground(parts[6]);
@@ -560,8 +566,8 @@ public class GameWindowOnlineController implements Initializable {
             spriteView.layoutYProperty().bind(leftPane.heightProperty().multiply(yRatio));
 
             final String clickSide = side;
-            final double clickX = x;
-            final double clickY = y;
+            final double clickX = x + width / 2.0;
+            final double clickY = y + height / 2.0;
 
             spriteView.setOnMouseClicked(e -> send("CLICK|" + clickSide + "|" + clickX + "|" + clickY));
 
@@ -572,8 +578,8 @@ public class GameWindowOnlineController implements Initializable {
     private void drawClaimedCircle(String[] parts) {
         String side = parts[1];
 
-        double x = Double.parseDouble(parts[4]);
-        double y = Double.parseDouble(parts[5]);
+        double x = Double.parseDouble(parts[4]) + (Double.parseDouble(parts[4]) * .05);
+        double y = Double.parseDouble(parts[5]) + (Double.parseDouble(parts[5]) * .05);
         String color = parts[7];
 
         Pane targetPane;
@@ -593,10 +599,10 @@ public class GameWindowOnlineController implements Initializable {
         double xRatio = x / 1280.0;
         double yRatio = y / 720.0;
 
-        circle.centerXProperty().bind(targetPane.widthProperty().multiply(xRatio));
-        circle.centerYProperty().bind(targetPane.heightProperty().multiply(yRatio));
+        circle.centerXProperty().bind(leftPane.widthProperty().multiply(xRatio));
+        circle.centerYProperty().bind(leftPane.heightProperty().multiply(yRatio));
 
-        targetPane.getChildren().add(circle);
+        leftPane.getChildren().add(circle);
     }
 
 }
