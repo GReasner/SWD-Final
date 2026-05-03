@@ -504,7 +504,7 @@ public class GameWindowOnlineController implements Initializable {
             // SCALING TO WINDOW, CAN DELETE OR CHANGE WINDOW DIMENSIONS.
             double xRatio = x/1280.0;
             double yRatio = y/720.0;
-            spriteView.layoutYProperty().bind(gamePane.widthProperty().multiply(xRatio));
+            spriteView.layoutXProperty().bind(gamePane.widthProperty().multiply(xRatio));
             spriteView.layoutYProperty().bind(gamePane.heightProperty().multiply(yRatio));
 
             spriteView.setOnMouseClicked(e -> send("CLICK|RIGHT|" + x + "|" + y));
@@ -530,7 +530,7 @@ public class GameWindowOnlineController implements Initializable {
         double xRatio = x/1280.0;
         double yRatio = y/720.0;
         circle.centerXProperty().bind(gamePane.widthProperty().multiply(xRatio));
-        circle.centerYProperty().bind(gamePane.widthProperty().multiply(yRatio));
+        circle.centerYProperty().bind(gamePane.heightProperty().multiply(yRatio));
 
         gamePane.getChildren().add(circle);
     }
