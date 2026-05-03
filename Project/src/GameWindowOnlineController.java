@@ -66,12 +66,17 @@ public class GameWindowOnlineController implements Initializable {
     @FXML private Label roomStats5;
 
     @FXML private Button refreshRoomsButton;
+    @FXML private Button startGameButton;
 
     @FXML
     private TextField chatInput;
 
     private int scoreValue = 0;
     private int timeValue = 60;
+
+    private boolean isLeader = false;
+    private boolean isInRoom = false;
+    private int currentPlayerCount = 0;
 
     //Server functionality private member variables
     private Socket socket;
@@ -119,6 +124,18 @@ public class GameWindowOnlineController implements Initializable {
             if (!msg.isEmpty()) {
                 send("CHAT|" + msg);
                 chatInput.clear();
+            }
+        });
+
+        refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
+
+        startGameButton.setDisable(true);
+
+        startGameButton.setOnAction(e -> {
+            if (isLeader && currentPlayerCount >= 2) {
+                send("START_GAME");
+            } else {
+                gameChat.appendText("Need at least 2 players and leader status to start.\n");
             }
         });
 
@@ -208,10 +225,17 @@ public class GameWindowOnlineController implements Initializable {
         } else if (command.equals("PLAYERS")) {
             if (parts.length > 1) {
                 updatePlayers(parts[1]);
+                currentPlayerCount = countPlayers(parts[1]);
             } else {
                 updatePlayers("");
+                currentPlayerCount = 0;
             }
 
+            if (isLeader && currentPlayerCount >= 2) {
+                startGameButton.setDisable(false);
+            } else {
+                startGameButton.setDisable(true);
+            }
         } else if (command.equals("SCORE_UPDATE")) {
             score.setText("Score: " + parts[1]);
 
@@ -241,6 +265,31 @@ public class GameWindowOnlineController implements Initializable {
             } else {
                 updateRoomCards("");
             }
+        }else if (command.equals("ROOM_CREATED")) {
+            isInRoom = true;
+            isLeader = true;
+            currentPlayerCount = 1;
+
+            startGameButton.setDisable(true);
+
+            gameChat.appendText("Created room. Waiting for another player...\n");
+
+            send("GET_PLAYERS");
+            send("GET_ROOMS");
+        }
+        else if (command.equals("JOINED_ROOM")) {
+            isInRoom = true;
+            isLeader = false;
+
+            startGameButton.setDisable(true);
+
+            gameChat.appendText("Joined room.\n");
+
+            send("GET_PLAYERS");
+            send("GET_ROOMS");
+        }else if (command.equals("LOBBY_UPDATE")) {
+            send("GET_PLAYERS");
+            send("GET_ROOMS");
         }
 
         //When player object is stored on server, when game start happens the respective color of each player is sent
@@ -248,6 +297,22 @@ public class GameWindowOnlineController implements Initializable {
         else if (command.equals("BACKGROUND_COLOR")){
             playerColor.setStyle("-fx-background-color: " + parts[1] + ";");
         }
+    }
+
+    private int countPlayers(String playerData) {
+        if (playerData == null) return 0;
+        if (playerData.isEmpty()) return 0;
+
+        String[] players = playerData.split(";");
+        int count = 0;
+
+        for (String p : players) {
+            if (!p.isEmpty()) {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     private void setupRoomCards() {
@@ -286,8 +351,8 @@ public class GameWindowOnlineController implements Initializable {
             String time = "-";
 
             if (f.length > 0) id = f[0];
-            if (f.length > 1) state = f[1];
-            if (f.length > 2) players = f[2];
+            if (f.length > 1) players = f[1];
+            if (f.length > 2) state = f[2];
             if (f.length > 3) spectators = f[3];
             if (f.length > 4) theme = f[4];
             if (f.length > 5) round = f[5];
@@ -302,19 +367,29 @@ public class GameWindowOnlineController implements Initializable {
         getState(slot).setText("OFFLINE");
         getStats(slot).setText("Click to start online game");
 
-        getCard(slot).setOnMouseClicked(e -> send("CREATE_ROOM"));
+        getCard(slot).setOnMouseClicked(e -> {
+            if (!isInRoom) {
+                send("CREATE_ROOM");
+            } else {
+                gameChat.appendText("You are already in a room.\n");
+            }
+        });
     }
 
     private void setOnline(int slot, String id, String state, String players,
                            String spectators, String theme, String round, String time) {
 
         getTitle(slot).setText("SERVER " + id);
-
         getState(slot).setText("STATE: " + state + "   THEME: " + theme);
-
         getStats(slot).setText("PLAYERS: " + players + "/5   SPECTATORS: " + spectators + "   ROUND: " + round + "/3   TIME: " + time);
 
-        getCard(slot).setOnMouseClicked(e -> send("JOIN_ROOM|" + id));
+        getCard(slot).setOnMouseClicked(e -> {
+            if (!isInRoom) {
+                send("JOIN_ROOM|" + id);
+            } else {
+                gameChat.appendText("You are already in a room.\n");
+            }
+        });
     }
 
     //get each game card
@@ -448,8 +523,5 @@ public class GameWindowOnlineController implements Initializable {
 
         gamePane.getChildren().add(circle);
     }
-
-
-
 
 }
