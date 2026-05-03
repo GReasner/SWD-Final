@@ -76,6 +76,7 @@ public class GameWindowOnlineController implements Initializable {
 
     @FXML private Button refreshRoomsButton;
     @FXML private Button startGameButton;
+    @FXML private Button leaveRoomButton;
 
     @FXML private HBox gameHBox;
     @FXML private VBox gameCardVBox;
@@ -187,9 +188,19 @@ public class GameWindowOnlineController implements Initializable {
         roomBrowserPane.setVisible(true);
         roomBrowserPane.setManaged(true);
 
+
+        // init buttons
         refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
 
         startGameButton.setDisable(true);
+
+        leaveRoomButton.setDisable(true);
+
+        leaveRoomButton.setOnAction(e -> {
+            if (isInRoom) {
+                send("LEAVE_ROOM");
+            }
+        });
 
         startGameButton.setOnAction(e -> {
             if (isLeader && currentPlayerCount >= 2) {
@@ -376,6 +387,7 @@ public class GameWindowOnlineController implements Initializable {
             isLeader = true;
             currentPlayerCount = 1;
 
+            leaveRoomButton.setDisable(false);
             startGameButton.setDisable(true);
 
             gameChat.appendText("Created room. Waiting for another player...\n");
@@ -387,6 +399,7 @@ public class GameWindowOnlineController implements Initializable {
             isInRoom = true;
             isLeader = false;
 
+            leaveRoomButton.setDisable(false);
             startGameButton.setDisable(true);
 
             gameChat.appendText("Joined room.\n");
@@ -395,6 +408,28 @@ public class GameWindowOnlineController implements Initializable {
             send("GET_ROOMS");
         }else if (command.equals("LOBBY_UPDATE")) {
             send("GET_PLAYERS");
+            send("GET_ROOMS");
+        }
+        else if (command.equals("LEFT_ROOM")) {
+            gameChat.appendText("Left room.\n");
+
+            isInRoom = false;
+            isLeader = false;
+            currentPlayerCount = 0;
+
+            startGameButton.setDisable(true);
+            leaveRoomButton.setDisable(true);
+
+            gamePane.setVisible(false);
+            gamePane.setManaged(false);
+            gamePane.setMouseTransparent(true);
+
+            roomBrowserPane.setVisible(true);
+            roomBrowserPane.setManaged(true);
+
+            leftPane.getChildren().clear();
+            rightPane.getChildren().clear();
+
             send("GET_ROOMS");
         }
 
