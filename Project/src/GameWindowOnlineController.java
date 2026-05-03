@@ -500,8 +500,8 @@ public class GameWindowOnlineController implements Initializable {
 
     private void loadBackground(String imgPath) {
 
-        leftPane.getChildren().clear();
-        rightPane.getChildren().clear();
+        System.out.println("LB"+imgPath);
+        System.out.println("str"+getClass().getResourceAsStream(imgPath));
 
         Image background = new Image(getClass().getResourceAsStream(imgPath));
 
