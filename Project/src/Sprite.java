@@ -252,8 +252,8 @@ public enum Sprite {
                     "S2.jpg",List.of(
                             new Point2D.Double(150,120),    // TL
                             new Point2D.Double(1050,150),   // TR
-                            new Point2D.Double(120,600),   // BL
-                            new Point2D.Double(1100,580)    // BR
+                            new Point2D.Double(150,600),   // BL
+                            new Point2D.Double(1300,580)    // BR
                     )
             )
     ),
@@ -262,13 +262,13 @@ public enum Sprite {
 
                             new Point2D.Double(150,120),    // TL
                             new Point2D.Double(1050,200),    // TR
-                            new Point2D.Double(180,550),    // BL
+                            new Point2D.Double(180,570),    // BL
                             new Point2D.Double(1000,570)     // BR
                     ),
                     "S2.jpg",List.of(
                             new Point2D.Double(120,180),    // TL
                             new Point2D.Double(1080,120),   // TR
-                            new Point2D.Double(150,560),   // BL
+                            new Point2D.Double(120,560),   // BL
                             new Point2D.Double(1050,600)    // BR
                     )
             )
@@ -278,7 +278,7 @@ public enum Sprite {
 
                             new Point2D.Double(180,180),    // TL
                             new Point2D.Double(1000,150),    // TR
-                            new Point2D.Double(150,520),    // BL
+                            new Point2D.Double(150,530),    // BL
                             new Point2D.Double(1050,540)     // BR
                     ),
                     "S2.jpg",List.of(

@@ -128,13 +128,21 @@ public class GameWindowLocalController implements Initializable {
             ImageView sprite = new ImageView(spriteImage);
             sprite.setFitHeight(properSprites.get(i).getSprite().getHeight());
             sprite.setFitWidth(properSprites.get(i).getSprite().getWidth());
+
+            double windowX = properSprites.get(i).getX() / 1280.0;
+            double windowY = properSprites.get(i).getY() / 720.0;
+
+            sprite.layoutXProperty().bind(leftPane.widthProperty().multiply(windowX));
+            sprite.layoutYProperty().bind(leftPane.heightProperty().multiply(windowY));
+            /*
             sprite.setX(properSprites.get(i).getX());
             sprite.setY(properSprites.get(i).getY());
+             */
 
             double spriteX = properSprites.get(i).getX();
             double spriteY = properSprites.get(i).getY();
-            double centerX = spriteX + properSprites.get(i).getSprite().getWidth() /2;
-            double centerY = spriteY + properSprites.get(i).getSprite().getHeight() /2;
+            double centerX = (spriteX + properSprites.get(i).getSprite().getWidth() /2)/1280.0;
+            double centerY = (spriteY + properSprites.get(i).getSprite().getHeight() /2)/745;
 
             sprite.setOnMouseClicked(new EventHandler<MouseEvent>() {
                 @Override
@@ -151,8 +159,8 @@ public class GameWindowLocalController implements Initializable {
                     circle.setFill(Color.TRANSPARENT);
                     circle.setStroke(Color.RED);
                     circle.setStrokeWidth(3);
-                    circle.setCenterX(centerX);
-                    circle.setCenterY(centerY);
+                    circle.centerXProperty().bind(leftPane.widthProperty().multiply(centerX));
+                    circle.centerYProperty().bind(leftPane.heightProperty().multiply(centerY));
 
                     leftPane.getChildren().add(circle);
 
