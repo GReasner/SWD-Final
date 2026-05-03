@@ -139,10 +139,10 @@ public enum Sprite {
                             new Point2D.Double(1100,620)     // Attached to right wall.
                     ),
                     "O2.jpg",List.of(
-                            new Point2D.Double(200,300),    // left of shipwreck
-                            new Point2D.Double(700,200),   // above shipwreck.
-                            new Point2D.Double(1050,350),   // right of shipwreck.
-                            new Point2D.Double(400,450)    // By anchor.
+                            new Point2D.Double(180,650),    // left of shipwreck
+                            new Point2D.Double(450,660),   // above shipwreck.
+                            new Point2D.Double(750,640),   // right of shipwreck.
+                            new Point2D.Double(1000,630)    // By anchor.
                     )
             )
     ),
@@ -212,47 +212,47 @@ public enum Sprite {
     UFO(14,"Ufo", "images/sprites/Ufo.png",100,70,
             Map.of("S1.jpg", List.of(
                             // Closer to station spawns.
-                            new Point2D.Double(250,150),    // L
-                            new Point2D.Double(950,170),    // R
-                            new Point2D.Double(180,400),    // L
-                            new Point2D.Double(1050,420)     // R
+                            new Point2D.Double(500,80),    // L
+                            new Point2D.Double(800,400),    // R
+                            new Point2D.Double(400,500),    // L
+                            new Point2D.Double(640,550)     // R
                     ),
                     "S2.jpg",List.of(
-                            new Point2D.Double(200,150),    // TL
-                            new Point2D.Double(1000,200),   // TR
-                            new Point2D.Double(310,500),   // BL
-                            new Point2D.Double(1000,500)    // BR
+                            new Point2D.Double(500,100),    // TL
+                            new Point2D.Double(800,350),   // TR
+                            new Point2D.Double(400,500),   // BL
+                            new Point2D.Double(640,550)    // BR
                     )
             )
     ),
     SHOOTING_STAR(15,"ShootingStar", "images/sprites/ShootingStar.png",110,50,
             Map.of("S1.jpg", List.of(
 
-                            new Point2D.Double(200,80),    // TL
-                            new Point2D.Double(600,60),    // TC
-                            new Point2D.Double(1000,100),    // TL
-                            new Point2D.Double(150,600)     // BL
+                            new Point2D.Double(300,50),    // TL
+                            new Point2D.Double(640,80),    // TC
+                            new Point2D.Double(100,520),    // TL
+                            new Point2D.Double(1150,360)     // BL
                     ),
                     "S2.jpg",List.of(
-                            new Point2D.Double(150,70),    // TL
-                            new Point2D.Double(550,50),   // TC
-                            new Point2D.Double(1050,90),   // TR
-                            new Point2D.Double(900,600)    // BR
+                            new Point2D.Double(100,120),    // TL
+                            new Point2D.Double(640,80),   // TC
+                            new Point2D.Double(100,520),   // TR
+                            new Point2D.Double(1150,360)    // BR
                     )
             )
     ),
     BLUE_PLANET(16,"BluePlanet", "images/sprites/BluePlanet.png",100,100,
             Map.of("S1.jpg", List.of(
 
-                            new Point2D.Double(120,150),    // TL
-                            new Point2D.Double(1100,180),    // TR
-                            new Point2D.Double(130,580),    // BL
-                            new Point2D.Double(1080,560)     // BR
+                            new Point2D.Double(100,120),    // TL
+                            new Point2D.Double(640,80),    // TR
+                            new Point2D.Double(100,520),    // BL
+                            new Point2D.Double(1150,360)     // BR
                     ),
                     "S2.jpg",List.of(
-                            new Point2D.Double(150,120),    // TL
-                            new Point2D.Double(1050,150),   // TR
-                            new Point2D.Double(150,600),   // BL
+                            new Point2D.Double(100,120),    // TL
+                            new Point2D.Double(640,80),   // TR
+                            new Point2D.Double(100,520),   // BL
                             new Point2D.Double(1300,580)    // BR
                     )
             )

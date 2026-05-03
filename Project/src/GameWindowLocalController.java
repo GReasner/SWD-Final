@@ -129,6 +129,7 @@ public class GameWindowLocalController implements Initializable {
             sprite.setFitHeight(properSprites.get(i).getSprite().getHeight());
             sprite.setFitWidth(properSprites.get(i).getSprite().getWidth());
 
+            // try to scale sprits by window.
             double windowX = properSprites.get(i).getX() / 1280.0;
             double windowY = properSprites.get(i).getY() / 720.0;
 
