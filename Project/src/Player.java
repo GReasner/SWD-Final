@@ -65,7 +65,7 @@ public class Player {
         return score;
     }
 
-    private void setScore(int newScore){
+    protected void setScore(int newScore){
         this.score = newScore;
     }
 

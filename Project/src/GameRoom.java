@@ -266,8 +266,20 @@ public class GameRoom {
     // End game.
     public void endGame() {
         cancelTimer();
-        state = GameState.FINAL_LEADERBOARD;
-        postMessage("GAME_OVER|"+ buildLeaderboardMessage());
+
+        state = GameState.OVER;
+
+        postMessage("GAME_OVER|" + buildLeaderboardMessage());
+
+        for (Player player : players) {
+            player.setScore(0);
+        }
+
+        players.clear();
+        spectators.clear();
+
+        lobbyManager.removeRoom(roomID);
+        lobbyManager.getRoomListMessage();
     }
 
     // send state to passed player

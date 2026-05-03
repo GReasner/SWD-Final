@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -17,42 +16,49 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="1080.0" prefWidth="1920.0"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="GameWindowOnlineController">
+<AnchorPane fx:id="screen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GameWindowOnlineController">
 
     <children>
-        <BorderPane layoutY="2.0"
-                    AnchorPane.bottomAnchor="0.0"
-                    AnchorPane.leftAnchor="0.0"
-                    AnchorPane.rightAnchor="0.0"
-                    AnchorPane.topAnchor="0.0">
+        <BorderPane layoutY="2.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <top>
-                <HBox prefHeight="54.0" style="-fx-background-color: lightgrey;">
-                    <children>
-                        <ListView fx:id="leaderboard" HBox.hgrow="ALWAYS"/>
-
-                        <Label fx:id="timer" text="Timer:" alignment="CENTER" HBox.hgrow="ALWAYS">
-                            <font><Font size="24.0"/></font>
-                        </Label>
-
-                        <Label fx:id="score" text="Score:" alignment="CENTER" HBox.hgrow="ALWAYS">
-                            <font><Font size="24.0"/></font>
-                        </Label>
-                    </children>
-                </HBox>
+            <Pane>
+               <children>
+                  <GridPane layoutX="686.0" layoutY="8.0" prefHeight="54.0" prefWidth="1009.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+      
+                                    <Label fx:id="timer" alignment="CENTER" text="Timer:">
+                                  <font>
+                              <Font size="24.0" />
+                           </font>
+                              </Label>
+      
+                                    <Label fx:id="score" alignment="CENTER" text="Score:" GridPane.columnIndex="2">
+                                  <font>
+                              <Font size="24.0" />
+                           </font>
+                              </Label>
+                     </children>
+                  </GridPane>
+               </children>
+            </Pane>
             </top>
             <left>
                 <VBox prefWidth="331.0">
                     <children>
-                        <Label text="Game Chat" alignment="CENTER">
-                            <font><Font size="18.0"/></font>
+                        <Label alignment="CENTER" text="Game Chat">
+                            <font><Font size="18.0" /></font>
                         </Label>
 
-                        <TextArea fx:id="gameChat" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
-                        <TextField fx:id="chatInput"/>
+                        <TextArea fx:id="gameChat" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                        <TextField fx:id="chatInput" />
                     </children>
                 </VBox>
             </left>
@@ -62,83 +68,73 @@
 
                     <children>
 
-                        <Pane fx:id="roomBrowserPane" prefHeight="1046.0" prefWidth="1589.0"
-                              style="-fx-background-color: #172142;">
+                        <Pane fx:id="roomBrowserPane" prefHeight="1046.0" prefWidth="1589.0" style="-fx-background-color: #172142;">
 
                             <children>
-                                <VBox layoutX="38.0" layoutY="78.0"
-                                      prefHeight="733.0" prefWidth="1500.0" spacing="30.0">
+                                <VBox fx:id="gameCardVBox" layoutX="38.0" layoutY="78.0" prefHeight="733.0" prefWidth="1500.0" spacing="30.0">
 
                                     <children>
                                         <Label text="ONLINE GAME SERVERS" textFill="WHITE">
-                                            <font><Font name="DejaVu Sans Bold" size="36.0"/></font>
+                                            <font><Font name="DejaVu Sans Bold" size="36.0" /></font>
                                         </Label>
                                         <HBox>
                                             <children>
-                                                <GridPane>
+                                                <GridPane prefHeight="24.0" prefWidth="240.0">
                                                     <columnConstraints>
-                                                        <ColumnConstraints hgrow="SOMETIMES"/>
-                                                        <ColumnConstraints hgrow="SOMETIMES"/>
-                                                        <ColumnConstraints hgrow="SOMETIMES"/>
+                                                        <ColumnConstraints hgrow="SOMETIMES" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" />
                                                     </columnConstraints>
                                                     <rowConstraints>
-                                                        <RowConstraints/>
-                                                        <RowConstraints/>
-                                                        <RowConstraints vgrow="SOMETIMES"/>
+                                                        <RowConstraints vgrow="SOMETIMES" />
                                                     </rowConstraints>
                                                     <children>
-                                                        <Button fx:id="refreshRoomsButton" text="Refresh" GridPane.rowIndex="2"/>
-                                                        <Button fx:id="startGameButton" text="Start Game"
-                                                                GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                                                        <Button fx:id="refreshRoomsButton" text="Refresh" />
+                                                        <Button fx:id="startGameButton" text="Start Game" GridPane.columnIndex="2" />
                                                     </children>
                                                 </GridPane>
                                             </children>
                                         </HBox>
-                                        <VBox fx:id="roomCard1" spacing="6.0"
-                                              style="-fx-background-color: #444959; -fx-border-color: #f28383;">
+                                        <VBox fx:id="roomCard1" spacing="6.0" style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
                                                 <Label fx:id="roomTitle1" text="SERVER 1" textFill="WHITE">
-                                                    <font><Font size="24.0"/></font>
-                                                    <padding><Insets left="10.0" top="5.0"/></padding>
+                                                    <font><Font size="24.0" /></font>
+                                                    <padding><Insets left="10.0" top="5.0" /></padding>
                                                 </Label>
-                                                <Label fx:id="roomState1" text="OFFLINE" textFill="WHITE"/>
-                                                <Label fx:id="roomStats1" text="Click to start online game" textFill="WHITE"/>
+                                                <Label fx:id="roomState1" text="OFFLINE" textFill="WHITE" />
+                                                <Label fx:id="roomStats1" text="Click to start online game" textFill="WHITE" />
                                             </children>
                                         </VBox>
 
-                                        <VBox fx:id="roomCard2" spacing="6.0"
-                                              style="-fx-background-color: #444959; -fx-border-color: #f28383;">
+                                        <VBox fx:id="roomCard2" spacing="6.0" style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
-                                                <Label fx:id="roomTitle2" text="SERVER 2" textFill="WHITE"/>
-                                                <Label fx:id="roomState2" text="OFFLINE" textFill="WHITE"/>
-                                                <Label fx:id="roomStats2" text="Click to start online game" textFill="WHITE"/>
+                                                <Label fx:id="roomTitle2" text="SERVER 2" textFill="WHITE" />
+                                                <Label fx:id="roomState2" text="OFFLINE" textFill="WHITE" />
+                                                <Label fx:id="roomStats2" text="Click to start online game" textFill="WHITE" />
                                             </children>
                                         </VBox>
 
-                                        <VBox fx:id="roomCard3" spacing="6.0"
-                                              style="-fx-background-color: #444959; -fx-border-color: #f28383;">
+                                        <VBox fx:id="roomCard3" spacing="6.0" style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
-                                                <Label fx:id="roomTitle3" text="SERVER 3" textFill="WHITE"/>
-                                                <Label fx:id="roomState3" text="OFFLINE" textFill="WHITE"/>
-                                                <Label fx:id="roomStats3" text="Click to start online game" textFill="WHITE"/>
+                                                <Label fx:id="roomTitle3" text="SERVER 3" textFill="WHITE" />
+                                                <Label fx:id="roomState3" text="OFFLINE" textFill="WHITE" />
+                                                <Label fx:id="roomStats3" text="Click to start online game" textFill="WHITE" />
                                             </children>
                                         </VBox>
 
-                                        <VBox fx:id="roomCard4" spacing="6.0"
-                                              style="-fx-background-color: #444959; -fx-border-color: #f28383;">
+                                        <VBox fx:id="roomCard4" spacing="6.0" style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
-                                                <Label fx:id="roomTitle4" text="SERVER 4" textFill="WHITE"/>
-                                                <Label fx:id="roomState4" text="OFFLINE" textFill="WHITE"/>
-                                                <Label fx:id="roomStats4" text="Click to start online game" textFill="WHITE"/>
+                                                <Label fx:id="roomTitle4" text="SERVER 4" textFill="WHITE" />
+                                                <Label fx:id="roomState4" text="OFFLINE" textFill="WHITE" />
+                                                <Label fx:id="roomStats4" text="Click to start online game" textFill="WHITE" />
                                             </children>
                                         </VBox>
 
-                                        <VBox fx:id="roomCard5" spacing="6.0"
-                                              style="-fx-background-color: #444959; -fx-border-color: #f28383;">
+                                        <VBox fx:id="roomCard5" spacing="6.0" style="-fx-background-color: #444959; -fx-border-color: #f28383;">
                                             <children>
-                                                <Label fx:id="roomTitle5" text="SERVER 5" textFill="WHITE"/>
-                                                <Label fx:id="roomState5" text="OFFLINE" textFill="WHITE"/>
-                                                <Label fx:id="roomStats5" text="Click to start online game" textFill="WHITE"/>
+                                                <Label fx:id="roomTitle5" text="SERVER 5" textFill="WHITE" />
+                                                <Label fx:id="roomState5" text="OFFLINE" textFill="WHITE" />
+                                                <Label fx:id="roomStats5" text="Click to start online game" textFill="WHITE" />
                                             </children>
                                         </VBox>
 
@@ -148,20 +144,16 @@
                         </Pane>
                         <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" visible="false">
                             <children>
-                                <HBox spacing="10">
+                                <HBox fx:id="gameHBox" spacing="10">
                                     <children>
                                         <Pane fx:id="leftPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
                                             <children>
-                                                <Label fx:id="leftLabel" text="Find the difference!"
-                                                       style="-fx-text-fill: white; -fx-font-size: 30px;"
-                                                       layoutX="10" layoutY="10"/>
+                                                <Label fx:id="leftLabel" layoutX="10" layoutY="10" style="-fx-text-fill: white; -fx-font-size: 30px;" text="Find the difference!" />
                                             </children>
                                         </Pane>
                                         <Pane fx:id="rightPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
                                             <children>
-                                                <Label fx:id="rightLabel" text="Original"
-                                                       style="-fx-text-fill: white; -fx-font-size: 30px;"
-                                                       layoutX="10" layoutY="10"/>
+                                                <Label fx:id="rightLabel" layoutX="10" layoutY="10" style="-fx-text-fill: white; -fx-font-size: 30px;" text="Original" />
                                             </children>
                                         </Pane>
                                     </children>

@@ -76,6 +76,10 @@ public class GameWindowOnlineController implements Initializable {
     @FXML private Button refreshRoomsButton;
     @FXML private Button startGameButton;
 
+    @FXML private HBox gameHBox;
+    @FXML private VBox gameCardVBox;
+
+
 
     @FXML
     private TextField chatInput;
@@ -135,6 +139,15 @@ public class GameWindowOnlineController implements Initializable {
                 chatInput.clear();
             }
         });
+
+        gameHBox.prefWidthProperty().bind(gamePane.widthProperty());
+        gameHBox.prefHeightProperty().bind(gamePane.heightProperty());
+
+        leftPane.prefWidthProperty().bind(gameHBox.widthProperty().multiply(0.5));
+        rightPane.prefWidthProperty().bind(gameHBox.widthProperty().multiply(0.5));
+
+        leftPane.prefHeightProperty().bind(gameHBox.heightProperty());
+        rightPane.prefHeightProperty().bind(gameHBox.heightProperty());
 
         gamePane.setVisible(false);
         gamePane.setManaged(false);
@@ -303,6 +316,23 @@ public class GameWindowOnlineController implements Initializable {
             }
 
             gameChat.appendText("=====================\n");
+
+            leftPane.getChildren().clear();
+            rightPane.getChildren().clear();
+
+            gamePane.setVisible(false);
+            gamePane.setManaged(false);
+            gamePane.setMouseTransparent(true);
+
+            roomBrowserPane.setVisible(true);
+            roomBrowserPane.setManaged(true);
+
+            isInRoom = false;
+            isLeader = false;
+            currentPlayerCount = 0;
+            startGameButton.setDisable(true);
+
+            send("GET_ROOMS");
 
         }else if (command.equals("ROOM_LIST")) {
             if (parts.length > 1) {
