@@ -17,10 +17,13 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URL;
 import java.util.Optional;
-import java.util.ResourceBundle;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.*;
+import java.util.concurrent.*;
+import javafx.util.*;
 
+import javafx.scene.layout.VBox;
+
+import javafx.animation.*;
 //Implements initializable to run personalized code when fxml is first called
 public class GameWindowOnlineController implements Initializable {
 
@@ -36,6 +39,33 @@ public class GameWindowOnlineController implements Initializable {
     private ListView<String> leaderboard;
     @FXML
     private HBox playerColor;
+
+    @FXML private Pane roomBrowserPane;
+    @FXML private VBox roomCard1;
+    @FXML private VBox roomCard2;
+    @FXML private VBox roomCard3;
+    @FXML private VBox roomCard4;
+    @FXML private VBox roomCard5;
+
+    @FXML private Label roomTitle1;
+    @FXML private Label roomTitle2;
+    @FXML private Label roomTitle3;
+    @FXML private Label roomTitle4;
+    @FXML private Label roomTitle5;
+
+    @FXML private Label roomState1;
+    @FXML private Label roomState2;
+    @FXML private Label roomState3;
+    @FXML private Label roomState4;
+    @FXML private Label roomState5;
+
+    @FXML private Label roomStats1;
+    @FXML private Label roomStats2;
+    @FXML private Label roomStats3;
+    @FXML private Label roomStats4;
+    @FXML private Label roomStats5;
+
+    @FXML private Button refreshRoomsButton;
 
     @FXML
     private TextField chatInput;
@@ -91,6 +121,19 @@ public class GameWindowOnlineController implements Initializable {
                 chatInput.clear();
             }
         });
+
+        setupRoomCards();
+
+        refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
+
+        Timeline roomRefreshTimer = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> send("GET_ROOMS"))
+        );
+        roomRefreshTimer.setCycleCount(Animation.INDEFINITE);
+        roomRefreshTimer.play();
+
+        send("GET_ROOMS");
+
     }
 
     private void send(String message) {
@@ -191,14 +234,123 @@ public class GameWindowOnlineController implements Initializable {
 
         } else if (command.equals("GAME_OVER")) {
             gameChat.appendText("Game over\n");
-        }
 
+        }else if (command.equals("ROOM_LIST")) {
+            if (parts.length > 1) {
+                updateRoomCards(parts[1]);
+            } else {
+                updateRoomCards("");
+            }
+        }
 
         //When player object is stored on server, when game start happens the respective color of each player is sent
         // and this handles setting the background
         else if (command.equals("BACKGROUND_COLOR")){
             playerColor.setStyle("-fx-background-color: " + parts[1] + ";");
         }
+    }
+
+    private void setupRoomCards() {
+        setOffline(1);
+        setOffline(2);
+        setOffline(3);
+        setOffline(4);
+        setOffline(5);
+    }
+
+    private void updateRoomCards(String roomData) {
+
+        setOffline(1);
+        setOffline(2);
+        setOffline(3);
+        setOffline(4);
+        setOffline(5);
+
+        if (roomData == null) return;
+        if (roomData.isEmpty()) return;
+
+        String[] rooms = roomData.split(";");
+
+        for (int i = 0; i < rooms.length && i < 5; i++) {
+
+            if (rooms[i].isEmpty()) continue;
+
+            String[] f = rooms[i].split(",");
+
+            String id = "";
+            String state = "LOBBY";
+            String players = "0";
+            String spectators = "0";
+            String theme = "Unknown";
+            String round = "-";
+            String time = "-";
+
+            if (f.length > 0) id = f[0];
+            if (f.length > 1) state = f[1];
+            if (f.length > 2) players = f[2];
+            if (f.length > 3) spectators = f[3];
+            if (f.length > 4) theme = f[4];
+            if (f.length > 5) round = f[5];
+            if (f.length > 6) time = f[6];
+
+            setOnline(i + 1, id, state, players, spectators, theme, round, time);
+        }
+    }
+
+    private void setOffline(int slot) {
+        getTitle(slot).setText("SERVER " + slot);
+        getState(slot).setText("OFFLINE");
+        getStats(slot).setText("Click to start online game");
+
+        getCard(slot).setOnMouseClicked(e -> send("CREATE_ROOM"));
+    }
+
+    private void setOnline(int slot, String id, String state, String players,
+                           String spectators, String theme, String round, String time) {
+
+        getTitle(slot).setText("SERVER " + id);
+
+        getState(slot).setText("STATE: " + state + "   THEME: " + theme);
+
+        getStats(slot).setText("PLAYERS: " + players + "/5   SPECTATORS: " + spectators + "   ROUND: " + round + "/3   TIME: " + time);
+
+        getCard(slot).setOnMouseClicked(e -> send("JOIN_ROOM|" + id));
+    }
+
+    //get each game card
+    private VBox getCard(int i) {
+        if (i == 1) return roomCard1;
+        if (i == 2) return roomCard2;
+        if (i == 3) return roomCard3;
+        if (i == 4) return roomCard4;
+        return roomCard5;
+    }
+
+    // get titles on each game
+    private Label getTitle(int i) {
+        if (i == 1) return roomTitle1;
+        if (i == 2) return roomTitle2;
+        if (i == 3) return roomTitle3;
+        if (i == 4) return roomTitle4;
+        return roomTitle5;
+    }
+
+    //get live states
+    private Label getState(int i) {
+        if (i == 1) return roomState1;
+        if (i == 2) return roomState2;
+        if (i == 3) return roomState3;
+        if (i == 4) return roomState4;
+        return roomState5;
+    }
+
+    //get live stats
+    private Label getStats(int i) {
+        if (i == 1) return roomStats1;
+        if (i == 2) return roomStats2;
+        if (i == 3) return roomStats3;
+        if (i == 4) return roomStats4;
+        return roomStats5;
     }
 
     private void updatePlayers(String playerData) {
