@@ -133,30 +133,30 @@ public enum Sprite {
     ),
     STARFISH(9,"Starfish", "images/sprites/Starfish.png",80,80,
             Map.of("O1.jpg", List.of(
-                            new Point2D.Double(200,630),    // Stone floor left.
-                            new Point2D.Double(500,650),    // center floor.
-                            new Point2D.Double(850,640),    // Stone floor right.
-                            new Point2D.Double(1100,620)     // Attached to right wall.
+                            new Point2D.Double(180,610),
+                            new Point2D.Double(470,620),
+                            new Point2D.Double(820,610),
+                            new Point2D.Double(1080,590)
                     ),
-                    "O2.jpg",List.of(
-                            new Point2D.Double(180,650),    // left of shipwreck
-                            new Point2D.Double(450,660),   // above shipwreck.
-                            new Point2D.Double(750,640),   // right of shipwreck.
-                            new Point2D.Double(1000,630)    // By anchor.
+                    "O2.jpg", List.of(
+                            new Point2D.Double(170,610),
+                            new Point2D.Double(430,620),
+                            new Point2D.Double(730,610),
+                            new Point2D.Double(980,600)
                     )
             )
     ),
     // SEAGULL not needed I made it an underwater theme.
     TREASURE_CHEST(10,"TreasureChest", "images/sprites/TreasureChest.png",110,90,
             Map.of("O1.jpg", List.of(
-                            new Point2D.Double(250,640),    // To left on stone floor.
-                            new Point2D.Double(600,660),    // center near steps.
-                            new Point2D.Double(950,645)    // right side of the floor.
+                            new Point2D.Double(230,610),
+                            new Point2D.Double(580,615),
+                            new Point2D.Double(930,610)
                     ),
-                    "O2.jpg",List.of(
-                            new Point2D.Double(300,650),    // near barrel on the floor.
-                            new Point2D.Double(650,660),   // center sea floor.
-                            new Point2D.Double(850,645)    // near coral right.
+                    "O2.jpg", List.of(
+                            new Point2D.Double(280,610),
+                            new Point2D.Double(630,615),
+                            new Point2D.Double(840,610)
                     )
             )
     ),
@@ -196,16 +196,16 @@ public enum Sprite {
     // All sprites have a good amount of spawn points so collisions shouldn't happen.
     ROCKETSHIP(13,"RocketShip", "images/sprites/RocketShip.png",80,120,
             Map.of("S1.jpg", List.of(
-                            new Point2D.Double(150,200),    // TL
-                            new Point2D.Double(1050,180),    // TR
-                            new Point2D.Double(200,500),    // BL
-                            new Point2D.Double(1000,520)     // BR
+                            new Point2D.Double(150,170),
+                            new Point2D.Double(1040,160),
+                            new Point2D.Double(200,470),
+                            new Point2D.Double(1000,480)
                     ),
-                    "S2.jpg",List.of(
-                            new Point2D.Double(200,150),    // TL
-                            new Point2D.Double(1000,200),   // TR
-                            new Point2D.Double(300,500),   // BL
-                            new Point2D.Double(900,550)    // BR
+                    "S2.jpg", List.of(
+                            new Point2D.Double(200,140),
+                            new Point2D.Double(1000,170),
+                            new Point2D.Double(300,470),
+                            new Point2D.Double(900,480)
                     )
             )
     ),
@@ -249,11 +249,11 @@ public enum Sprite {
                             new Point2D.Double(100,520),    // BL
                             new Point2D.Double(1150,360)     // BR
                     ),
-                    "S2.jpg",List.of(
-                            new Point2D.Double(100,120),    // TL
-                            new Point2D.Double(640,80),   // TR
-                            new Point2D.Double(100,520),   // BL
-                            new Point2D.Double(1300,580)    // BR
+                    "S2.jpg", List.of(
+                            new Point2D.Double(100,120),
+                            new Point2D.Double(640,80),
+                            new Point2D.Double(100,520),
+                            new Point2D.Double(1120,580)
                     )
             )
     ),
@@ -265,11 +265,11 @@ public enum Sprite {
                             new Point2D.Double(180,570),    // BL
                             new Point2D.Double(1000,570)     // BR
                     ),
-                    "S2.jpg",List.of(
-                            new Point2D.Double(120,180),    // TL
-                            new Point2D.Double(1080,120),   // TR
-                            new Point2D.Double(120,560),   // BL
-                            new Point2D.Double(1050,600)    // BR
+                    "S2.jpg", List.of(
+                            new Point2D.Double(120,180),
+                            new Point2D.Double(1080,120),
+                            new Point2D.Double(120,560),
+                            new Point2D.Double(1050,590)
                     )
             )
     ),
@@ -281,11 +281,11 @@ public enum Sprite {
                             new Point2D.Double(150,530),    // BL
                             new Point2D.Double(1050,540)     // BR
                     ),
-                    "S2.jpg",List.of(
-                            new Point2D.Double(200,130),    // TL
-                            new Point2D.Double(1000,170),   // TR
-                            new Point2D.Double(180,580),   // BL
-                            new Point2D.Double(1020,560)    // BR
+                    "S2.jpg", List.of(
+                            new Point2D.Double(200,130),
+                            new Point2D.Double(1000,170),
+                            new Point2D.Double(180,570),
+                            new Point2D.Double(1020,560)
                     )
             )
     ),
@@ -309,11 +309,10 @@ public enum Sprite {
     // CITY SPRITES.
     RED_CAR(20,"RedCar", "images/sprites/RedCar.png",100,60,
             Map.of("C1.jpg", List.of(
-
-                            new Point2D.Double(520,680),    // Close left
-                            new Point2D.Double(680,680),    // close right
-                            new Point2D.Double(560,560),    // mid left
-                            new Point2D.Double(660,490)     // Far back.
+                            new Point2D.Double(500,645),
+                            new Point2D.Double(680,645),
+                            new Point2D.Double(560,555),
+                            new Point2D.Double(660,490)
                     ),
                     "C2.jpg",List.of(
                             new Point2D.Double(900,670),    // Close right
@@ -325,11 +324,10 @@ public enum Sprite {
     ),
     BLUE_CAR(21,"BlueCar", "images/sprites/BlueCar.png",100,60,
             Map.of("C1.jpg", List.of(
-
-                            new Point2D.Double(580,660),    // Close left
-                            new Point2D.Double(720,660),    // Close right.
-                            new Point2D.Double(600,540),    // mid of road.
-                            new Point2D.Double(640,470)     // far road.
+                            new Point2D.Double(580,645),
+                            new Point2D.Double(720,645),
+                            new Point2D.Double(600,540),
+                            new Point2D.Double(640,470)
                     ),
                     "C2.jpg",List.of(
                             new Point2D.Double(950,655),    // Close bottom of road.
@@ -341,17 +339,14 @@ public enum Sprite {
     ),
     BUS(22,"Bus", "images/sprites/Bus.png",130,65,
             Map.of("C1.jpg", List.of(
-
-                            new Point2D.Double(610,670),    // Close center of road.
-                            new Point2D.Double(625,555),    // mid of road.
-                            new Point2D.Double(635,460)    // Far road small.
-                            //new Point2D.Double(1150,630)     // BR
+                            new Point2D.Double(590,640),
+                            new Point2D.Double(615,550),
+                            new Point2D.Double(625,460)
                     ),
-                    "C2.jpg",List.of(
-                            new Point2D.Double(970,660),    // Close road bottom.
-                            new Point2D.Double(1020,550),   // Mid road
-                            new Point2D.Double(1080,450)   // Far road.
-                            //new Point2D.Double(1150,630)    // BR
+                    "C2.jpg", List.of(
+                            new Point2D.Double(950,640),
+                            new Point2D.Double(1010,550),
+                            new Point2D.Double(1070,450)
                     )
             )
     ),
