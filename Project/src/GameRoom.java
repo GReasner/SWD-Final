@@ -216,12 +216,18 @@ public class GameRoom {
     // handles player click.
     public void handleClick(Player player, BackgroundSide side, double x, double y)
     {
+        System.out.println("CLICK| player: " + player.getName() + " room=" + roomID + " side=" + side + " x=" + x + " y=" + y);
+
         if(state == GameState.IN_ROUND) {
             ClickResult result = currentRoundState.validateClick(player.getID(), side, x, y);
+
+            System.out.println("RESULT| " + player.getName() + " room=" + roomID + " result=" + result.getResultType());
 
             if (result.isCorrect()) {
 
                 ActiveSprite activeSprite = result.getActiveSprite();
+
+                System.out.println("HIT| " + player.getName() + " sprite=" + activeSprite.getSprite().getID());
 
                 player.addScore(1);
 
@@ -234,6 +240,8 @@ public class GameRoom {
                     endRound();
                 }
             } else {
+                System.out.println("MISS| " + player.getName());
+
                 player.send("CLICK_RESULT|" + result.getResultType());
             }
         }

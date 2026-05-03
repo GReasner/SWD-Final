@@ -143,11 +143,13 @@ public class ClientHandler implements Runnable{
 
     private void handleClick(String[] parts) {
         if (currentRoom == null) {
+            System.out.println("ERROR| player not in room");
             send("ERROR|Not in a room");
             return;
         }
 
         if (parts.length < 4) {
+            System.out.println("ERROR| invalid click command");
             send("ERROR|CLICK requires side, x, y");
             return;
         }
@@ -155,6 +157,8 @@ public class ClientHandler implements Runnable{
         BackgroundSide side = BackgroundSide.valueOf(parts[1]);
         double x = Double.parseDouble(parts[2]);
         double y = Double.parseDouble(parts[3]);
+
+        System.out.println("CLICK| player: " + player.getName() + " room=" + currentRoom.getRoomID() + " side=" + side + " x=" + x + " y=" + y);
 
         currentRoom.handleClick(player, side, x, y);
     }
