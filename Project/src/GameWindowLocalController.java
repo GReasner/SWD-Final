@@ -17,6 +17,7 @@ import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -134,6 +135,7 @@ public class GameWindowLocalController implements Initializable {
 
             sprite.layoutXProperty().bind(leftPane.widthProperty().multiply(windowX));
             sprite.layoutYProperty().bind(leftPane.heightProperty().multiply(windowY));
+
             /*
             sprite.setX(properSprites.get(i).getX());
             sprite.setY(properSprites.get(i).getY());
@@ -141,7 +143,7 @@ public class GameWindowLocalController implements Initializable {
 
             double spriteX = properSprites.get(i).getX();
             double spriteY = properSprites.get(i).getY();
-            double centerX = (spriteX + properSprites.get(i).getSprite().getWidth() /2)/1296.0;
+            double centerX = (spriteX + properSprites.get(i).getSprite().getWidth() /2)/1280.0;
             double centerY = (spriteY + properSprites.get(i).getSprite().getHeight() /2)/745;
 
             sprite.setOnMouseClicked(new EventHandler<MouseEvent>() {

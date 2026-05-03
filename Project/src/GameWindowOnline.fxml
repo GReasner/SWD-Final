@@ -226,10 +226,25 @@
                         </VBox>
                      </children>
                   </Pane>
-                  <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" />
+             <HBox BorderPane.alignment="CENTER" spacing="10" style="-fx-background-color: black">
+                 <children>
+
+                     <Pane fx:id="leftPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
+                         <children>
+                             <Label fx:id="leftLabel" text ="Find the difference!" style="-fx-text-fill: white; -fx-font-size: 30px; -fx-background-color: black; -fx-padding: 5 10;" layoutX="10" layoutY="10"/>
+                         </children>
+                     </Pane>
+                     <Pane fx:id="rightPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
+                         <children>
+                             <Label fx:id="rightLabel" text ="Original" style="-fx-text-fill: white; -fx-font-size: 30px; -fx-background-color: black; -fx-padding: 5 10;" layoutX="10" layoutY="10"/>
+                         </children>
+                     </Pane>
+                 </children>
+             </HBox>
                </children>
             </StackPane>
          </center>
       </BorderPane>
    </children>
 </AnchorPane>
+
