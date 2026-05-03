@@ -346,7 +346,6 @@ public class GameWindowOnlineController implements Initializable {
             String state = "LOBBY";
             String players = "0";
             String spectators = "0";
-            String theme = "Unknown";
             String round = "-";
             String time = "-";
 
@@ -354,11 +353,10 @@ public class GameWindowOnlineController implements Initializable {
             if (f.length > 1) players = f[1];
             if (f.length > 2) state = f[2];
             if (f.length > 3) spectators = f[3];
-            if (f.length > 4) theme = f[4];
-            if (f.length > 5) round = f[5];
-            if (f.length > 6) time = f[6];
+            if (f.length > 4) round = f[4];
+            if (f.length > 5) time = f[5];
 
-            setOnline(i + 1, id, state, players, spectators, theme, round, time);
+            setOnline(i + 1, id, state, players, spectators, round, time);
         }
     }
 
@@ -376,11 +374,10 @@ public class GameWindowOnlineController implements Initializable {
         });
     }
 
-    private void setOnline(int slot, String id, String state, String players,
-                           String spectators, String theme, String round, String time) {
+    private void setOnline(int slot, String id, String state, String players, String spectators, String round, String time) {
 
         getTitle(slot).setText("SERVER " + id);
-        getState(slot).setText("STATE: " + state + "   THEME: " + theme);
+        getState(slot).setText("STATE: " + state);
         getStats(slot).setText("PLAYERS: " + players + "/5   SPECTATORS: " + spectators + "   ROUND: " + round + "/3   TIME: " + time);
 
         getCard(slot).setOnMouseClicked(e -> {
