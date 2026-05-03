@@ -32,6 +32,14 @@ public class GameWindowOnlineController implements Initializable {
     @FXML
     private Pane gamePane;
     @FXML
+    private Pane leftPane;
+    @FXML
+    private Pane rightPane;
+    @FXML
+    private Label rightLabel;
+    @FXML
+    private Label leftLabel;
+    @FXML
     private Label score;
     @FXML
     private Label timer;
@@ -68,8 +76,6 @@ public class GameWindowOnlineController implements Initializable {
     @FXML private Button refreshRoomsButton;
     @FXML private Button startGameButton;
 
-    @FXML private Pane leftPane;
-    @FXML private Pane rightPane;
 
     @FXML
     private TextField chatInput;
@@ -493,7 +499,11 @@ public class GameWindowOnlineController implements Initializable {
     }
 
     private void loadBackground(String imgPath) {
-        Image background = new Image(imgPath);
+
+        leftPane.getChildren().clear();
+        rightPane.getChildren().clear();
+
+        Image background = new Image(getClass().getResourceAsStream(imgPath));
 
         if (background.isError()) {
             background = new Image("file:" + imgPath);
@@ -531,15 +541,9 @@ public class GameWindowOnlineController implements Initializable {
             double width = Double.parseDouble(spriteParts[6]);
             double height = Double.parseDouble(spriteParts[7]);
 
-            Pane targetPane;
+            //Pane targetPane;
 
-            if (side.equals("LEFT")) {
-                targetPane = leftPane;
-            } else {
-                targetPane = rightPane;
-            }
-
-            Image img = new Image(imgPath);
+            Image img = new Image(getClass().getResourceAsStream(imgPath));
 
             if (img.isError()) {
                 img = new Image("file:" + imgPath);
@@ -552,8 +556,8 @@ public class GameWindowOnlineController implements Initializable {
             double xRatio = x / 1280.0;
             double yRatio = y / 720.0;
 
-            spriteView.layoutXProperty().bind(targetPane.widthProperty().multiply(xRatio));
-            spriteView.layoutYProperty().bind(targetPane.heightProperty().multiply(yRatio));
+            spriteView.layoutXProperty().bind(leftPane.widthProperty().multiply(xRatio));
+            spriteView.layoutYProperty().bind(leftPane.heightProperty().multiply(yRatio));
 
             final String clickSide = side;
             final double clickX = x;
@@ -561,7 +565,7 @@ public class GameWindowOnlineController implements Initializable {
 
             spriteView.setOnMouseClicked(e -> send("CLICK|" + clickSide + "|" + clickX + "|" + clickY));
 
-            targetPane.getChildren().add(spriteView);
+            leftPane.getChildren().add(spriteView);
         }
     }
 

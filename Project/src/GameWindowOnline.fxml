@@ -148,7 +148,7 @@
                         </Pane>
                         <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" visible="false">
                             <children>
-                                <HBox spacing="10" style="-fx-background-color: black">
+                                <HBox spacing="10">
                                     <children>
                                         <Pane fx:id="leftPane" prefHeight="1046.0" prefWidth="960" HBox.hgrow="ALWAYS">
                                             <children>
