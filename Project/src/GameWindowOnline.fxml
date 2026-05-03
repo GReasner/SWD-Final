@@ -226,6 +226,7 @@
                         </VBox>
                      </children>
                   </Pane>
+                  <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" />
                </children>
             </StackPane>
          </center>
