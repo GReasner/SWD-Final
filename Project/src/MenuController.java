@@ -4,6 +4,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
@@ -15,6 +16,10 @@ import javafx.event.ActionEvent;
 
 import java.io.IOException;
 import java.net.Socket;
+
+import javafx.scene.Cursor;
+import javafx.scene.ImageCursor;
+import javafx.scene.image.Image;
 
 public class MenuController {
 
@@ -30,6 +35,15 @@ public class MenuController {
     @FXML
     private ImageView instructionsImg;
 
+    @FXML
+    private Button onlinePlayButton;
+    @FXML
+    private Button localPlayButton;
+    @FXML
+    private Button howToPlayButton;
+
+    private ImageCursor magnifierCursor;
+
 
     public void initialize(){
         onlineImg.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.2));
@@ -40,6 +54,19 @@ public class MenuController {
         onlineImg.setPreserveRatio(true);
         localImg.setPreserveRatio(true);
         instructionsImg.setPreserveRatio(true);
+
+
+        Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
+        magnifierCursor = new ImageCursor(cursorImage, 16, 16);
+
+        onlineImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
+        onlineImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
+
+        localImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
+        localImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
+
+        instructionsImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
+        instructionsImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
     }
 
     // Handles the instruction button being pressed

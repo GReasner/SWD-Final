@@ -2,6 +2,7 @@
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.ImageCursor;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -144,6 +145,13 @@ public class GameWindowOnlineController implements Initializable {
                 chatInput.clear();
             }
         });
+
+        // set special cursor icon
+        // suggested from google AI result - source from oracle help center under image cursor scene object
+        Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
+        ImageCursor magnifierCursor = new ImageCursor(cursorImage, 16, 16);
+
+        rootPane.setCursor(magnifierCursor);
 
         //size scene to fit window
         roomBrowserPane.prefWidthProperty().bind(rootPane.widthProperty());
