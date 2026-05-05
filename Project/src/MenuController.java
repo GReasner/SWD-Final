@@ -4,7 +4,12 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+
+import javafx.scene.control.TextInputDialog;
+import java.util.Optional;
 
 import javafx.event.ActionEvent;
 
@@ -12,6 +17,30 @@ import java.io.IOException;
 import java.net.Socket;
 
 public class MenuController {
+
+    @FXML
+    private AnchorPane rootPane;
+
+    @FXML
+    private ImageView onlineImg;
+
+    @FXML
+    private ImageView localImg;
+
+    @FXML
+    private ImageView instructionsImg;
+
+
+    public void initialize(){
+        onlineImg.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.2));
+        localImg.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.2));
+        instructionsImg.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.2));
+
+        //set preservation ration found on "image view" oracle help and tutorialsPoint
+        onlineImg.setPreserveRatio(true);
+        localImg.setPreserveRatio(true);
+        instructionsImg.setPreserveRatio(true);
+    }
 
     // Handles the instruction button being pressed
     @FXML
@@ -26,16 +55,46 @@ public class MenuController {
     //Handles the action of clicking the online button, calling the fxml file for the online window
     @FXML
     private void onlineButtonPressed(ActionEvent event) {
-        // public IP for AWS server is 18.118.143.49
         if (!canConnectToServer("18.118.143.49", 23615)) {
             displayError("Connection Error", "Failed to connect.");
             return;
         }
 
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Online Game");
+        dialog.setHeaderText("Enter your player name");
+        dialog.setContentText("Name:");
+
+        Optional<String> result = dialog.showAndWait();
+
+
+
+        if (!result.isPresent() || result.get().trim().isEmpty()) {
+            return; // stays on menu
+        }
+
+        String name = result.get().trim();
+        name = name.replace("|", "").replaceAll("\\s+", "_");
+
+        if (name.length() > 16) {
+            name = name.substring(0, 16);
+        }
+
         try {
-            switchScene("GameWindowOnline.fxml", event);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("GameWindowOnline.fxml"));
+            Parent root = loader.load();
+
+            GameWindowOnlineController controller = loader.getController();
+            controller.setPlayerName(name);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, stage.getWidth(), stage.getHeight());
+            stage.setScene(scene);
+            stage.setMaximized(true);
+            stage.show();
+
         } catch (Exception e) {
-            System.out.println("Cannot load the online play fxml file");
+            e.printStackTrace();
         }
     }
 

@@ -97,6 +97,9 @@ public class GameWindowOnlineController implements Initializable {
     private boolean isInRoom = false;
     private int currentPlayerCount = 0;
 
+    private String playerName;
+
+
     //Server functionality private member variables
     private Socket socket;
     private PrintWriter output;
@@ -124,27 +127,14 @@ public class GameWindowOnlineController implements Initializable {
 
         startListening();
 
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setTitle("Online Game");
-        dialog.setHeaderText("Enter your player name");
-        dialog.setContentText("Name:");
-
-        Optional<String> result = dialog.showAndWait();
-
-        if (result.isPresent() && !result.get().trim().isEmpty()) {
-
-            // clean name for security
-            String name = result.get().trim();
-            name = name.replace("|", "").replaceAll("\\s+", "_");
-
-            if (name.length() > 16) {
-                name = name.substring(0, 16);
+        // make name assignment from menu thread safe to fixe null name bug
+        Platform.runLater(() -> {
+            if (playerName != null && !playerName.trim().isEmpty()) {
+                send("SET_NAME|" + playerName);
             }
+        });
 
-            send("SET_NAME|" + name);
-        } else {
-            send("SET_NAME|Player" + nameCode());
-        }
+
 
         chatInput.setOnAction(e -> {
             String msg = chatInput.getText().trim();
@@ -792,36 +782,7 @@ public class GameWindowOnlineController implements Initializable {
         score.setText(sb.toString());
     }
 
-    // attach unique id to player name
-    public String nameCode(){
-        final SecureRandom secureRand = new SecureRandom();
-        int codeLen  = 3;
-        // Random lowercase letter (a-z)
-        char lower = (char) ('a' + secureRand.nextInt(26));
-
-        // Random uppercase letter (A-Z)
-        char upper = (char) ('A' + secureRand.nextInt(26));
-        StringBuilder code = new StringBuilder("#");
-
-        int letter = 1;
-        int uppercase  = 1;
-        int lowercase = 0;
-
-        int number = 0;
-
-        for (int i = 0; i <= codeLen; i++){
-            int numOrLetter  = secureRand.nextInt(2);
-            if (numOrLetter == letter){
-                int upperOrLower  = secureRand.nextInt(2);
-                if (upperOrLower == uppercase){
-                    code.append(upper);
-                } if (upperOrLower == lowercase){
-                    code.append(lower);
-                }
-            } if(numOrLetter == number){
-                code.append(secureRand.nextInt(10));
-            }
-        }
-        return code.toString();
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
 }
