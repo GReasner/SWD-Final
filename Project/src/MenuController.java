@@ -44,6 +44,9 @@ public class MenuController {
 
     private ImageCursor magnifierCursor;
 
+    private String serverPubIP = "18.118.143.49";
+    private int UIowaAssignedPort = 23615;
+
 
     public void initialize(){
         onlineImg.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.2));
@@ -56,17 +59,10 @@ public class MenuController {
         instructionsImg.setPreserveRatio(true);
 
 
+        // cursor always on in menu
         Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
-        magnifierCursor = new ImageCursor(cursorImage, 16, 16);
-
-        onlineImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
-        onlineImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
-
-        localImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
-        localImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
-
-        instructionsImg.setOnMouseEntered(e -> rootPane.setCursor(magnifierCursor));
-        instructionsImg.setOnMouseExited(e -> rootPane.setCursor(Cursor.DEFAULT));
+        ImageCursor magnifier = new ImageCursor(cursorImage, 16, 16);
+        rootPane.setCursor(magnifier);
     }
 
     // Handles the instruction button being pressed
@@ -82,7 +78,7 @@ public class MenuController {
     //Handles the action of clicking the online button, calling the fxml file for the online window
     @FXML
     private void onlineButtonPressed(ActionEvent event) {
-        if (!canConnectToServer("18.118.143.49", 23615)) {
+        if (!canConnectToServer(serverPubIP, UIowaAssignedPort)) {
             displayError("Connection Error", "Failed to connect.");
             return;
         }

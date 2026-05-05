@@ -108,6 +108,9 @@ public class GameWindowOnlineController implements Initializable {
     private ExecutorService executor = Executors.newSingleThreadExecutor();
 
 
+    private String serverPubIP = "18.118.143.49";
+    private int UIowaAssignedPort = 23615;
+
 
 
     //Initialize function is what is called when controller is first accessed for a fxml file, and will allow data
@@ -117,7 +120,7 @@ public class GameWindowOnlineController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         // public IP for AWS server is 18.118.143.49
-        boolean connected = connectToServer("18.118.143.49", 23615);
+        boolean connected = connectToServer(serverPubIP, UIowaAssignedPort);
 
         if (!connected) {
             displayError("Error", "Failed to connect.");
