@@ -17,6 +17,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URL;
+import java.security.SecureRandom;
 import java.util.Optional;
 import java.util.*;
 import java.util.concurrent.*;
@@ -90,6 +91,8 @@ public class GameWindowOnlineController implements Initializable {
     private int scoreValue = 0;
     private int timeValue = 60;
 
+    private Timeline roomRefreshTimer;
+
     private boolean isLeader = false;
     private boolean isInRoom = false;
     private int currentPlayerCount = 0;
@@ -129,9 +132,18 @@ public class GameWindowOnlineController implements Initializable {
         Optional<String> result = dialog.showAndWait();
 
         if (result.isPresent() && !result.get().trim().isEmpty()) {
-            send("SET_NAME|" + result.get().trim());
+
+            // clean name for security
+            String name = result.get().trim();
+            name = name.replace("|", "").replaceAll("\\s+", "_");
+
+            if (name.length() > 16) {
+                name = name.substring(0, 16);
+            }
+
+            send("SET_NAME|" + name);
         } else {
-            send("SET_NAME|Player");
+            send("SET_NAME|Player" + nameCode());
         }
 
         chatInput.setOnAction(e -> {
@@ -185,6 +197,12 @@ public class GameWindowOnlineController implements Initializable {
         gamePane.setManaged(false);
         gamePane.setMouseTransparent(true);
 
+        score.setVisible(false);
+        score.setManaged(false);
+
+        timer.setManaged(false);
+        timer.setVisible(false);
+
         roomBrowserPane.setVisible(true);
         roomBrowserPane.setManaged(true);
 
@@ -214,14 +232,11 @@ public class GameWindowOnlineController implements Initializable {
 
         refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
 
-        Timeline roomRefreshTimer = new Timeline(
+        roomRefreshTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> send("GET_ROOMS"))
         );
         roomRefreshTimer.setCycleCount(Animation.INDEFINITE);
         roomRefreshTimer.play();
-
-        send("GET_ROOMS");
-
     }
 
     private void send(String message) {
@@ -308,11 +323,17 @@ public class GameWindowOnlineController implements Initializable {
                 startGameButton.setDisable(true);
             }
         } else if (command.equals("SCORE_UPDATE")) {
-            score.setText("Score: " + parts[1]);
+            updateScoreLabel(parts[1]);
 
         } else if (command.equals("ROUND_START")) {
             roomBrowserPane.setVisible(false);
             roomBrowserPane.setManaged(false);
+
+            score.setVisible(true);
+            score.setManaged(true);
+
+            timer.setManaged(true);
+            timer.setVisible(true);
 
             gamePane.setVisible(true);
             gamePane.setManaged(true);
@@ -341,23 +362,25 @@ public class GameWindowOnlineController implements Initializable {
             drawClaimedCircle(parts);
 
         } else if (command.equals("GAME_OVER")) {
-            gameChat.appendText("\n===== GAME OVER =====\n");
+            gameChat.appendText("\n======= GAME OVER =======\n");
 
             if (parts.length > 1) {
                 gameChat.appendText("Final Leaderboard:\n");
 
-                String[] players = parts[1].split(";");
+                String[] lines = parts[1].split(";");
 
-                for (String player : players) {
-                    if (!player.isEmpty()) {
-                        gameChat.appendText(player + "\n");
+                for (String line : lines) {
+                    line = line.trim();
+
+                    if (!line.isEmpty()) {
+                        gameChat.appendText(line + "\n");
                     }
                 }
             } else {
                 gameChat.appendText("No leaderboard received.\n");
             }
 
-            gameChat.appendText("=====================\n");
+            gameChat.appendText("======================\n");
 
             leftPane.getChildren().clear();
             rightPane.getChildren().clear();
@@ -375,6 +398,11 @@ public class GameWindowOnlineController implements Initializable {
             startGameButton.setDisable(true);
 
             send("GET_ROOMS");
+            score.setVisible(true);
+            score.setManaged(true);
+
+            timer.setManaged(true);
+            timer.setVisible(true);
 
         }else if (command.equals("ROOM_LIST")) {
             if (parts.length > 1) {
@@ -402,16 +430,15 @@ public class GameWindowOnlineController implements Initializable {
             leaveRoomButton.setDisable(false);
             startGameButton.setDisable(true);
 
-            gameChat.appendText("Joined room.\n");
+            gameChat.appendText("\nJoined room " + parts[1] + ".\n");
 
             send("GET_PLAYERS");
             send("GET_ROOMS");
         }else if (command.equals("LOBBY_UPDATE")) {
             send("GET_PLAYERS");
             send("GET_ROOMS");
-        }
-        else if (command.equals("LEFT_ROOM")) {
-            gameChat.appendText("Left room.\n");
+        }else if (command.equals("SERVER_RESET")) {
+            gameChat.appendText("Server reset: rooms cleared.\n");
 
             isInRoom = false;
             isLeader = false;
@@ -431,6 +458,33 @@ public class GameWindowOnlineController implements Initializable {
             rightPane.getChildren().clear();
 
             send("GET_ROOMS");
+        }
+        else if (command.equals("LEFT_ROOM")) {
+            gameChat.appendText("\nLeft room.\n");
+
+            isInRoom = false;
+            isLeader = false;
+            currentPlayerCount = 0;
+
+            startGameButton.setDisable(true);
+            leaveRoomButton.setDisable(true);
+
+            gamePane.setVisible(false);
+            gamePane.setManaged(false);
+            gamePane.setMouseTransparent(true);
+
+            roomBrowserPane.setVisible(true);
+            roomBrowserPane.setManaged(true);
+
+            leftPane.getChildren().clear();
+            rightPane.getChildren().clear();
+
+            send("GET_ROOMS");
+        }
+        else if (command.equals("ROOM_UPDATE")) {
+            if (parts.length > 1) {
+                gameChat.appendText(parts[1] + "\n");
+            }
         }
 
         //When player object is stored on server, when game start happens the respective color of each player is sent
@@ -492,8 +546,8 @@ public class GameWindowOnlineController implements Initializable {
 
             if (f.length > 0) id = f[0];
             if (f.length > 1) players = f[1];
-            if (f.length > 2) round = f[2];
-            if (f.length > 3) spectators = f[3];
+            if (f.length > 2) spectators = f[2];
+            if (f.length > 3) round = f[3];
             if (f.length > 4) state = f[4];
             if (f.length > 5) time = f[5];
 
@@ -574,7 +628,7 @@ public class GameWindowOnlineController implements Initializable {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append("\nPlayers:\n");
+        // sb.append("\nPlayers:\n");
 
         String[] players = playerData.split(";");
 
@@ -708,4 +762,66 @@ public class GameWindowOnlineController implements Initializable {
         leftPane.getChildren().add(circle);
     }
 
+
+    private void updateScoreLabel(String scoreData) {
+        if (scoreData == null || scoreData.isEmpty()) {
+            score.setText("Score: 0");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("Score: ");
+
+        String[] players = scoreData.split(";");
+
+        for (String player : players) {
+            if (player.isEmpty()) continue;
+
+            String[] fields = player.split(",");
+
+            if (fields.length >= 3) {
+                String name = fields[1];
+                String playerScore = fields[2];
+
+                sb.append(name)
+                        .append(": ")
+                        .append(playerScore)
+                        .append("   ");
+            }
+        }
+
+        score.setText(sb.toString());
+    }
+
+    // attach unique id to player name
+    public String nameCode(){
+        final SecureRandom secureRand = new SecureRandom();
+        int codeLen  = 3;
+        // Random lowercase letter (a-z)
+        char lower = (char) ('a' + secureRand.nextInt(26));
+
+        // Random uppercase letter (A-Z)
+        char upper = (char) ('A' + secureRand.nextInt(26));
+        StringBuilder code = new StringBuilder("#");
+
+        int letter = 1;
+        int uppercase  = 1;
+        int lowercase = 0;
+
+        int number = 0;
+
+        for (int i = 0; i <= codeLen; i++){
+            int numOrLetter  = secureRand.nextInt(2);
+            if (numOrLetter == letter){
+                int upperOrLower  = secureRand.nextInt(2);
+                if (upperOrLower == uppercase){
+                    code.append(upper);
+                } if (upperOrLower == lowercase){
+                    code.append(lower);
+                }
+            } if(numOrLetter == number){
+                code.append(secureRand.nextInt(10));
+            }
+        }
+        return code.toString();
+    }
 }

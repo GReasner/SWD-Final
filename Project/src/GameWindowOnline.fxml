@@ -21,20 +21,29 @@
     <children>
         <BorderPane fx:id="rootPane" layoutY="2.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <top>
-                <HBox fx:id="topBar" alignment="CENTER" prefHeight="70.0" spacing="100.0">
+                <HBox fx:id="topBar" alignment="CENTER_LEFT" prefHeight="70.0" spacing="100.0">
                     <children>
                         <Label fx:id="timer" alignment="CENTER" text="Timer:" HBox.hgrow="ALWAYS">
                             <font>
                                 <Font size="24.0" />
                             </font>
+                     <padding>
+                        <Insets left="300.0" />
+                     </padding>
                         </Label>
 
                         <Label fx:id="score" alignment="CENTER" text="Score:" HBox.hgrow="ALWAYS">
                             <font>
                                 <Font size="24.0" />
                             </font>
+                     <padding>
+                        <Insets left="300.0" />
+                     </padding>
                         </Label>
                     </children>
+               <opaqueInsets>
+                  <Insets left="50.0" />
+               </opaqueInsets>
                 </HBox>
             </top>
             <left>
