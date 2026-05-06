@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.ImageCursor;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -27,6 +28,9 @@ import javafx.event.EventHandler;
 import javafx.event.ActionEvent;
 import java.net.URL;
 import java.util.*;
+import javafx.scene.ImageCursor;
+import javafx.scene.image.Image;
+
 
 
 public class GameWindowLocalController implements Initializable {
@@ -62,6 +66,14 @@ public class GameWindowLocalController implements Initializable {
     //https://docs.oracle.com/javase/8/javafx/api/javafx/fxml/Initializable.html
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
+
+        Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
+        ImageCursor magnifierCursor = new ImageCursor(cursorImage, 16, 16);
+
+        leftPane.setCursor(magnifierCursor);
+        rightPane.setCursor(magnifierCursor);
+
+
         GameRoom localGame = new GameRoom(); //Creates new gameroom object
         localGame.generateRound(); // calls the generate round method which randomizes themes and grabs appropriate sprites
         properSprites = localGame.getActiveSprites(); //Gets proper list of sprites

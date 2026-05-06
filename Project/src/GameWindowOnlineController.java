@@ -1,7 +1,13 @@
 /** The Controller for the game window for online use*/
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.ImageCursor;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -17,9 +23,12 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URL;
+import java.security.SecureRandom;
 import java.util.Optional;
 import java.util.*;
 import java.util.concurrent.*;
+
+import javafx.stage.Stage;
 import javafx.util.*;
 
 import javafx.scene.layout.VBox;
@@ -90,9 +99,14 @@ public class GameWindowOnlineController implements Initializable {
     private int scoreValue = 0;
     private int timeValue = 60;
 
+    private Timeline roomRefreshTimer;
+
     private boolean isLeader = false;
     private boolean isInRoom = false;
     private int currentPlayerCount = 0;
+
+    private String playerName;
+
 
     //Server functionality private member variables
     private Socket socket;
@@ -101,6 +115,40 @@ public class GameWindowOnlineController implements Initializable {
     private ExecutorService executor = Executors.newSingleThreadExecutor();
 
 
+    private String serverPubIP = "18.118.143.49";
+    private int UIowaAssignedPort = 23615;
+
+
+    @FXML
+    private void backButtonPressed(ActionEvent event){
+        try {
+            //remove from room
+            if (isInRoom) {
+                send("LEAVE_ROOM");
+            }
+
+            if (roomRefreshTimer != null) {
+                roomRefreshTimer.stop();
+            }
+            // close connection
+            if (socket != null) {
+                socket.close();
+            }
+
+            // end thread
+            executor.shutdownNow();
+
+            // copy in from menucontroller switch scene, couldnt use directly b/c cant make static b/c getclass error
+            Parent root = FXMLLoader.load(getClass().getResource("Menu.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setMaximized(true);
+            stage.show();
+        }catch(Exception e){
+            System.out.println("Cannot load menu");
+        }
+    }
 
 
     //Initialize function is what is called when controller is first accessed for a fxml file, and will allow data
@@ -110,7 +158,7 @@ public class GameWindowOnlineController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         // public IP for AWS server is 18.118.143.49
-        boolean connected = connectToServer("18.118.143.49", 23615);
+        boolean connected = connectToServer(serverPubIP, UIowaAssignedPort);
 
         if (!connected) {
             displayError("Error", "Failed to connect.");
@@ -121,18 +169,12 @@ public class GameWindowOnlineController implements Initializable {
 
         startListening();
 
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setTitle("Online Game");
-        dialog.setHeaderText("Enter your player name");
-        dialog.setContentText("Name:");
-
-        Optional<String> result = dialog.showAndWait();
-
-        if (result.isPresent() && !result.get().trim().isEmpty()) {
-            send("SET_NAME|" + result.get().trim());
-        } else {
-            send("SET_NAME|Player");
-        }
+        // make name assignment from menu thread safe to fixe null name bug
+        Platform.runLater(() -> {
+            if (playerName != null && !playerName.trim().isEmpty()) {
+                send("SET_NAME|" + playerName);
+            }
+        });
 
         chatInput.setOnAction(e -> {
             String msg = chatInput.getText().trim();
@@ -142,6 +184,13 @@ public class GameWindowOnlineController implements Initializable {
                 chatInput.clear();
             }
         });
+
+        // set special cursor icon
+        // suggested from google AI result - source from oracle help center under image cursor scene object
+        Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
+        ImageCursor magnifierCursor = new ImageCursor(cursorImage, 16, 16);
+
+        rootPane.setCursor(magnifierCursor);
 
         //size scene to fit window
         roomBrowserPane.prefWidthProperty().bind(rootPane.widthProperty());
@@ -185,6 +234,12 @@ public class GameWindowOnlineController implements Initializable {
         gamePane.setManaged(false);
         gamePane.setMouseTransparent(true);
 
+        score.setVisible(false);
+        score.setManaged(false);
+
+        timer.setManaged(false);
+        timer.setVisible(false);
+
         roomBrowserPane.setVisible(true);
         roomBrowserPane.setManaged(true);
 
@@ -214,14 +269,11 @@ public class GameWindowOnlineController implements Initializable {
 
         refreshRoomsButton.setOnAction(e -> send("GET_ROOMS"));
 
-        Timeline roomRefreshTimer = new Timeline(
+        roomRefreshTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> send("GET_ROOMS"))
         );
         roomRefreshTimer.setCycleCount(Animation.INDEFINITE);
         roomRefreshTimer.play();
-
-        send("GET_ROOMS");
-
     }
 
     private void send(String message) {
@@ -308,11 +360,17 @@ public class GameWindowOnlineController implements Initializable {
                 startGameButton.setDisable(true);
             }
         } else if (command.equals("SCORE_UPDATE")) {
-            score.setText("Score: " + parts[1]);
+            updateScoreLabel(parts[1]);
 
         } else if (command.equals("ROUND_START")) {
             roomBrowserPane.setVisible(false);
             roomBrowserPane.setManaged(false);
+
+            score.setVisible(true);
+            score.setManaged(true);
+
+            timer.setManaged(true);
+            timer.setVisible(true);
 
             gamePane.setVisible(true);
             gamePane.setManaged(true);
@@ -341,23 +399,25 @@ public class GameWindowOnlineController implements Initializable {
             drawClaimedCircle(parts);
 
         } else if (command.equals("GAME_OVER")) {
-            gameChat.appendText("\n===== GAME OVER =====\n");
+            gameChat.appendText("\n======= GAME OVER =======\n");
 
             if (parts.length > 1) {
                 gameChat.appendText("Final Leaderboard:\n");
 
-                String[] players = parts[1].split(";");
+                String[] lines = parts[1].split(";");
 
-                for (String player : players) {
-                    if (!player.isEmpty()) {
-                        gameChat.appendText(player + "\n");
+                for (String line : lines) {
+                    line = line.trim();
+
+                    if (!line.isEmpty()) {
+                        gameChat.appendText(line + "\n");
                     }
                 }
             } else {
                 gameChat.appendText("No leaderboard received.\n");
             }
 
-            gameChat.appendText("=====================\n");
+            gameChat.appendText("======================\n");
 
             leftPane.getChildren().clear();
             rightPane.getChildren().clear();
@@ -375,6 +435,11 @@ public class GameWindowOnlineController implements Initializable {
             startGameButton.setDisable(true);
 
             send("GET_ROOMS");
+            score.setVisible(true);
+            score.setManaged(true);
+
+            timer.setManaged(true);
+            timer.setVisible(true);
 
         }else if (command.equals("ROOM_LIST")) {
             if (parts.length > 1) {
@@ -402,16 +467,15 @@ public class GameWindowOnlineController implements Initializable {
             leaveRoomButton.setDisable(false);
             startGameButton.setDisable(true);
 
-            gameChat.appendText("Joined room.\n");
+            gameChat.appendText("\nJoined room " + parts[1] + ".\n");
 
             send("GET_PLAYERS");
             send("GET_ROOMS");
         }else if (command.equals("LOBBY_UPDATE")) {
             send("GET_PLAYERS");
             send("GET_ROOMS");
-        }
-        else if (command.equals("LEFT_ROOM")) {
-            gameChat.appendText("Left room.\n");
+        }else if (command.equals("SERVER_RESET")) {
+            gameChat.appendText("Server reset: rooms cleared.\n");
 
             isInRoom = false;
             isLeader = false;
@@ -431,6 +495,33 @@ public class GameWindowOnlineController implements Initializable {
             rightPane.getChildren().clear();
 
             send("GET_ROOMS");
+        }
+        else if (command.equals("LEFT_ROOM")) {
+            gameChat.appendText("\nLeft room.\n");
+
+            isInRoom = false;
+            isLeader = false;
+            currentPlayerCount = 0;
+
+            startGameButton.setDisable(true);
+            leaveRoomButton.setDisable(true);
+
+            gamePane.setVisible(false);
+            gamePane.setManaged(false);
+            gamePane.setMouseTransparent(true);
+
+            roomBrowserPane.setVisible(true);
+            roomBrowserPane.setManaged(true);
+
+            leftPane.getChildren().clear();
+            rightPane.getChildren().clear();
+
+            send("GET_ROOMS");
+        }
+        else if (command.equals("ROOM_UPDATE")) {
+            if (parts.length > 1) {
+                gameChat.appendText(parts[1] + "\n");
+            }
         }
 
         //When player object is stored on server, when game start happens the respective color of each player is sent
@@ -492,8 +583,8 @@ public class GameWindowOnlineController implements Initializable {
 
             if (f.length > 0) id = f[0];
             if (f.length > 1) players = f[1];
-            if (f.length > 2) round = f[2];
-            if (f.length > 3) spectators = f[3];
+            if (f.length > 2) spectators = f[2];
+            if (f.length > 3) round = f[3];
             if (f.length > 4) state = f[4];
             if (f.length > 5) time = f[5];
 
@@ -574,7 +665,7 @@ public class GameWindowOnlineController implements Initializable {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append("\nPlayers:\n");
+        // sb.append("\nPlayers:\n");
 
         String[] players = playerData.split(";");
 
@@ -708,4 +799,37 @@ public class GameWindowOnlineController implements Initializable {
         leftPane.getChildren().add(circle);
     }
 
+
+    private void updateScoreLabel(String scoreData) {
+        if (scoreData == null || scoreData.isEmpty()) {
+            score.setText("Score: 0");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("Score: ");
+
+        String[] players = scoreData.split(";");
+
+        for (String player : players) {
+            if (player.isEmpty()) continue;
+
+            String[] fields = player.split(",");
+
+            if (fields.length >= 3) {
+                String name = fields[1];
+                String playerScore = fields[2];
+
+                sb.append(name)
+                        .append(": ")
+                        .append(playerScore)
+                        .append("   ");
+            }
+        }
+
+        score.setText(sb.toString());
+    }
+
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
+    }
 }

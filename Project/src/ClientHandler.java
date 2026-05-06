@@ -16,11 +16,13 @@ public class ClientHandler implements Runnable{
     private Player player;
 
     private GameRoom currentRoom;
+    private final String ipAddress;
 
 
     public ClientHandler(Socket socket, LobbyManager lobbyManager) {
         this.socket = socket;
         this.lobbyManager = lobbyManager;
+        this.ipAddress = socket.getInetAddress().getHostAddress();
     }
 
 
@@ -46,7 +48,13 @@ public class ClientHandler implements Runnable{
 
     private void executeCommand(String message) throws IOException {
 
-        String[] parts = message.split("\\|");
+        String[] parts;
+
+        if (message.startsWith("CHAT|")) {
+            parts = message.split("\\|", 2);
+        } else {
+            parts = message.split("\\|");
+        }
 
         String command = parts[0];
 
@@ -109,8 +117,14 @@ public class ClientHandler implements Runnable{
             return;
         }
 
-        String message = parts[1];
+        String message = parts[1].trim();
+        // clean names for security
+        message = message.replace("|", "").replaceAll("\\s+", " ");
+        if (message.length() > 200) {
+            message = message.substring(0, 200);
+        }
         currentRoom.postChat(player, message);
+        System.out.println("CHAT| name=" + player.getName() +" ip=" + player.getIpAddress() + " message=" + message);
     }
 
 
@@ -123,7 +137,9 @@ public class ClientHandler implements Runnable{
         String id = lobbyManager.getNextPlayerId();
         String name = parts[1];
 
-        player = new Player(id, name, false, this);
+        player = new Player(id, name, false, this, ipAddress);
+
+        System.out.println("Player name set: " + name + " | IP: " + ipAddress);
 
         send("NAME_SET|" + id + "|" + name);
     }
@@ -212,6 +228,7 @@ public class ClientHandler implements Runnable{
 
         send("JOINED_ROOM|" + room.getRoomID());
         room.sendCurrentState(player);
+        room.postMessage("ROOM_UPDATE|" + player.getName() + " joined room " + room.getRoomID());
         room.postLobbyUpdate();
 
         System.out.println(player.getName() + " joined room: " + room.getRoomID());

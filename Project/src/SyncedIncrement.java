@@ -8,11 +8,18 @@ public class SyncedIncrement {
 
     /** The internal counter value. */
     private int count;
+    private int initCount;
     /**
      * Constructs a new SyncedIncrement object with an initial count of zero.
      */
     public SyncedIncrement(){
         this.count = 0;
+        this.initCount = 0;
+    }
+
+    public SyncedIncrement(int start){
+        this.count = start;
+        this.initCount = start;
     }
 
     /**
@@ -29,6 +36,10 @@ public class SyncedIncrement {
      */
     public synchronized int getCount(){
         return this.count;
+    }
+
+    public synchronized void resetCount(){
+        count = initCount;
     }
 }
 

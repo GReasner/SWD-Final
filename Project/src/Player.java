@@ -12,16 +12,19 @@ public class Player {
 
     private final ClientHandler connection;
 
+    private final String ipAddress;
+
     // 6 colors same for all players.
     private final static String[] Colors = {"BLUE", "RED", "YELLOW", "GREEN","ORANGE","PURPLE"};
 
 
-    public Player (String ID, String name, boolean spectator, ClientHandler connection){
+    public Player (String ID, String name, boolean spectator, ClientHandler connection, String ipAddress){
         this.ID = ID;
         this.name = name;
         this.color = colorPicker(ID);
         this.isSpectator = spectator;
         this.connection = connection;
+        this.ipAddress = ipAddress;
 
         // Added player score starts at zero.
         this.score = 0;
@@ -88,5 +91,9 @@ public class Player {
 
     public void setSpectator(boolean spectator) {
         isSpectator = spectator;
+    }
+
+    public String getIpAddress() {
+        return ipAddress;
     }
 }

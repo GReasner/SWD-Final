@@ -400,11 +400,23 @@ public class GameRoom {
 
         StringBuilder leaderboardMessage = new StringBuilder();
 
+        int place = 1;
+
         for (Player player : sortedPlayers) {
-            leaderboardMessage.append(player.getID()).append(",");
-            leaderboardMessage.append(player.getName()).append(",");
-            leaderboardMessage.append(player.getScore()).append(",");
-            leaderboardMessage.append(player.getColor()).append(";");
+            if (place == 1) {
+                leaderboardMessage.append(";;*** 1st Place *** ;;");
+            } else if (place == 2) {
+                leaderboardMessage.append(";;** 2nd Place ** ;");
+            } else if (place == 3) {
+                leaderboardMessage.append(";;* 3rd Place * ;");
+            } else {
+                leaderboardMessage.append(place).append("th Place ");
+            }
+
+            leaderboardMessage.append("Name: ").append(player.getName()).append(", Score: ").append(player.getScore())
+                    .append(", Color: ").append(player.getColor()).append(";");
+
+            place++;
         }
 
         return leaderboardMessage.toString();
@@ -414,10 +426,10 @@ public class GameRoom {
         StringBuilder builder = new StringBuilder();
 
         for (Player player : players) {
-            builder.append(player.getID()).append(",");
-            builder.append(player.getName()).append(",");
-            builder.append(player.getColor()).append(",");
-            builder.append(player.getScore()).append(";");
+            builder.append("ID: ").append(player.getID()).append(", Name:");
+            builder.append(player.getName()).append(", Score: ");
+            builder.append(player.getScore()).append(" Color: ");
+            builder.append(player.getColor()).append(";");
         }
 
         return builder.toString();
@@ -511,5 +523,17 @@ public class GameRoom {
         this.roundCount = roundCount;
     }
 
+    public int getTimeLeft() {
+        return timeLeft;
+    }
+
+    public int getTotalRounds() {
+        return totalRounds;
+    }
+
     public String getCurrentBackgroundPath(){return currentBackgroundPath;}
+
+    public ArrayList<Player> getPlayers() {
+        return new ArrayList<>(players);
+    }
 }
