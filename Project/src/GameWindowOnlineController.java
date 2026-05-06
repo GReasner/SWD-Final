@@ -138,6 +138,7 @@ public class GameWindowOnlineController implements Initializable {
             // end thread
             executor.shutdownNow();
 
+            // copy in from menucontroller switch scene, couldnt use directly b/c cant make static b/c getclass error
             Parent root = FXMLLoader.load(getClass().getResource("Menu.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = new Scene(root);
@@ -174,8 +175,6 @@ public class GameWindowOnlineController implements Initializable {
                 send("SET_NAME|" + playerName);
             }
         });
-
-
 
         chatInput.setOnAction(e -> {
             String msg = chatInput.getText().trim();

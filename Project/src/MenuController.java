@@ -155,7 +155,7 @@ public class MenuController {
     }
 
     //Function called within all three buttons that handles opening a new fxml file by switching the scene that is displayed
-    protected void switchScene(String fxmlFile, ActionEvent event) throws Exception {
+    private void switchScene(String fxmlFile, ActionEvent event) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene scene = new Scene(root, stage.getWidth(), stage.getHeight());
