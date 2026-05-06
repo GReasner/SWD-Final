@@ -36,11 +36,11 @@ public class MenuController {
     private ImageView instructionsImg;
 
     @FXML
-    private Button onlinePlayButton;
+    private Button onlineButton;
     @FXML
-    private Button localPlayButton;
+    private Button localButton;
     @FXML
-    private Button howToPlayButton;
+    private Button instructionsButton;
 
     private ImageCursor magnifierCursor;
 
@@ -63,6 +63,7 @@ public class MenuController {
         Image cursorImage = new Image(getClass().getResource("/images/cursor/magnifierCursor.png").toExternalForm());
         ImageCursor magnifier = new ImageCursor(cursorImage, 16, 16);
         rootPane.setCursor(magnifier);
+        System.out.println("CURSOR PATH = " + getClass().getResource("/images/cursor/magnifierCursor.png"));
     }
 
     // Handles the instruction button being pressed
@@ -154,7 +155,7 @@ public class MenuController {
     }
 
     //Function called within all three buttons that handles opening a new fxml file by switching the scene that is displayed
-    private void switchScene(String fxmlFile, ActionEvent event) throws Exception {
+    protected void switchScene(String fxmlFile, ActionEvent event) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene scene = new Scene(root, stage.getWidth(), stage.getHeight());

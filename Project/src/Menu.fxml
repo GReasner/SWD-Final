@@ -17,30 +17,30 @@
 
         <VBox alignment="CENTER" fillWidth="true" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <Button fx:id="onlineButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: clear;">
+                <Button fx:id="onlineButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#onlineButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: transparent;">
                     <font><Font name="Chilanka Regular" size="20.0" /></font>
                <graphic>
-                  <ImageView fx:id="onlineImg" fitHeight="150.0" fitWidth="200.0" onMouseClicked="#onlineButtonPressed" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="onlineImg" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/menu/OnlinePlayButton.png" />
                      </image>
                   </ImageView>
                </graphic>
                 </Button>
-                <Button fx:id="localButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#localButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: clear;" text="Local Play">
+                <Button fx:id="localButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#localButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: transparent;" text="Local Play">
                     <font><Font name="Chilanka Regular" size="20.0" /></font>
                <graphic>
-                  <ImageView fx:id="localImg" fitHeight="150.0" fitWidth="200.0" onMouseClicked="#localButtonPressed" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="localImg" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/menu/LocalPlayButton.png" />
                      </image>
                   </ImageView>
                </graphic>
                 </Button>
-                <Button fx:id="instructionsButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#instructionsButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: clear;">
+                <Button fx:id="instructionsButton" alignment="CENTER" maxWidth="220.0" mnemonicParsing="false" onAction="#instructionsButtonPressed" prefHeight="80.0" prefWidth="220.0" style="-fx-background-color: transparent;">
                     <font><Font name="Chilanka Regular" size="20.0" /></font>
                <graphic>
-                  <ImageView fx:id="instructionsImg" fitHeight="150.0" fitWidth="200.0" onMouseClicked="#instructionsButtonPressed" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="instructionsImg" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/menu/HowToPlayButton.png" />
                      </image>
