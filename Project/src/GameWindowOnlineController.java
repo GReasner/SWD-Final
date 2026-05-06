@@ -1,8 +1,13 @@
 /** The Controller for the game window for online use*/
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.ImageCursor;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,6 +27,8 @@ import java.security.SecureRandom;
 import java.util.Optional;
 import java.util.*;
 import java.util.concurrent.*;
+
+import javafx.stage.Stage;
 import javafx.util.*;
 
 import javafx.scene.layout.VBox;
@@ -111,6 +118,36 @@ public class GameWindowOnlineController implements Initializable {
     private String serverPubIP = "18.118.143.49";
     private int UIowaAssignedPort = 23615;
 
+
+    @FXML
+    private void backButtonPressed(ActionEvent event){
+        try {
+            //remove from room
+            if (isInRoom) {
+                send("LEAVE_ROOM");
+            }
+
+            if (roomRefreshTimer != null) {
+                roomRefreshTimer.stop();
+            }
+            // close connection
+            if (socket != null) {
+                socket.close();
+            }
+
+            // end thread
+            executor.shutdownNow();
+
+            Parent root = FXMLLoader.load(getClass().getResource("Menu.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setMaximized(true);
+            stage.show();
+        }catch(Exception e){
+            System.out.println("Cannot load menu");
+        }
+    }
 
 
     //Initialize function is what is called when controller is first accessed for a fxml file, and will allow data

@@ -23,12 +23,17 @@
             <top>
                 <HBox fx:id="topBar" alignment="CENTER_LEFT" prefHeight="70.0" spacing="100.0">
                     <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back to Menu">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
                         <Label fx:id="timer" alignment="CENTER" text="Timer:" HBox.hgrow="ALWAYS">
                             <font>
                                 <Font size="24.0" />
                             </font>
                      <padding>
-                        <Insets left="300.0" />
+                        <Insets left="150.0" />
                      </padding>
                         </Label>
 
@@ -37,7 +42,7 @@
                                 <Font size="24.0" />
                             </font>
                      <padding>
-                        <Insets left="300.0" />
+                        <Insets left="150.0" />
                      </padding>
                         </Label>
                     </children>
@@ -49,9 +54,18 @@
             <left>
                 <VBox prefWidth="331.0">
                     <children>
-                        <Label alignment="CENTER" text="Game Chat">
-                            <font><Font size="18.0" /></font>
-                        </Label>
+                  <HBox>
+                     <children>
+                              <Label alignment="CENTER" text="Game Chat">
+                                  <font>
+                              <Font size="18.0" />
+                           </font>
+                           <padding>
+                              <Insets left="90.0" />
+                           </padding>
+                              </Label>
+                     </children>
+                  </HBox>
 
                         <TextArea fx:id="gameChat" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
                         <TextField fx:id="chatInput" alignment="TOP_LEFT" prefHeight="90.0" prefWidth="331.0" />
